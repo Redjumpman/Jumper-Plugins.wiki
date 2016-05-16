@@ -17,6 +17,14 @@ WoW armory API cog
 * Clean code
 * Comment code
 
+---
+
+***Shop***
+
+* "fun" items usable for discord
+* Trading
+* Comment Code
+
 
 ####**Projects not yet started**     
 
