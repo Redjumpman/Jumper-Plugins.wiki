@@ -1,32 +1,3 @@
-####**Current project:**
-WoW armory API cog
+# Dev Tracker Has Moved!
 
-
-####**To-do-list for finished projects**
-
-***Pokedex***   
-* Learn set search
-* Flavor text to dex
-* Condense code
-
----
-
-***Lottery***   
-* Track winners
-* Display total lotteries
-* Clean code
-* Comment code
-
----
-
-***Shop***
-
-* "fun" items usable for discord
-* Trading
-* Comment Code
-
-
-####**Projects not yet started**     
-
-* League of Legends  
-* Raid calendar
+Please click on this link to go to my [Dev Tracker](https://github.com/Redjumpman/Jumper-Cogs/issues/2)
