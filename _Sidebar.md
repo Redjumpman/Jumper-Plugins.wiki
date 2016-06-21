@@ -1,7 +1,7 @@
 **Table of Contents**
 
 - [General](#)
-	- [Installation](https://github.com/Redjumpman/Jumper-Cogs/wiki/Animelist)    
+- [Installation](https://github.com/Redjumpman/Jumper-Cogs/wiki/Animelist)    
 	- [Library Requirements](#)       
         - [FAQ](#)    
 
