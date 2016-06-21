@@ -5,7 +5,7 @@
 	- [Library Requirements](#)
         - [FAQ](#)
 - [Cogs](#)
-	- [Anime List](https://github.com/Redjumpman/Jumper-Cogs/wiki/Animelist)
+    - [Anime List](https://github.com/Redjumpman/Jumper-Cogs/wiki/Animelist)
 	- [Coupon](https://github.com/Redjumpman/Jumper-Cogs/wiki/Coupon)
 	- [Dice Table](https://github.com/Redjumpman/Jumper-Cogs/wiki/Dicetable)
 	- [Fortune](https://github.com/Redjumpman/Jumper-Cogs/wiki/Fortune)
