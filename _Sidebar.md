@@ -2,6 +2,7 @@
 
 - [General](#)
 	- [Installation](https://github.com/Redjumpman/Jumper-Cogs/wiki/Animelist)
+        - [Library Requirements](#)
 	- [Library Requirements](#)
         - [Library Requirements](#)
 
