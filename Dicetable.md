@@ -1,4 +1,16 @@
 ### Command List
+
+| Commands 	| Description                                	|
+|----------	|--------------------------------------------	|
+| d20      	| Rolls a number of d20's plus your modifier 	|
+| d12      	| Rolls a number of d12's plus your modifier 	|
+| d10      	| Rolls a number of d10's plus your modifier 	|
+| d8       	| Rolls a number of d8's plus your modifier  	|
+| d6       	| Rolls a number of d6's plus your modifier  	|
+| d4       	| Rolls a number of d4's plus your modifier  	|
+
+_Commands should start with the prefix **dicetable**_
+
 ---
 ####*Exceptions*
 You can only roll up to 20 dice at one time. Additionally only the following can be rolled:
