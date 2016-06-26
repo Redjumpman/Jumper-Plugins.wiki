@@ -20,9 +20,9 @@ _These commands require the **pending** prefix_
 
 | Commands  | Description                                  |
 |-----------|----------------------------------------------|
-| inventory | Shows a list of items waiting to be redeemed |
+| show      | Shows a list of items waiting to be redeemed |
 | clear     | clear one single item from the pending list  |
-| clearall | clears all items from the pending list       |
+| clearall  | clears all items from the pending list       |
 
 **Individual Commands**  
 _These commands do not require the shop or pending prefix_  
