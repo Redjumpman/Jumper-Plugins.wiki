@@ -2,7 +2,8 @@
 
 - [General](#)
  - [Installation](https://github.com/Redjumpman/Jumper-Cogs/wiki/Installation)    
- - [Library Requirements](#)  
+ - [Library Requirements](https://github.com/Redjumpman/Jumper-Cogs/wiki/Library Requirements)
+ - [Command List](https://github.com/Redjumpman/Jumper-Cogs/wiki/Command List)  
  - [Coding Guide](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord Coding Guide)       
  - [FAQ](https://github.com/Redjumpman/Jumper-Cogs/wiki/FAQ)
  - [Commissions](https://github.com/Redjumpman/Jumper-Cogs/wiki/Commissions)     
