@@ -8,7 +8,7 @@
 | pokemon   	| Get a pokemon's pokedex info.               	|
 | item      	| Get a description of an item.               	|
 | evolution 	| Show a pokemon's evolution chain            	|
-_Commands should start with the prefix **pokedex**_
+_Commands should start with the prefix **pokedex** or **dex**_
 
 ---
 ###*Exceptions*
