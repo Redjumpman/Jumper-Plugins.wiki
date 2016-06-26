@@ -116,6 +116,12 @@ This is the entire list of commands for all of my cogs.
 
 **Inside Bets** (Requires insidebet prefix)
 
+| Commands 	| Description                                                	|
+|----------	|------------------------------------------------------------	|
+| straight     	| Bet on a single number 1-36                                   |
+| split   	| Bet on two numbers 	                                        |
+| corner  	| Bet on four numbers                                        	|
+
 ---
 
 **Russian roulette**
