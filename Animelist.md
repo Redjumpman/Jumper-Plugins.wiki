@@ -1,3 +1,12 @@
+### Command List
+
+| Commands 	| Description                        	|
+|----------	|------------------------------------	|
+| anime    	| Fetches info about an anime title! 	|
+| manga    	| Fetches info about an manga title! 	|
+
+---
+
 ### Introduction
 
 This  cog is a conversion from a mee6 plugin. All credit goes to the original creator. It functions exactly the same and will retrieve information on both anime and manga requests.
