@@ -12,6 +12,7 @@
  - [Dice Table](https://github.com/Redjumpman/Jumper-Cogs/wiki/Dicetable)
  - [Fortune](https://github.com/Redjumpman/Jumper-Cogs/wiki/Fortune)
  - [Language](https://github.com/Redjumpman/Jumper-Cogs/wiki/Language)
+ - [Lottery](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery)
  - [Pokedex](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex)
  - [Raffle](https://github.com/Redjumpman/Jumper-Cogs/wiki/Raffle)
  - [Roulette](https://github.com/Redjumpman/Jumper-Cogs/wiki/Roulette)
