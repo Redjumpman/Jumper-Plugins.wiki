@@ -1,4 +1,15 @@
-#**Commands**
+### Commands
+
+| Commands  	| Description                                 	|
+|-----------	|---------------------------------------------	|
+| moveset   	| Get a pokemon's moveset by generation(1-6). 	|
+| location  	| Get a pokemon's catch location.             	|
+| stats     	| Get a pokemon's base stats.                 	|
+| pokemon   	| Get a pokemon's pokedex info.               	|
+| item      	| Get a description of an item.               	|
+| evolution 	| Show a pokemon's evolution chain            	|
+_Commands should start with the prefix **pokedex**_
+
 ---
 ###*Exceptions*
 When searching for nidorans use ```nidoran-m``` for Male and ```nidoran-f``` for females
