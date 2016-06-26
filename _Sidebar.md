@@ -3,7 +3,7 @@
 - [General](#)
  - [Installation](https://github.com/Redjumpman/Jumper-Cogs/wiki/Installation)    
  - [Library Requirements](#)  
- - [Guides](https://github.com/Redjumpman/Jumper-Cogs/wiki/Guides)       
+ - [Coding Guide](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord Coding Guide)       
  - [FAQ](#)
  - [Commissions](#)     
 - [Cogs](#)
