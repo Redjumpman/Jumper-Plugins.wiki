@@ -15,8 +15,11 @@ _Commands should start with the prefix **pokedex**_
 When searching for nidorans use ```nidoran-m``` for Male and ```nidoran-f``` for females
 Also if an item has two words, I.E. (super potion, poke ball, super rod) write a hyphen for space like this:  
 ```super-potion, poke-ball, super-rod.```
-####Pokemon Search
-```<p>pokedex pokemon pikachu```  
+
+####Pokemon
+
+```<p>pokedex pokemon pikachu``` 
+ 
 **Sample Output:**  
 
     Pokedex     Data
@@ -31,8 +34,10 @@ Also if an item has two words, I.E. (super potion, poke ball, super rod) write a
 
 ![](http://img.pokemondb.net/artwork/pikachu.jpg)
 
-####Moveset Search  
-```<p>pokedex moveset IV charmander``` or ```<p>pokedex moveset 4 charmander```   
+####Moveset
+  
+```<p>pokedex moveset IV charmander``` or ```<p>pokedex moveset 4 charmander```  
+ 
 **Sample Output:**  
 
      Level  Moves       Type    Category    Power      Accuracy
@@ -48,7 +53,10 @@ Also if an item has two words, I.E. (super potion, poke ball, super rod) write a
      34  Flamethrower  Fire    Special     90              100
      37  Fire Spin     Fire    Special     35               85
 
-```<p>pokedex evolution pidgey```  
+### Evolution
+
+```<p>pokedex evolution pidgey``` 
+ 
 **Sample Output:**  
 
     #016PidgeyNormal · Flying
@@ -63,7 +71,10 @@ Also if an item has two words, I.E. (super potion, poke ball, super rod) write a
     
     #018PidgeotNormal · Flying
 
-```<p>pokedex stats mankey```  
+### Stats
+
+```<p>pokedex stats mankey```
+  
 **Sample Output:**
 
     Stat      Base    Min    Max
@@ -75,7 +86,10 @@ Also if an item has two words, I.E. (super potion, poke ball, super rod) write a
     Sp.Def      45     85    207
     Speed       70    130    262
 
-```<p>pokedex location oddish```  
+### Location
+
+```<p>pokedex location oddish``` 
+ 
 **Sample Output:**  
 
     Game Version              Location
@@ -94,6 +108,9 @@ Also if an item has two words, I.E. (super potion, poke ball, super rod) write a
     XY                        Route 6 (Palais Lane)
     Omega RubyAlpha Sapphire  Route 110, 117, 119, 120, Safari Zone
 
+### Item
+
 ```<p>pokedex item master-ball```  
+
 **Sample Output:**
     The best Ball with the ultimate level of performance. It will catch any wild Pokémon without fail.   
