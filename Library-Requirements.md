@@ -1,4 +1,4 @@
-# What is a library requirement?
+### What is a library requirement?
 
 Library requirements can be powerful python modules that someone created to make my life easier. It allows me to perform a lot of actions within my code without have to recreate it every time I make something. It also serves as a way to often have the power of hundreds of lines of code by calling one function. Here are the main libraries that my cogs may use. You can download them now and not have to worry about it again.
 
