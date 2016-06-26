@@ -1,7 +1,45 @@
-#**Introduction**
+### Command List
+
+**Shop Commands**  
+_These commands require the **shop** prefix_
+
+| Commands | Description                                                             |
+|----------|-------------------------------------------------------------------------|
+| toggle   | Opens and closes the shop                                               |
+| name     | Renames the shop                                                        |
+| join     | Adds you to the shop. Only need to do this once.                        |
+| add      | Adds an item to the shop list. Max 100 items                            |
+| buy      | Buy an item from the store list                                         |
+| notify   | PM's all users with Shopkeeper role. Add this role if it does not exist |
+| remove   | Removes an item from the shop list                                      |
+| gift     | Send a gift in your inventory to another member                         |
+| redeem   | Sends a request to redeem an item                                       |
+
+**Pending List Commands**  
+_These commands require the **pending** prefix_
+
+| Commands  | Description                                  |
+|-----------|----------------------------------------------|
+| inventory | Shows a list of items waiting to be redeemed |
+| clear     | clear one single item from the pending list  |
+| clearall | clears all items from the pending list       |
+
+**Individual Commands**  
+_These commands do not require the shop or pending prefix_  
+
+| Commands  | Description                             |
+|-----------|-----------------------------------------|
+| inventory | Shows a list of items in your inventory |
+| store     | Shows a list of items for sale          |
+
+
+
+
+
+### Introduction
 This shop was designed to assist server owners who are running a game server. This system allows them to add items purchasable by points earned in Economy.py (I.E. slot games). This items can then be purchased by players, and redeemed at their leisure. What these items do, are up to the admins in their game. In a future update I may add some fun items that interact with discord, but that is not currently in development 
 
-#**Commands**
+### Explanation
 ---
 ####Inventory
 Will display any items that you are currently holding in your inventory.  
