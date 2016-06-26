@@ -1,5 +1,13 @@
 # **Frequently Asked Questions**
 ---
+###*You said you would do project X, but you released project Y first!*
+Yup. That happens. If I get a donation from someone, and they ask me to add or create a cog I will 
+halt production. Also I travel out of town a lot, and I'm married. Give me a break pls. :(
+
+###*I updated Red bot and now your cog doesn't work*
+If this happens, update my cog. I integrate with economy so if it changes, I need to change as well.
+If it still isn't working, please contact me on discord, or create an issue on my git.
+
 ###*Your cog said I need to download a library to work? How do?*
 Common library installs for my extensions are tabulate and beautifulsoup4.  
 To install these libraries you will need to open your command prompt and  
