@@ -10,7 +10,7 @@ This is a cog that was converted from another bot, Discordant. Original design c
 
 This cog will attempt to translate romaji, hiragana, kanji, and katakana into English and output the top most likely translations. It will also try to translate an English input to Japanese. To try out the command type:
 
-`jisho word`
+`!jisho word`
 
 Here are some examples:
 
