@@ -1,4 +1,4 @@
-#**Commands**
+### Command List
 ---
 ####*Exceptions*
 You can only roll up to 20 dice at one time. Additionally only the following can be rolled:
