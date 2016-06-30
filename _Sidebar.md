@@ -12,6 +12,7 @@
  - [Coupon](https://github.com/Redjumpman/Jumper-Cogs/wiki/Coupon)
  - [Dice Table](https://github.com/Redjumpman/Jumper-Cogs/wiki/Dicetable)
  - [Fortune](https://github.com/Redjumpman/Jumper-Cogs/wiki/Fortune)
+ - [Heist](https://github.com/Redjumpman/Jumper-Cogs/wiki/Heist)
  - [Language](https://github.com/Redjumpman/Jumper-Cogs/wiki/Language)
  - [Lottery](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery)
  - [Pokedex](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex)
