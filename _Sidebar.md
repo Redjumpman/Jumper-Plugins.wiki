@@ -9,6 +9,7 @@
  - [Commissions](https://github.com/Redjumpman/Jumper-Cogs/wiki/Commissions)     
 - [Cogs](#)
  - [Anime List](https://github.com/Redjumpman/Jumper-Cogs/wiki/Animelist)
+ - [Casino](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino)
  - [Coupon](https://github.com/Redjumpman/Jumper-Cogs/wiki/Coupon)
  - [Dice Table](https://github.com/Redjumpman/Jumper-Cogs/wiki/Dicetable)
  - [Fortune](https://github.com/Redjumpman/Jumper-Cogs/wiki/Fortune)
