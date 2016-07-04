@@ -1,5 +1,7 @@
 **Table of Contents**
 
+[Home](https://github.com/Redjumpman/Jumper-Cogs/wiki/Home) 
+
 - [General](#)
  - [Installation](https://github.com/Redjumpman/Jumper-Cogs/wiki/Installation)    
  - [Library Requirements](https://github.com/Redjumpman/Jumper-Cogs/wiki/Library Requirements)
