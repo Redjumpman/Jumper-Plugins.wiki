@@ -21,7 +21,7 @@ You can only roll up to 20 dice at one time. Additionally only the following can
 - d6
 - d4
 
-###**Examples**
+###Examples
 **(p)dicetable (type of die) (How many dice to roll) (modifier added)**  
 
 ```<p>dicetable d20 5 1```  
