@@ -4,6 +4,12 @@ These are some useful aliases that do not require you to download a cog to utili
 
 ***
 
+# Tutorial
+This is irdumb's tutorial section on making your own alias!
+
+***
+
+#Useful Aliases
 
 ### TODO
 Lets the user create a todo list.
