@@ -1,14 +1,12 @@
 ## Introduction
-These are some useful aliases that do not require you to download a cog to utilize. Credit to irdumbs for creating the majority of these aliases, and to Aikaterna for compiling them all into a list. Add aliases in this format:  
-`!alias add <name> <code>`
-
+These are some useful aliases that do not require you to download a cog to utilize. Credit to irdumbs for creating the majority of these aliases, and to Aikaterna for compiling them all into a list. To add these aliases simply copy and paste the code into your discord chat, with your command prefix. You can call it by using the name of the alias created.
 
 
 ### TODO
 Let's the user create a todo list.
 
 **Code**  
-`debug (lambda n1=-1, n2=0, fg=0: (lambda res: res[:1900]+'...\n\nThere\'s still more.. Holy Crap, do some of the things on your todo list man!' if len(res)>1980 else res)((lambda n1=n1, n2=n2, fg=fg: (lambda ld:'@Deleting these todo items:\n'+''.join(ld[1])+'\n#'+str((lambda: open('data/todo.txt', 'w'))().write(''.join(ld[0])))+' Bytes left in todo.txt')((lambda f, b, e: [f[1:],f[:1]] if b<0 else [f[:b]+f[e+1:],f[b:e+1]] if e>b else [f[:b]+f[b+1:],f[b:b+1]])(list(open('data/todo.txt')), n2, fg)) if n1=='del' and type(n2) is int else (lambda y: str((lambda y: (lambda: open('data/todo.txt', 'a'))().write(datetime.datetime.now().strftime('%m-%d(%a) %I%p')+': '+y+'\n'))(y)) + ' Bytes added to todo.txt:\n@: '+y[:21]+'...')(n1) if type(n1) is str else ''.join(['{}: {}'.format(i,line) if fg else '{}: {}'.format(i,line[17:]) for i, line in enumerate(open('data/todo.txt')) if n1 == -1 or (i >= n1 and (i <= n2 or n2 == 0))]))()))`
+`alias add todo debug (lambda n1=-1, n2=0, fg=0: (lambda res: res[:1900]+'...\n\nThere\'s still more.. Holy Crap, do some of the things on your todo list man!' if len(res)>1980 else res)((lambda n1=n1, n2=n2, fg=fg: (lambda ld:'@Deleting these todo items:\n'+''.join(ld[1])+'\n#'+str((lambda: open('data/todo.txt', 'w'))().write(''.join(ld[0])))+' Bytes left in todo.txt')((lambda f, b, e: [f[1:],f[:1]] if b<0 else [f[:b]+f[e+1:],f[b:e+1]] if e>b else [f[:b]+f[b+1:],f[b:b+1]])(list(open('data/todo.txt')), n2, fg)) if n1=='del' and type(n2) is int else (lambda y: str((lambda y: (lambda: open('data/todo.txt', 'a'))().write(datetime.datetime.now().strftime('%m-%d(%a) %I%p')+': '+y+'\n'))(y)) + ' Bytes added to todo.txt:\n@: '+y[:21]+'...')(n1) if type(n1) is str else ''.join(['{}: {}'.format(i,line) if fg else '{}: {}'.format(i,line[17:]) for i, line in enumerate(open('data/todo.txt')) if n1 == -1 or (i >= n1 and (i <= n2 or n2 == 0))]))()))`
 
 | Command                          	| Description                                             	|
 |----------------------------------	|---------------------------------------------------------	|
