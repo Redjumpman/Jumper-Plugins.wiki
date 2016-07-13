@@ -17,6 +17,7 @@ Let's the user create a todo list.
 | !todo ('del', 0,1) or ('de1', 2) 	| delete a numbered item on your list (two at a time max) 	|
 | !todo ()                         	| display list                                            	|
 
+***
 
 ### Bots
 Prints out how many bots are on your server.
@@ -32,7 +33,7 @@ Online: 0
 Peeps with bot tags: 3
 Bot tags online: 3`
 
-
+***
 
 ### Cogs
 Prints out a list of cogs. Indicates whether the cog is loaded or not.
@@ -48,6 +49,8 @@ diff
 - adventure
 + alias`  ...etc
 
+***
+
 ### Days
 Prints out how many days a user has been on the server. Username only, not a mention.
 
@@ -57,6 +60,8 @@ Prints out how many days a user has been on the server. Username only, not a men
 **Example**  
 
 !days ('username')
+
+***
 
 ### Exec
 Executes something.
@@ -74,6 +79,7 @@ Executes something.
 | !exec ('ping -n 4 google.com') 	| Linux   	|
 
 
+***
 
 ### Idchar
 Identifies a username based on input. Requires proper case, works for the beginning of the user's name.
@@ -84,6 +90,7 @@ Identifies a username based on input. Requires proper case, works for the beginn
 **Example**  
 !idchar ('user')		Bot prints: `username`
 
+***
 
 ### Pg
 Looks at the first bit of a file in Red's directory structure.
@@ -98,6 +105,8 @@ Looks at the first bit of a file in Red's directory structure.
 !pg ('data/red/red.log','last')		Searches for the first result of 'last' in red.log
 
 
+***
+
 ### Pgc
 Looks at a cog in Red's files.
 
@@ -109,6 +118,7 @@ Looks at a cog in Red's files.
 !pgc ('economy')
 !pgc ('snacktime', 'plox')			Searches for the first result of 'plox' in snacktime.py
 
+***
 
 ### Role
 Displays all users in a role and whether they are online or offline.
@@ -119,6 +129,7 @@ Displays all users in a role and whether they are online or offline.
 **Example**  
 !role ('Member')
 
+***
 
 ### transfer_aliases
 Copies all aliases from the server you are on to the target server. Can be a partial name.
@@ -134,19 +145,18 @@ Bot responds:
 Test Server --> Red - Discord Bot
 ```
 
+***
 
-### update_discord.py
-
+### Update Discord.py
+Updates discord.py. Change the command as the value for discord.py changes with future updates.
 
 **Code**  
 
 `debug (lambda op: "Updating..." if op is None else op)(bot.loop.run_in_executor(None,(lambda: os.popen(r'pip3 install -U git+https://github.com/Rapptz/discord.py@master#egg=discord.py[voice]').read())).add_done_callback((lambda op, ctx=ctx, bot=bot: bot.loop.create_task(bot.send_message(ctx.message.channel, "`"+"``"+(op.result()[op.result().index("Successfully installed discord.py",-250):] if "finished with status 'done'" in op.result()[-250:] and "Successfully installed discord.py" in op.result()[-250:] else op.result()[-1500:] + "``"+"`\n`"+"``diff\n- Failed to update discord.py.. probably..")+"`"+"``")) )))`
 
-Updates discord.py. Change the command as the value for discord.py changes with future updates.
+***
 
-
-
-## Other aliases
+## Other Aliases
 
 ### Install
 From Kowlin's https://twentysix26.github.io/Red-Docs/red_guide_aliases/  
@@ -154,6 +164,8 @@ Instructions online. Requires editing red.py (not recommended).
 
 **Code**  
 `debug (lambda fn_or_url, core_cog=0: 'Installed. Make sure to (re)load the cog.'*int(0==(lambda url: subprocess.call(['wget', '-P', 'cogs', '-N', url]))((lambda c=fn_or_url, co=core_cog: (c.replace('https://github.com/','https://raw.githubusercontent.com/')).replace('/blob','') if '.' in c or '/' in c else 'https://raw.githubusercontent.com/Twentysix26/Red-DiscordBot/develop/cogs/' +c+'.py' if bool(co) else 'https://raw.githubusercontent.com/Twentysix26/Red-Cogs/master/cogs'+('/'+c)*2+'.py')())))`
+
+***
 
 ### pplsince (Kowlin)
 Prints who has joined the server in the last 300 hours.
@@ -164,6 +176,8 @@ Prints who has joined the server in the last 300 hours.
 **Example**  
 !pplsince (300)
 
+***
+
 ### freshmeat
 Prints who has joined the server in the last 24 hours.
 
@@ -173,16 +187,22 @@ Prints who has joined the server in the last 24 hours.
 **Example**  
 !freshmeat
 
+***
+
 ### rolerace
 Add your own friends' ids to track role accrual, leaderboard-style.
 
 **Code**  
 `alias add rolerace debug  (lambda sv, ppl: "@@@ Role Race! @@@\n"+"\n".join(["{0.name}: {1}".format(sv.get_member(m),len(sv.get_member(m).roles)-1) for m in ppl]))(ctx.message.server, ["00000000000000001","00000000000000001","00000000000000001","00000000000000001"])`
 
+***
+
 ### score
 Will display a score when a trivia match is active.
 
 `alias add score debug (lambda li, ctx=ctx, bot=bot: "\nTrivia Current Score:\n"+"\n".join(['%s %d' % (k.ljust(24), v) for k,v in sorted(li.items() ,key=lambda x:x[1], reverse=True)]))((lambda ctx=ctx, bot=bot:[x.score_list for x in bot.get_cog("Trivia").trivia_sessions if x.channel == ctx.message.channel][0])())`
+
+***
 
 ### tag_leave
 Leaves a server, including with a partial name lookup in the query. No confirmation in the dialog - be sure you want to use this.
@@ -192,6 +212,8 @@ Leaves a server, including with a partial name lookup in the query. No confirmat
 
 **Example**  
 !tag_leave ('Red')		Leaves the Red-DiscordBot server.
+
+***
 
 ### Google Search
 Google search query for mac and linux users
