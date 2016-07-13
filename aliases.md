@@ -2,6 +2,9 @@
 These are some useful aliases that do not require you to download a cog to utilize. Credit to irdumbs for creating the majority of these aliases, and to Aikaterna for compiling them all into a list. To add these aliases simply copy and paste the code into your discord chat, with your command prefix. You can call it by using the name of the alias created.
 
 
+***
+
+
 ### TODO
 Let's the user create a todo list.
 
