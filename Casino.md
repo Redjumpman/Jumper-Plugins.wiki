@@ -132,16 +132,58 @@ Blackjack draws 1 card face up for the dealer, and two cards face up for the pla
 When the game concludes the dealer will draw cards face up until it beats your score or busts. If the outcome results in a tie the bet will be pushed (returned).
 
 ## User Commands
-WIP
+### Balance
+`[p]casino balance`
+
+This command shows the number of chips you have in your account. Not to be confused with the setcasino balance command that is used to set a user's chip balance.
+
+### Exchange
+`[p]casino exchange <currency> <amount>`  
+_Currency must be Chips or Credits_    
+_Amount must be an integer_  
+
+Allows you exchange chips for credits and vice versa. The server default is set to a 1:1 ratio but may be changed. If an admin changed to a 13:1 ratio for chips, for example, then you will need to exchange credits in multiples of 13.
+
+### Info
+`[p]casino info`
+
+This command will show you all the relevant user information about casino on your current server. It will show you the min/max bets for games, multipliers, their cooldowns, and access levels. Additionally, it will display the credit and chip exchange rates, and the number of people who have joined casino on that server.
+
+### Join
+`[p]casino join`
+
+This command is required be ran by the user before participating in any of the features of casino. It will register your information into the system. If you attempt to register again, it will throw a registration error, telling you that you have already registered. By default you will receive 100 chips, all stats and cooldowns start at 0, and you start with no membership.
+
+### Leaderboard
+`[p]casino leaderboard sort=top`
+
+Sort may be Top, Bottom, or Place.
+
+This command displays by default the top users on the server based on chip balance. You have 3 sorting options, top, bottom, or place. Bottom will reverse the list and starts at the bottom with the least amount of chips. Place will find your place in the list and mark you in blue with brackets. When searching for your place in the leaderboard it will look like this:
+
+![Leaderboard Place](https://i.gyazo.com/f76d309334abd9c612c74cd70ecc3668.png)
+
+
+### Payday
+`[p]casino payday`
+
+Will give you a lump sum of chips, in the same way that payday works in Economy. The default amount is set to 100 and has a 1200 second cooldown. These can be changed through `setcasino` commands. A user will always receive the the default amount, unless they have a membership. Memberships can change the payday amount, but will not change the cooldown for payday. 
+
+### Stats
+`[p]casino stats`
+
+Displays membership, chip balance, benefits from your current membership, any pending chips from games you exceeded the payout threshold on, your play/win stats for each game, and your current remaining cooldown for each game. The output will look like this:
+
+![Casino Stats](https://i.gyazo.com/42194361fcff4cf7b0a0141226790d8d.png)
 
 ## Admin Commands
 WIP
 
 ## Logging
-WIP
+Casino supports logging administrative actions. All commands that are performed by an admin and any threshold that is exceeded will be logged. The log file will continue to grow until it reaches 10mb. It will rotate to a new file, up to 5 times, before it will stop logging. The log is saved as a .txt file and is located in the data/JumperCogs/casino folder. This cannot be turned off.
 
 ## Membership Auto System
-WIP
+I created an event loop which will process all users, across all servers which have casino, to determine if a user meets the requirements for the memberships on that server. It will auto-assign the membership with the highest access level to the user. If a user met all requirements for a membership previously, but doesn't when the updater runs again, it will assign them to the next highest membership or None if they don't meet any.
 
 ## FAQ
 WIP
