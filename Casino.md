@@ -177,7 +177,82 @@ Displays membership, chip balance, benefits from your current membership, any pe
 ![Casino Stats](https://i.gyazo.com/42194361fcff4cf7b0a0141226790d8d.png)
 
 ## Admin Commands
-WIP
+
+### Access
+`[p]setcasino access <game> <access>`
+
+The default access level for every game is set to 0. A casino user with no membership will be able to access everything by default. Optionally, you can change a game's access level with this command. Remember to set a membership with a access level high enough to access anything you may have set. If you forget what you set the access level for, simply type `[p]casino info` which will display all the access levels for games.
+
+### Approve
+
+### Balance
+`[p]setcasino balance <user> <chips>`
+
+This command will set a users balance to the number of chips specified. If the user is no longer on your server this command will not work.
+
+### Chip Name
+`[p]setcasino chipname <name>`
+
+Will change the name of your chips. This affects most outputs that talk about chips. Default is Jump chips. Just because.
+
+### Create Membership
+
+### Set Game Cooldowns
+`[p]setcasino cooldown <game> <seconds>`
+
+Game accepts any of the games: Allin, Coin, Dice, Cups, Blackjack, Hi-Lo, or War.  
+The time is set in seconds, but converts to hours, minutes, and seconds respectively. This will be how long between plays a user has before they can play again.
+
+### Exchange
+`[p]setcasino exchange <rate> <currency>`  
+Accepted Rate inputs: floats  **Note** This floating number will be turned into a fraction for the rate.  
+Accepted currency inputs: Chips, Credits  
+
+Sets the exchange rate for chips or credits. By default everything is set to one. It accepts floating numbers, IE 2.5, 13.2, etc. The decimal number will be converted in a fraction to show the ratio when a user initiates an exchange. Be careful when using this command. You do not want users to artificially create credits or chips on your server by washing their chips or credits back and forth.
+
+### Max
+`[p]setcasino max <game> <maxbet>`
+
+Set the maximum bet for game. Works for all games except All-In. You cannot set a maximum bet that is lower than the minimum bet for the game.
+
+### Min
+`[p]setcasino min <game> <minbet>`
+
+Set the minimum bet for game. Works for all games except All-In. Cannot set a minimum bet higher than the maximum bet for a game.
+
+### Multiplier
+`[p]setcasino multiplier <game> <multiplier>`
+
+Sets the payout multiplier for a game, excluding All-In. The multiplier accepts floats, such as 2.5 for example.
+
+### Multiplier
+`[p]setcasino name <name>`
+
+Changes the default name of casino to your input.
+
+### Payday
+
+### Payday Timer
+
+### Remove Membership
+
+### Remove User
+
+### Requirement Add
+
+### Requirement Remove
+
+### Reset
+
+### Threshold
+
+### Threshold Toggle
+
+### Toggle
+
+### Version
+
+### Wipe
 
 ## Logging
 Casino supports logging administrative actions. All commands that are performed by an admin and any threshold that is exceeded will be logged. The log file will continue to grow until it reaches 10mb. It will rotate to a new file, up to 5 times, before it will stop logging. The log is saved as a .txt file and is located in the data/JumperCogs/casino folder. This cannot be turned off.
