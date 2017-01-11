@@ -251,6 +251,9 @@ You can change the default amount received from a payday using this command. Thi
 Set how long a user must wait before they can receive a chip payday. This will affect users with memberships, as the cooldown reduction from a membership will not affect paydays.
 
 ### Remove Membership
+`[p]casino removemembership <membership>`
+
+This will remove a membership from the list of memberships on your server. When the auto updater function triggers (runs every 5 minutes) It will remove the membership from anyone who currently has it and award them with the next best thing, or none if they no longer qualify for any memberships.
 
 ### Remove User
 `[p]casino removeuser <user>`
@@ -269,6 +272,9 @@ Resets casino back to it's default settings without removing the users data. You
 ### Threshold
 
 ### Threshold Toggle
+`[p]setcasino thresholdtoggle`
+
+Toggles thresholding on/off . Make sure you set a threshold amount using `[p]setcasino threshold` before turning this feature on or else it will trigger on the default amount.
 
 ### Toggle
 `[p]casino toggle`
