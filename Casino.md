@@ -1,34 +1,150 @@
-### Command List
+# Casino
 
-Requires casino prefix
-   
-| Commands 	| Description                                      	|
-|----------	|--------------------------------------------------	|
-| join     	| Grants you membership access to the casino       	|
-| stats    	| Shows your casino play stats                     	|
-| balance  	| Shows your number of chips                       	|
-| exchange 	| Exchange chips for credits and credits for chips 	|
-| toggle   	| Opens and closes the casino                      	|
+## Table of Contents
 
-requires the setcasino prefix
-   
-| Commands   	| Description                                                          	|
-|------------	|----------------------------------------------------------------------	|
-| name       	| Sets the name of the Casino                                          	|
-| balance    	| Sets a Casino member's chip balance                                  	|
-| multiplier 	| Sets the payout multiplier for casino games                          	|
-| max        	| Set the maximum bet to play a game                                   	|
-| cooldown   	| Set the cooldown period for casino games                             	|
-| chipname   	| Sets the name of your Casino Chips                                   	|
-| min        	| Set the minimum bet to play a game                                   	|
-| membership 	| Sets the membership names. 0 is granted on joining, 3 is the highest 	|
+ - [Overview](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#overview)
+ - [Features](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#features)
+ - [Command List](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#command-list)
+ - [Games](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#games)
+     - [All-In](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#all-in)
+     - [Coin](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#coin)
+     - [Cups](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#cups)
+     - [Dice](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#dice)
+     - [Hi-Lo](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#hi-lo)
+     - [War](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#war)
+     - [Blackjack](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#blackjack)
+ - [User Commands](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#user-commands)
+ - [Admin Commands](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#admin-commands)
+ - [Logging](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#logging)
+ - [Membership Auto System](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#membership-auto-system)
+ - [FAQ](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#faq)
+ - [Credits](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#credits)
+ 
 
-requires no prefix
+## Overview
+Casino started out as a remake of a modded economy made by Spriter. I didn't like that users were unable to update a core function of Red. Thus casino was born. It started out with only 4 games, and has grown to 7! The original code started out at about 300 lines, and has grown to over 2000. I hope that you enjoy using Casino as much as I have enjoyed making it for the community. My plugins will always be free and open source, so please don't hesitate to fork and make it better. All that I ask is that you credit me.
+
+## Features
+* Comes with different casino games. Blackjack, Dice, Coin, Cups, Hi-Lo, War, and All-in
+* Leaderboard System
+* Stats system. Track your wins/losses and more
+* Customizable game settings. Change payout multipliers, min/max bets, cooldowns, and access levels
+* Casino name and chip name changeable
+* Membership system. Add memberships that provide player benefits to the casino and set requirements like Days on server.
+* Membership auto-assign. No worries about adding memberships to players. Happens automatically and picks the best one.
+* Threshold system. Set a win threshold amount that withholds the winnings if amount exceeded until you approve it.
+* Logging system. Rotates to a new file every 10mb. Logs every administrative action and threshold exceed
+* built-in hooks to allow you to integrate other cogs with casino!
+
+
+## Command List
+
+### Requires casino prefix
    
-| Commands  	| Description                                                    	|
-|-----------	|----------------------------------------------------------------	|
-| coin      	| Bet on heads or tails                                          	|
-| cups      	| Pick a cup that is holding the gold coin. Choose 1, 2, 3, or 4 	|
-| blackjack 	| Modified Blackjack Game                                        	|
-| dice      	| Roll 2, 7, 11, or 12 to win                                    	|
-| allin     	| It's all or nothing. Bets everything you have.                 	|
+| Commands         | Description                                           | Commands         | Description                                            |
+|------------------|-------------------------------------------------------|------------------|--------------------------------------------------------|
+| approve          | Approve a user's pending chips                        | payday           | Gives you some chips                                   |
+| balance          | Shows your number of chips                            | removemembership | Remove a casino membership                             |
+| createmembership | Add a casino membership to reward that gives benefits | removeuser       | Remove a user from casino                              |
+| exchange         | Exchange chips for credits and credits for chips      | reset            | Resets casino to default settings. Keeps user data     |
+| info             | Shows information about the server casino             | stats            | Shows your casino play stats                           |
+| join             | Grants you general access to the casino               | toggle           | Opens and closes the casino                            |
+| leaderboard      | Displays Casino Leaderboard                           | transfer         | Transfers account data from old json. Limit 1 per user |
+| wipe             | Wipe casino server data                               | version          | Shows current Casino version                           |
+
+***
+
+### Requires the setcasino prefix
+   
+| Commands   | Description                                    | Commands        | Description                                         |
+|------------|------------------------------------------------|-----------------|-----------------------------------------------------|
+| access     | Set the access level for a game. Default is 0. | name            | Sets the name of the Casino.                        |
+| balance    | Sets a Casino member's chip balance            | payday          | Set the default payday amount with no membership    |
+| chipname   | Sets the name of your Casino chips.            | paydaytimer     | Set the cooldown on payday                          |
+| cooldown   | Set the cooldown period for casino games       | reqadd          | Add a requirement to a membership                   |
+| exchange   | Sets the exchange rate for chips or credits    | reqremove       | Remove a requirement to a membership                |
+| max        | Set the maximum bet to play a game             | threshold       | Sets a win amount that requires an admin to approve |
+| min        | Set the minimum bet to play a game             | thresholdtoggle | Turns on a chip win limit                           |
+| multiplier | Sets the payout multiplier for casino games    |                 |                                                     |
+
+***
+
+### Game Commands
+   
+| Commands  | Description                                                    |
+|-----------|----------------------------------------------------------------|
+| coin      | Bet on heads or tails                                          |
+| cups      | Pick a cup that is holding the gold coin. Choose 1, 2, 3, or 4 |
+| blackjack | Modified Blackjack Game                                        |
+| dice      | Roll 2, 7, 11, or 12 to win                                    |
+| allin     | It's all or nothing. Bets everything you have.                 |
+| hilo      | Pick High, Low, Seven. Lo is < 7 Hi is > 7. 12x payout on 7    |
+| war       | Modified War Card Game.                                        |
+
+## Games
+
+### All-In
+`[p]allin <multiplier>`
+
+All-In is an All-or-Nothing gamble. It wagers your entire chip balance. The higher the multiplier the lower your chance for success. If you use a 2 as your multiplier than your chances for success will be 1 in 4. The logic for this is a random number from 0 to multiplier + 1. If a 0 is picked then you win. Yes, the random number generating can pick 0. No this game is not rigged. This game has cannot have a threshold requirement.
+
+### Coin
+`[p]coin <choice> <bet>`
+
+Coin is a simple coin flip game. You must pick either heads or tails as your choice. This isn't case sensitive. The outcome will randomly pick heads or tails as an outcome. This game can have a threshold requirement.
+
+### Cups
+`[p]cups <cup> <bet>`
+
+This was modeled after a street game. There is a gold coin hiding under one of four cups. The cups are shuffled and the player may pick one. Only integers(1, 2, 3, 4) are accepted. Cannot use One or four. This game can have a threshold requirement.
+
+### Dice
+`[p]dice <bet>`
+
+Automatically rolls the dice for you. Produces a number from a random number generator(1-12). If a 2, 7, 11, or 12 is produced the player will win.
+
+
+### Hi-Lo
+`[p]hilo <choice> <bet>`
+**Aliases:** hl, hi-lo
+**Choice Aliases:** High, Hi, Low, Lo, Seven, 7
+
+Player has three choices. Pick **High** (8, 9, 10, 11, 12), **Low** (1, 2, 3, 4, 5, 6), or **Seven** (7). If the player
+picks 7 and wins, they will receive their bet * multiplier * 12. The 12 is hard coded into hi-lo because I feel this is fair. There is a 1/12 chance that a seven will show up, and a player will most likely not choose 7 because the odds are low. Thus the high payout. The multiplier can still be changed, but will also affects high and Low wins.
+
+### War
+`[p]war <bet>`
+
+War is based on the real life casino version of war. The dealer shuffles the deck and draws to cards face down. One for the player, and one for the dealer. The cards are then flipped. The higher card wins. In the result of a tie, the player has the option of going to war by typing war. 
+
+If the player decides to go to war his/her bet is doubled and three cards are burned(discarded) from the deck. Then, two more cards are drawn. If the player's hand is greater than **or equal** then the player wins. This is important difference, because the player must be higher on the first draw, but during war they only need to equal. The player wins the war, he/she only receives a multiplier for half the bet. The rest is pushed(returned) to the player. 
+
+If the player does not have enough credits to go to war, a player gives no response, or the player types surrender or ffs, then the player only loses half of their original bet.
+
+### Blackjack
+`[p]blackjack <bet>`
+**Aliases:** bj, 21
+
+Originally when I created blackjack I borrowed some old code I found on the web. It didn't work properly and was super basic. After tons of modifications, and optimizations I think that it is in a good place. 
+
+Blackjack draws 1 card face up for the dealer, and two cards face up for the player. The player may choose hit, stay, or double on their first turn. Doubling down when you do not have enough credits forces you to hit or stay. Double will double your bet, draw one card, and end the game. Choosing the stay will end the game. Choosing to hit will deal you another card face up, until you choose stay or have 21 or greater.
+
+When the game concludes the dealer will draw cards face up until it beats your score or busts. If the outcome results in a tie the bet will be pushed (returned).
+
+## User Commands
+WIP
+
+## Admin Commands
+WIP
+
+## Logging
+WIP
+
+## Membership Auto System
+WIP
+
+## FAQ
+WIP
+
+## Credits
+Special thanks to Aikaterna for always helping with pre-tests before I deploy, without him there would be many more bugs than usual. Special thanks to Spriter for the original concept on a modded economy and a special thanks to everyone in the community who uses this cog, I really never expected so many people to use and enjoy something I wrote in my spare time. Thank you all!
