@@ -184,6 +184,9 @@ Displays membership, chip balance, benefits from your current membership, any pe
 The default access level for every game is set to 0. A casino user with no membership will be able to access everything by default. Optionally, you can change a game's access level with this command. Remember to set a membership with a access level high enough to access anything you may have set. If you forget what you set the access level for, simply type `[p]casino info` which will display all the access levels for games.
 
 ### Approve
+`[p]casino approve <user>`
+
+Will approve any pending chips a user has. You can review the logs to receive more details about what happened when their chips became pending. This command will fail if the user is no longer on the server.
 
 ### Balance
 `[p]setcasino balance <user> <chips>`
@@ -231,26 +234,44 @@ Sets the payout multiplier for a game, excluding All-In. The multiplier accepts 
 Changes the default name of casino to your input.
 
 ### Payday
+`[p]setcasino payday <amount>`
+
+You can change the default amount received from a payday using this command. This will not affect memberships. If you want to change the amount someone with a membership receives from payday you will need to re-create the membership.
 
 ### Payday Timer
+`[p]setcasino paydaytimer <seconds>`
+
+Set how long a user must wait before they can receive a chip payday. This will affect users with memberships, as the cooldown reduction from a membership will not affect paydays.
 
 ### Remove Membership
 
 ### Remove User
+`[p]casino removeuser <user>`
+
+Will remove a user entirely from casino. This will delete all of their data. This command will prompt you to confirm before executing the command. Once deleted their data cannot be recovered!
 
 ### Requirement Add
 
 ### Requirement Remove
 
 ### Reset
+`[p]>casino reset`
+
+Resets casino back to it's default settings without removing the users data. You will be asked to confirm that you want to perform this action before it executes.
 
 ### Threshold
 
 ### Threshold Toggle
 
 ### Toggle
+`[p]casino toggle`
+
+This will open and close the casino. When the casino is closed no games can be played.
 
 ### Version
+`[p]casino version`
+
+Shows the current running version of casino. If you have a bug, please make sure you update casino first to make sure you are running on the current version. If the bug persists, then report it to me on my support channel or post an issue on Github.
 
 ### Wipe
 
