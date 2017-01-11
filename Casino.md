@@ -105,8 +105,8 @@ Automatically rolls the dice for you. Produces a number from a random number gen
 
 
 ### Hi-Lo
-`[p]hilo <choice> <bet>`
-**Aliases:** hl, hi-lo
+`[p]hilo <choice> <bet>`  
+**Aliases:** hl, hi-lo  
 **Choice Aliases:** High, Hi, Low, Lo, Seven, 7
 
 Player has three choices. Pick **High** (8, 9, 10, 11, 12), **Low** (1, 2, 3, 4, 5, 6), or **Seven** (7). If the player
@@ -122,7 +122,7 @@ If the player decides to go to war his/her bet is doubled and three cards are bu
 If the player does not have enough credits to go to war, a player gives no response, or the player types surrender or ffs, then the player only loses half of their original bet.
 
 ### Blackjack
-`[p]blackjack <bet>`
+`[p]blackjack <bet>`  
 **Aliases:** bj, 21
 
 Originally when I created blackjack I borrowed some old code I found on the web. It didn't work properly and was super basic. After tons of modifications, and optimizations I think that it is in a good place. 
