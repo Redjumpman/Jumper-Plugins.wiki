@@ -24,7 +24,6 @@ You can always contact me on discord @ Redjumpman#2375 if you need help beyond t
  - [Lottery](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery)
  - [Pokedex](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex)
  - [Raffle](https://github.com/Redjumpman/Jumper-Cogs/wiki/Raffle)
- - [Roulette](https://github.com/Redjumpman/Jumper-Cogs/wiki/Roulette)
  - [Russian Roulette](https://github.com/Redjumpman/Jumper-Cogs/wiki/Russianroulette)
  - [Shop](https://github.com/Redjumpman/Jumper-Cogs/wiki/Shop System)
  - [Tibia](https://github.com/Redjumpman/Jumper-Cogs/wiki/Tibia)
