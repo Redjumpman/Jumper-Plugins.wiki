@@ -29,7 +29,7 @@
  
 
 ## Overview
-Casino started out as a remake of a modded economy made by Spriter. I didn't like that users were unable to update a core function of Red. Thus casino was born. It started out with only 4 games, and has grown to 7! The original code started out at about 300 lines, and has grown to over 2000. I hope that you enjoy using Casino as much as I have enjoyed making it for the community. My plugins will always be free and open source, so please don't hesitate to fork and make it better. All that I ask is that you credit me.
+I am Redjumpman, and I developed Casino for Red Bot. Casino started out as a remake of a modded economy made by Spriter. I didn't like that users were unable to update a core function of Red Bot. Thus casino was born. It started out with only 4 games, and has grown to 7! The original code started out at about 300 lines, and has grown to over 2000. I hope that you enjoy using Casino as much as I have enjoyed making it for the community. My plugins will always be free and open source, so please don't hesitate to fork and make it better. All that I ask is that you credit me.
 
 ## Features
 * Comes with different casino games. Blackjack, Dice, Coin, Cups, Hi-Lo, War, and All-in
