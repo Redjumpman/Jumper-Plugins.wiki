@@ -206,6 +206,24 @@ This command will set a users balance to the number of chips specified. If the u
 Will change the name of your chips. This affects most outputs that talk about chips. Default is Jump chips. Just because.
 
 ### Create Membership
+`[p]casino createmembership`
+
+***
+   
+**Name:**  
+The name of the membership  
+**Cooldown Reduction:**
+  Reduces any cooldown set for games. Uses seconds, and does not affect payday timers.  
+**Access Level:**  
+You can set an access level will grant the ability to play a game with an access level = or less  
+**Color:**   
+ embed color when the player uses stats when they have this membership  
+**Requirement:**   
+One of four different requirements(Credits, Chips, DoS, or role) required to get this membership 
+
+***
+
+This command will walk you through the process of creating a membership. During this process you will create a name, payday amount, cooldown reduction, access level, color, and a requirement. You can only set one requirement during the creation process, but later you can add more using the reqadd command. Once a membership is created it will automatically be added to the list, and the auto updater will start assigning it to users who qualify. You can cancel the process any time by using your prefix + cancel. Example: `>cancel`. *Note* The auto updater is on a 5 minute rotation, so if a membership doesn't show up automagically, just give it some time to start the next cycle.
 
 ### Set Game Cooldowns
 `[p]setcasino cooldown <game> <seconds>`
@@ -235,7 +253,7 @@ Set the minimum bet for game. Works for all games except All-In. Cannot set a mi
 
 Sets the payout multiplier for a game, excluding All-In. The multiplier accepts floats, such as 2.5 for example.
 
-### Multiplier
+### Name
 `[p]setcasino name <name>`
 
 Changes the default name of casino to your input.
@@ -261,8 +279,14 @@ This will remove a membership from the list of memberships on your server. When 
 Will remove a user entirely from casino. This will delete all of their data. This command will prompt you to confirm before executing the command. Once deleted their data cannot be recovered!
 
 ### Requirement Add
+`[p]setcasino reqadd <membership>`
+
+This allows you to set an additional requirement for a membership. You can have one of each type: Role, DoS, Credits, and Chips. If you use this command to add the same requirement twice, it will override the previous. Please wait for the auto updater to cycle through for these changes to take affect.
 
 ### Requirement Remove
+`[p]setcasino reqremove <membership>`
+
+This removes a requirement from a membership. Please wait for the auto updater to cycle through for these changes to take affect.
 
 ### Reset
 `[p]>casino reset`
@@ -270,6 +294,11 @@ Will remove a user entirely from casino. This will delete all of their data. Thi
 Resets casino back to it's default settings without removing the users data. You will be asked to confirm that you want to perform this action before it executes.
 
 ### Threshold
+`[p]setcasino threshold <threshold>`
+
+This command will set a payout threshold. For example, if an admin sets a payout threshold of 5000 chips, than any win that exceeds 5000 chips will be with-held until an admin approves the amount. The details of the game and the pending amount can be found in the logs. The user is prompt a message letting them know that their winnings have been kept aside and that an admin will be required to release the chips. This can be done with the `[p]casino approve` command. Users should not attempt to place a bet that would yield over the threshold when an amount is still pending or their pending amount will be overridden. You can only have **ONE** set of  pending chips. 
+
+Thresholds affect all games except All-In. This is because All-In is already an all or nothing gamble and would be extremely discouraging if a threshold was set. Thresholds do not affect win/played stats.
 
 ### Threshold Toggle
 `[p]setcasino thresholdtoggle`
@@ -287,6 +316,9 @@ This will open and close the casino. When the casino is closed no games can be p
 Shows the current running version of casino. If you have a bug, please make sure you update casino first to make sure you are running on the current version. If the bug persists, then report it to me on my support channel or post an issue on Github.
 
 ### Wipe
+`[p]casino wipe <servername>`
+
+This will wipe a server's casino data. You can specify which server by name. You will be prompted to confirm the server you wish to delete by retyping in the server name. This data will be gone forever, so please think carefully before using this command.
 
 ## Logging
 Casino supports logging administrative actions. All commands that are performed by an admin and any threshold that is exceeded will be logged. The log file will continue to grow until it reaches 10mb. It will rotate to a new file, up to 5 times, before it will stop logging. The log is saved as a .txt file and is located in the data/JumperCogs/casino folder. This cannot be turned off.
@@ -295,7 +327,45 @@ Casino supports logging administrative actions. All commands that are performed 
 I created an event loop which will process all users, across all servers which have casino, to determine if a user meets the requirements for the memberships on that server. It will auto-assign the membership with the highest access level to the user. If a user met all requirements for a membership previously, but doesn't when the updater runs again, it will assign them to the next highest membership or None if they don't meet any.
 
 ## FAQ
-WIP
+**Q: Hey RJM, feature X in casino is not working for me. What do I do?**
+
+_A: First start by updating casino to ensure you are on the most current version. I try to release fixes as soon as they are reported to me. You can check your version by typing `[p]casino version`. If this still doesn't resolve your issue please post an issue on github. This helps to give me a reminder that I need to work on it._
+
+**Q: I really want to have feature X in casino. How can I get you to make it?**
+
+_A: I am always welcome to accepting new ideas for casino. If you have a new idea post it in my support channel on the Red Cog Support server. This doesn't guarantee that I'll implement it, but if I really like it, and depending on size and scope, I'll add it._
+
+**Q: I used casino back in the day, and I recently updated. All of my server memberships are gone!**
+
+_A: During the localization update I implemented a breaking change. But have no fear! I made it so that people could transfer their old account to **ONE** server. Before you could access casino from any server the bot was on, now it is localized to prevent cheating, and other people messing with the settings. Once an account is transfered to a server the old data is gone. So choose which server you want to be located on wisely._
+
+**Q: Can you add Poker?**
+
+_A: No. Poker involves a lot of player interaction and activity which might cause some rate limitations. The best thing to do is to find a bot that only does poker._
+
+**Q: Can you make casino global again?**
+
+_A: No. Stop asking._
+
+**Q: All of my users say that All-In is rigged. Is it?**
+
+_A: OMG. No it is not rigged. It uses Linear congruential generation to determine a number from 0 to your multiplier + 1. this is expressed as X<sub>n+1</sub> = (aX<sub>n</sub> + b)mod m_
+
+**Q: Can you make all the admin commands owner commands?**
+
+_A: No. You can do this yourself. Casino is general purpose. Feel free to edit it, but I will not explain how to, or fix it when you mess it up._
+
+**Q: Can I modify casino?**
+
+_A: Yes! Fork it, twerk it, and reverse it. Build on it, PR to me if you want. All of my stuff is open source, and I encourage you to transform it into whatever you wish. Don't expect me to help you when you mess it up. I only ask that you credit me as the original author._
+
+**Q: Will you make X output and embed?**
+
+_A: Not everything has to be an embed. If you can code, make it an embed and show me what you got! If it looks cool I'll add it in and credit you._
+
+**Q: Hey RJM! How do I support you?**
+
+_A: I love getting stars for my repo, but if you wish to contribute to me my homepage has a link to my paypal, and I'll be eternally gracious :D Keep spreading the word about Redbot with RJM's casino plugin and thank you for using it. :D_
 
 ## Credits
-Special thanks to Aikaterna for always helping with pre-tests before I deploy, without him there would be many more bugs than usual. Special thanks to Spriter for the original concept on a modded economy and a special thanks to everyone in the community who uses this cog, I really never expected so many people to use and enjoy something I wrote in my spare time. Thank you all!
+Special thanks to Aikaterna for always helping with tests before I deploy, without him there would be many more bugs than usual. Special thanks to Spriter for the original concept on a modded economy and a special thanks to everyone in the community who uses this cog, I really never expected so many people to use and enjoy something I wrote in my spare time. Thank you all!
