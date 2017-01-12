@@ -1,4 +1,4 @@
-# Casino
+# Casino Plugin Wiki
 
 ## Table of Contents
 
