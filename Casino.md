@@ -363,6 +363,10 @@ _A: Yes! Fork it, twerk it, and reverse it. Build on it, PR to me if you want. A
 
 _A: Not everything has to be an embed. If you can code, make it an embed and show me what you got! If it looks cool I'll add it in and credit you._
 
+**Q: Do you have any plans to translate your cogs?**
+
+_A: I would love to have my cogs translated to a few different languages. With that said, I have never done a translation before. I have some idea of how to do it, but I'm just not there yet. In the mean time, if you are fluent in a language other than English, and would be willing to translate please send me a DM. Let me know what language you speak, and I will contact you when I begin adding in the language packs. I will make sure to credit you as the translator._
+
 **Q: Hey RJM! How do I support you?**
 
 _A: I love getting stars for my repo, but if you wish to contribute to me my homepage has a link to my paypal, and I'll be eternally gracious :D Keep spreading the word about Redbot with RJM's casino plugin and thank you for using it. :D_
