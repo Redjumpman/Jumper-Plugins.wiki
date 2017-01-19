@@ -19,7 +19,7 @@ async def test(self, *, message):
 **Method 2** (Whispering a specific different user)
 
 ```Python
-@commands.command() #Here we are getting the member object
+@commands.command() # Here we are getting the member object
 async def commandname(self, ctx, user: Discord.member):
     await self.bot.send_message(user, message)
 ```
