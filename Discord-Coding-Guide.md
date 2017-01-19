@@ -1,6 +1,6 @@
 # Coding FAQ Guide
 
-The purpose of this guide is not to teach you python, but to help you better understand how red interacts with the python discord API wrapper, and to answer common questions. If you have something you think I should add to this guide, let me know.
+The purpose of this guide is not to teach you python, but to help you better understand how red interacts with the python discord API wrapper, and to answer common questions. If you have something you think I should add to this guide, let me know. Remember, there is always more than one way to skin a cat. Not all of the examples below are the best, or only way to achieve the end result, but they will work.
 
 ### How do you make the bot say something in chat?
 
