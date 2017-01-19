@@ -8,15 +8,15 @@ The purpose of this guide is not to teach you python, but to help you better und
 
 ### How do you make the bot whisper / DM / PM ?
 
-**Method 1**  
+**Method 1** (Whispering the person who used the command)  
   
 ```Python
 @commands.command()
-async def commandname(self, ctx, user: Discord.member):  # You need to pass ctx as an argument
+async def test(self, *, message):
     await self.bot.whisper(message)
 ```  
 
-**Method 2** (Whispering a different user)
+**Method 2** (Whispering a specific different user)
 
 ```Python
 @commands.command() #Here we are getting the member object
@@ -42,36 +42,40 @@ async def commandname(self, ctx):
 
 ### How do I integrate my cog with another cog?
 
+When using another cog for "integration" you are essentially calling the functions that were defined in that cog and executing them. This ensures you do not alter or corrupt anything if the cog changes. I use economy as an example here, because it will be the most common that is integrated with cogs. For a full list of economy bank functions check the code [here](https://github.com/Twentysix26/Red-DiscordBot/blob/develop/cogs/economy.py)
+
+**Example**
+
 ```Python
-@commands.command()
+@commands.command(pass_context=True)
 async def commandname(self, ctx):
     user = ctx.message.author # Member object of command issuer, required argument in the economy function.
 bank = self.bot.get_cog("Economy").bank # we use .bank at the end to specify we want to use the bank class
 bank.withdraw_credits(user, credits) # This function requires two arguments: Member object, and an integer/float
 ```
 
-When using another cog for "integration" you are essentially calling the functions that were defined in that cog and executing them. This ensures you do not alter or corrupt anything if the cog changes. I use economy as an example here, because it will be the most common that is integrated with cogs. For a full list of economy bank functions check the code [here](https://github.com/Twentysix26/Red-DiscordBot/blob/develop/cogs/economy.py)
-
 
 ### How do I make a command usable by Owner/Admin/Mod
+
+Redbot is packaged with some nice modified utilities that help us perform a variety of checks to authorize
+execution of a command.
 
 ```Python
 from .utils import checks
 
 @commands.command()
-@checks.admin_or_permissions(manage_server=True) # This under a command will require a user to have those permissions
+# This under a command will check if the user is an admin or it has the manage server permission
+@checks.admin_or_permissions(manage_server=True)
 ```
+Other examples:
+`@checks.mod_or_permissions()`  
+`@checks.is_owner()  
+`serverowner_or_permissions()`
 
-For mods use `@checks.mod_or_permissions(manage_messages=True)`  
-for owners use `@checks.is_owner()  
 In server settings on your discord server, look in Roles.  
 You will see on the right: "GENERAL PERMISSIONS"  
-These can be used to pass in place of manage_server or manage_messages  
-**Example: **
- 
-```Python
-@checks.mod_or_permissions(kick_members=True)
-```
+These can be used to pass as keyword arguments.
+For more information look at checks.py in your utils folder located in cogs/utils
 
 ### How do I make a group command / make commands start with the same 'pre-command'
 
@@ -81,6 +85,7 @@ These can be used to pass in place of manage_server or manage_messages
 @commands.group(name="example", pass_context=True)
     async def _example(self, ctx):
         """Tell users what your group command is all about here"""
+        
         if ctx.invoked_subcommand is None:
             await send_cmd_help(ctx)
 
@@ -124,7 +129,7 @@ _Example using BeautifulSoup4_
 try:   # check if BeautifulSoup4 is installed
     from bs4 import BeautifulSoup
     soupAvailable = True # This is like using a flag or a switch that we use later
-except:
+except ImportError:
     soupAvailable = False
 
 # at the very bottom in your setup...
@@ -143,7 +148,7 @@ def setup(bot):
 message = "```Hello World```"
 await self.bot.say(message)
 
-# OR when you are going to cram a bunch of other stuff in there
+# OR when you are going to cram a bunch of other stuff in there you can use multiple assignment
 
 message = "```"
 message += "Hello World"
@@ -191,15 +196,16 @@ There are a lot of steps to this process, but here are the minimum you would nee
 
 ```Python
 import os # This is required because you will be creating folders/files
-from .utils.dataIO import fileIO  # This is pulled from Twentysix26's utils
+from .utils.dataIO import dataIO  # This is pulled from Twentysix26's utils
 
 def __init__(self, bot):
         self.bot = bot
-        self.rrgame = fileIO("data/cogfolder/filename.json", "load")
+        self.file_path = data/cogfolder/filename.json"
+        self.json_data = dataIO.load_json(self.file_path) 
 
 # all your commands and code
 # would be the meat in this sandwich
-# Right here
+# Right here. MMmmm. Tasty
 
 def check_folders(): # This is how you make your folder that will hold your data for your cog
     if not os.path.exists("data/cogfolder"): # Checks if it exists first, if it does then nothing executes
@@ -217,9 +223,9 @@ def check_files(): # This is how you check if your file exists and let's you cre
               "Config": {"Min Bet": 50}}
 
     f = "data/cogfolder/filename.json" # f is the path to the file
-    if not fileIO(f, "check"): # Checks if the path to th file exists
+    if not dataIO.is_valid_json(f): # Checks if file in the specified path exists
         print("Creating default filename.json...") # Prints in console to let the user know we are making this file
-        fileIO(f, "save", system) # If you didn't use system you could type fileIO(f, "save", {})
+        dataIO.save_json(f, system) # If you didn't use a default structure you could type: dataIO.save_json(f, {})
 
 
 def setup(bot):
@@ -280,14 +286,39 @@ async def mycommand(self, ctx):
 ### How do I PM/DM/Whisper everyone with a certain role?
 
 ```Python
-@commands.command()
-async def mycommand(self, ctx):
-    names = self.role_check("Role Name", ctx) # call the function we made below to search for a role such as "Admin"
-    destinations = [m for m in ctx.message.server.members if m.name in names] # list comprehension to get member object
+import discord
+from discord.ext import commands
+
+
+@commands.command(pass_context=True)
+async def mycommand(self, ctx, role: discord.Member):
+    destinations = [m for m in ctx.message.server.members if role in m.roles] # list comprehension to filter members
     for destination in destinations: # Loop through our list of objects, to send a message one by one
         await self.bot.send_message(destination, message)
-
-def role_check(self, role, ctx):
-    return [m.name for m in ctx.message.server.members if role.lower() in [str(r).lower() for r in m.roles] and
-            str(m.status) != 'offline']
 ```
+
+### How do I make an output a cool embed?
+
+**Example:**
+
+```Python
+@commands.command(pass_context=True)
+async def mycommand(self, ctx):
+    
+    author_name = ctx.message.author
+    description = ("Short little description with a link to "
+                   "the [guide](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide)")
+    field_name = "Generic Name"
+    field_contents = "Example contents for this field"
+    footer_text = "Hi. I am a footer text. I look small when displayed.
+
+    embed = discord.Embed(colour=0xFF0000, description=description) # Can use discord.Colour() as well
+    embed.title = "Cool title for my embed"
+    embed.set_author(name=str(author.name), icon_url=author.avatar_url)
+    embed.add_field(name=field_name, value=field_contents) # Can add multiple fields.
+    embed.set_footer(text=footer_text)
+    
+    await self.bot.say(embed=embed)
+```
+
+For more information on embeded messages, please check out this [page](http://discordpy.readthedocs.io/en/latest/api.html#embed) on the discord py docs.
