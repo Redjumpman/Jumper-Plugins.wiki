@@ -34,7 +34,7 @@ async def commandname(self, ctx):
     await self.bot.send_file(channel, image)
 ```
 
-### How do I make a command useable in a PM/DM/Whisper?
+### How do I make a command use able in a PM/DM/Whisper?
 
 ```Python
 @commands.command(no_pm=True)  # Default is True, and you can just omit it from the arguments as well.
@@ -170,7 +170,7 @@ message += "```"
 await self.bot.say(message)
 ```
 
-### How do I save information / How do I use fileIO / How do I use JSON
+### How do I save information / How do I use dataIO / How do I use JSON
 
 _JSON is a file type which allows you to store key, value pairs and can be deeply nested._
 _Using fileIO you can read and write to these files. This is extremely useful when you have dynamic data. You should always inform the user that your cog will create one of these files. Here is an example of a dictionary created from my cog Russian Roulette:_
