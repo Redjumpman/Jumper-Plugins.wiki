@@ -207,10 +207,11 @@ def __init__(self, bot):
 # would be the meat in this sandwich
 # Right here. MMmmm. Tasty
 
+# Substitute cogfolder with the name of the folder you want created  
 def check_folders(): # This is how you make your folder that will hold your data for your cog
-    if not os.path.exists("data/cogfolder"): # Checks if it exists first, if it does then nothing executes
-        print("Creating data/cogfolder folder...")  # You can put what you want here. Prints in console for the user
-        os.makedirs("data/roulette") # This makes the directory
+    if not os.path.exists("data/cogfolder"): # Checks if it exists first, if it does, then nothing executes
+        print("Creating data/cogfolder folder...")  # You can put what you want here. Prints in console for the owner
+        os.makedirs("data/cogfolder") # This makes the directory
 
 
 def check_files(): # This is how you check if your file exists and let's you create it
