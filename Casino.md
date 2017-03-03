@@ -21,6 +21,7 @@
      - [Leaderboard](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#leaderboard)
      - [Payday](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#payday)
      - [Stats](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#stats)
+     - [Transfer](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#transfer)
  - [Admin Commands](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#admin-commands)
  - [Logging](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#logging)
  - [Membership Auto System](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino/#membership-auto-system)
@@ -29,7 +30,7 @@
  
 
 ## Overview
-I am Redjumpman, and I developed Casino for Red Bot. Casino started out as a remake of a modded economy made by Spriter. I didn't like that users were unable to update a core function of Red Bot. Thus casino was born. It started out with only 4 games, and has grown to 7! The original code started out at about 300 lines, and has grown to over 2000. I hope that you enjoy using Casino as much as I have enjoyed making it for the community. My plugins will always be free and open source, so please don't hesitate to fork and make it better. All that I ask is that you credit me.
+I am Redjumpman and I developed Casino for Red Bot. Casino started out as a remake of a modded economy made by Spriter. I didn't like that users were unable to update a core function of Red Bot. Thus casino was born. It started out with only 4 games, and has grown to 7! The original code started out at about 300 lines, and has grown to over 2000. I hope that you enjoy using Casino as much as I have enjoyed making it for the community. My plugins will always be free and open source, so please don't hesitate to fork and make it better. All that I ask is that you credit me.
 
 ## Features
 * Comes with different casino games. Blackjack, Dice, Coin, Cups, Hi-Lo, War, and All-in
@@ -50,14 +51,15 @@ I am Redjumpman, and I developed Casino for Red Bot. Casino started out as a rem
    
 | Commands         | Description                                           | Commands         | Description                                            |
 |------------------|-------------------------------------------------------|------------------|--------------------------------------------------------|
-| approve          | Approve a user's pending chips                        | payday           | Gives you some chips                                   |
+| approve          | Approve a user's pending chips                        | payday           | Gives you some chips  
 | balance          | Shows your number of chips                            | removemembership | Remove a casino membership                             |
 | createmembership | Add a casino membership to reward that gives benefits | removeuser       | Remove a user from casino                              |
 | exchange         | Exchange chips for credits and credits for chips      | reset            | Resets casino to default settings. Keeps user data     |
 | info             | Shows information about the server casino             | stats            | Shows your casino play stats                           |
 | join             | Grants you general access to the casino               | toggle           | Opens and closes the casino                            |
-| leaderboard      | Displays Casino Leaderboard                           | transfer         | Transfers account data from old json. Limit 1 per user |
-| wipe             | Wipe casino server data                               | version          | Shows current Casino version                           |
+| leaderboard      | Displays Casino Leaderboard                           | acctransfer      | Transfers account data from old json. Limit 1 per user |
+| wipe             | Wipe casino server data                               | version          | Shows current Casino version                           
+| transfer        | Transfer chips to another user
 
 ***
 
@@ -72,7 +74,8 @@ I am Redjumpman, and I developed Casino for Red Bot. Casino started out as a rem
 | exchange   | Sets the exchange rate for chips or credits    | reqremove       | Remove a requirement to a membership                |
 | max        | Set the maximum bet to play a game             | threshold       | Sets a win amount that requires an admin to approve |
 | min        | Set the minimum bet to play a game             | thresholdtoggle | Turns on a chip win limit                           |
-| multiplier | Sets the payout multiplier for casino games    |                 |                                                     |
+| multiplier | Sets the payout multiplier for casino games    | transferlimit   | Limit amount of chips a user can transfer
+| transfercd | Set the cooldown for transferring chips.
 
 ***
 
@@ -182,6 +185,11 @@ Will give you a lump sum of chips, in the same way that payday works in Economy.
 Displays membership, chip balance, benefits from your current membership, any pending chips from games you exceeded the payout threshold on, your play/win stats for each game, and your current remaining cooldown for each game. The output will look like this:
 
 ![Casino Stats](https://i.gyazo.com/42194361fcff4cf7b0a0141226790d8d.png)
+
+### Transfer
+`[p]casino transfer <user> <amount>`
+
+Allows you to transfer chips to another user. You can set a transfer limit by using the command `>setcasino transferlimit <amount>`. 
 
 ## Admin Commands
 
@@ -310,6 +318,18 @@ Toggles thresholding on/off . Make sure you set a threshold amount using `[p]set
 
 This will open and close the casino. When the casino is closed no games can be played.
 
+### Transfer Cooldown
+`[p]setcasino transfercd <seconds>`
+
+Set the cooldown (in Seconds) for transfer. This is used to prevent spams and scripts. There is a mandatory five second
+cooldown that is set on top of any cooldown you set. This will work in-conjunction with transfer limits so you can better
+moderate your server. Default is 30 seconds (+5).
+
+### Transfer Limit
+`[p]setcasino transferlimit <limit>`
+
+Set a limit to the amount that can be transferred. This will prevent anyone who may have manipulated the system from transferring large sums at once. Set the limit with respect to those instances. Default is 1000 chips.
+
 ### Version
 `[p]casino version`
 
@@ -327,6 +347,10 @@ Casino supports logging administrative actions. All commands that are performed 
 I created an event loop which will process all users, across all servers which have casino, to determine if a user meets the requirements for the memberships on that server. It will auto-assign the membership with the highest access level to the user. If a user met all requirements for a membership previously, but doesn't when the updater runs again, it will assign them to the next highest membership or None if they don't meet any.
 
 ## FAQ
+**Q: Sometimes when I try to play a game, it doesn't do anything, but eventually it works. Why?**
+
+_A: Good question. The reason is that all games have a built-in, mandatory cooldown of five seconds. This prevents spamming and overloading the bot. This cooldown is applied before any cooldowns you set administratively._
+
 **Q: Hey RJM, feature X in casino is not working for me. What do I do?**
 
 _A: First start by updating casino to ensure you are on the most current version. I try to release fixes as soon as they are reported to me. You can check your version by typing `[p]casino version`. If this still doesn't resolve your issue please post an issue on github. This helps to give me a reminder that I need to work on it._
