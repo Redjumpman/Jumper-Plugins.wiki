@@ -49,17 +49,18 @@ I am Redjumpman and I developed Casino for Red Bot. Casino started out as a rema
 
 ### Requires casino prefix
    
-| Commands         | Description                                           | Commands         | Description                                            |
-|------------------|-------------------------------------------------------|------------------|--------------------------------------------------------|
-| approve          | Approve a user's pending chips                        | payday           | Gives you some chips  
-| balance          | Shows your number of chips                            | removemembership | Remove a casino membership                             |
-| createmembership | Add a casino membership to reward that gives benefits | removeuser       | Remove a user from casino                              |
-| exchange         | Exchange chips for credits and credits for chips      | reset            | Resets casino to default settings. Keeps user data     |
-| info             | Shows information about the server casino             | stats            | Shows your casino play stats                           |
-| join             | Grants you general access to the casino               | toggle           | Opens and closes the casino                            |
-| leaderboard      | Displays Casino Leaderboard                           | acctransfer      | Transfers account data from old json. Limit 1 per user |
-| wipe             | Wipe casino server data                               | version          | Shows current Casino version                           
-| transfer        | Transfer chips to another user
+| Commands         	| Description                                           	| Commands         	| Description                                            	|
+|------------------	|-------------------------------------------------------	|------------------	|--------------------------------------------------------	|
+| approve          	| Approve a user's pending chips                        	| payday           	| Gives you some chips                                   	|
+| balance          	| Shows your number of chips                            	| removemembership 	| Remove a casino membership                             	|
+| createmembership 	| Add a casino membership to reward that gives benefits 	| removeuser       	| Remove a user from casino                              	|
+| exchange         	| Exchange chips for credits and credits for chips      	| reset            	| Resets casino to default settings. Keeps user data     	|
+| info             	| Shows information about the server casino             	| stats            	| Shows your casino play stats                           	|
+| join             	| Grants you general access to the casino               	| toggle           	| Opens and closes the casino                            	|
+| leaderboard      	| Displays Casino Leaderboard                           	| acctransfer      	| Transfers account data from old json. Limit 1 per user 	|
+| wipe             	| Wipe casino server data                               	| version          	| Shows current Casino version                           	|
+| transfer         	| Transfer chips to another user                        	| forceupdate      	| Force applies older patches                            	|
+| memberships      	| Shows all memberships on the server                   	|                  	|                                                        	|
 
 ***
 
@@ -173,6 +174,10 @@ This command displays by default the top users on the server based on chip balan
 
 ![Leaderboard Place](https://i.gyazo.com/f76d309334abd9c612c74cd70ecc3668.png)
 
+### Memberships
+`[p]casino memberships`
+
+Displays the list of memberships on the server. Will likely be expanded in a future update.
 
 ### Payday
 `[p]casino payday`
@@ -245,6 +250,16 @@ Accepted Rate inputs: floats  **Note** This floating number will be turned into 
 Accepted currency inputs: Chips, Credits  
 
 Sets the exchange rate for chips or credits. By default everything is set to one. It accepts floating numbers, IE 2.5, 13.2, etc. The decimal number will be converted in a fraction to show the ratio when a user initiates an exchange. Be careful when using this command. You do not want users to artificially create credits or chips on your server by washing their chips or credits back and forth.
+
+### Force Update
+`[p]casino forceupdate`
+
+The purpose of this command is to prevent any issues that might have arose when updating to a version of casino
+when a patch fails. If a patch fails to run completely, it may still report that you are using the latest version.
+This could be the result of any number of factors. This command will allow you to run all of the relevant patches
+to force update your JSON to match the latest version. This command does not update your casino to the latest version
+on github, but applies the older patches. This command may **only** be used by the bot owner. 
+
 
 ### Max
 `[p]setcasino max <game> <maxbet>`
