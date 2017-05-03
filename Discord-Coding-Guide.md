@@ -2,6 +2,8 @@
 
 The purpose of this guide is not to teach you python, but to help you better understand how red interacts with the python discord API wrapper, and to answer common questions. If you have something you think I should add to this guide, let me know. Remember, there is always more than one way to skin a cat. Not all of the examples below are the best, or the only way to achieve the end result, but they will work.
 
+If you find these examples helpful star my repo above and let me know what I might be able to add to help in the future.
+
 ### How do you make the bot say something in chat?
 
 `await self.bot.say(message)`
