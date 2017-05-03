@@ -34,7 +34,7 @@ async def commandname(self, ctx):
     await self.bot.send_file(channel, image)
 ```
 
-### How do I make a command use able in a PM/DM/Whisper?
+### How do I make a command usable in a PM/DM/Whisper?
 
 ```Python
 @commands.command(no_pm=True)  # Default is True, and you can just omit it from the arguments as well.
@@ -67,7 +67,7 @@ from .utils import checks
 # This under a command will check if the user is an admin or it has the manage server permission
 @checks.admin_or_permissions(manage_server=True)
 ```
-Other examples:
+Other examples:  
 `@checks.mod_or_permissions()`  
 `@checks.is_owner()  
 `serverowner_or_permissions()`
