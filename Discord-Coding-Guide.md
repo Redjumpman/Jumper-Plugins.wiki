@@ -282,7 +282,7 @@ _In place of requests use aiohttp_
 
 ```Python
 
-@commands.command
+@commands.command(pass_context=True)
 async def mycommand(self, ctx):
     server = ctx.message.server
     user = ctx.message.author
