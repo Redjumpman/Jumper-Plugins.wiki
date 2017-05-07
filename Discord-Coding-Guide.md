@@ -242,14 +242,17 @@ def setup(bot):
 
 _see more on this_ [here](https://twentysix26.github.io/Red-Docs/red_guide_command_args/)
 
+In this example we set a variable "author" as the author object. We obtain this through passing
+ctx and accessing that information. ctx must always be the first argument when passed (after self).
+We set user to be the user object for the discord member. 
 ```Python
-@commands.command()
+@commands.command(pass_context=True)
 async def mycommand(self, ctx, user: Discord.member):
     author = ctx.message.author
-    author.id # This is your user id number
-    user.id # This is the discord member's id
-    author.name # this is the user's id
-    user.name # This is the discord member's name
+    author.id # This is your author id number
+    user.id # This is the user's id
+    author.name # This is the author's id
+    user.name # This is the user's name
 ```
 
 ### How do I use variables in my strings  / How do I use formatted string literals
