@@ -22,7 +22,7 @@ async def test(self, *, message):
 
 ```Python
 @commands.command() # Here we are getting the member object
-async def commandname(self, ctx, user: Discord.member):
+async def commandname(self, ctx, user: discord.Member):
     await self.bot.send_message(user, message)
 ```
 
@@ -247,7 +247,7 @@ ctx and accessing that information. ctx must always be the first argument when p
 We set user to be the user object for the discord member. 
 ```Python
 @commands.command(pass_context=True)
-async def mycommand(self, ctx, user: Discord.member):
+async def mycommand(self, ctx, user: discord.Member):
     author = ctx.message.author
     author.id # This is your author id number
     user.id # This is the user's id
