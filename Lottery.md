@@ -21,7 +21,7 @@
      - [Default](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#default)
      - [Role](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#role)
 ---
-### Command List
+## Command List
 
 **Lottery Commands**  
 *These commands require the lottery prefix*
