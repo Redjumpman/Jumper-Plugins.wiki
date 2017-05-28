@@ -1,3 +1,26 @@
+## Table of Contents
+
+ - [Overview](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#overview)
+ - [Features](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#features)
+ - [Command List](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#command-list)
+ - [Lottery Commands](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#lottery-commands)
+     - [Delete](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#delete)
+     - [Edit](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#edit)
+     - [End](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#end)
+     - [Enter](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#enter)
+     - [Reset](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#reset)
+     - [Setup](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#setup)
+     - [Signup](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#signup)
+     - [Start](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#start)
+     - [Stats](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#stats)
+     - [Status](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#status)
+     - [Version](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#version)
+     - [View Loadout](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#view-loadout)
+
+ - [Set Lottery Commands](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#set-lottery-commands)
+     - [Default](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#default)
+     - [Role](https://github.com/Redjumpman/Jumper-Cogs/wiki/Lottery/#role)
+---
 ### Command List
 
 **Lottery Commands**  
