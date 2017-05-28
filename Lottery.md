@@ -1,18 +1,13 @@
 ### Command List
 
-| Commands 	| Description                                         	|
-|----------	|-----------------------------------------------------	|
-| Play     	| This let's a user play in an on-going lottery       	|
-| Start    	| Begins a lottery. Can set restrictions and timers   	|
-| Signup   	| This creates a lottery membership for the user     	|
-| Stats    	| Retrieves a user's lottery stats                    	|
-| End      	| This will manually stop a lottery even with a timer   |
-| Prize    	| Adds an optional point prize for the lottery winner 	|
-| Info    	| General information about this plugin          	|
-| Version    	| Displays the version of lottery you have installed 	|
-| Role    	| Set the required role for lottery membership  	|
-| Auto Freeze   | Will freeze memberships without signup role   	|
-| Fun      	| Add/Removes some fun text to picking the winner     	|
+| Commands | Description                                    | Commands    | Description                                   |
+|----------|------------------------------------------------|-------------|-----------------------------------------------|
+| Delete   | Deletes a lottery loadout                      | Setup       | Allows you to create custom a lottery loadout |
+| Edit     | Edits a lottery loadout                        | Signup      | Signs you up to track lottery stats           |
+| End      | Manually ends a lottery                        | Start       | Starts a lottery.                             |
+| Enter    | Enters you into an active lottery              | Stats       | Shows your tracked lottery stats              |
+| Reset    | Force resets the lottery system                | Status      | Check if a lottery is active                  |
+| Version  | Shows the current installed version of lottery | Viewloadout | View the parameters set for a loadout         |
 ---
 ### Explanations
 ---
