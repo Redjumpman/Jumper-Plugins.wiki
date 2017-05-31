@@ -202,7 +202,7 @@ from .utils.dataIO import dataIO  # This is pulled from Twentysix26's utils
 
 def __init__(self, bot):
         self.bot = bot
-        self.file_path = data/cogfolder/filename.json"
+        self.file_path = "data/cogfolder/filename.json"
         self.json_data = dataIO.load_json(self.file_path) 
 
 # all your commands and code
