@@ -175,7 +175,7 @@ await self.bot.say(message)
 ### How do I save information / How do I use dataIO / How do I use JSON
 
 _JSON is a file type which allows you to store key, value pairs and can be deeply nested._
-_Using fileIO you can read and write to these files. This is extremely useful when you have dynamic data. You should always inform the user that your cog will create one of these files. Here is an example of a dictionary created from my cog Russian Roulette:_
+_Using DataIO you can read and write to these files. This is extremely useful when you have dynamic data. You should always inform the user that your cog will create one of these files. Here is an example of a dictionary created from my cog Russian Roulette:_
 
 ```JSON
 {
