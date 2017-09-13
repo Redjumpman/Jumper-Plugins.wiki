@@ -1,5 +1,8 @@
 # Pokedex Plugin Wiki
 
+# Special Thanks
+Special thanks to Claire on discord for their hard work and dedication. Claire searched through over 800 Pokémon + forms/colors/megas/variants. Without their help, tons and tons of bugs would have taken forever to fix and the pokedex cog would have stayed in the mess of regex hell. 
+
 ## Table of Contents
  - [Overview](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#overview)
  - [Features](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#features)
@@ -29,6 +32,15 @@ Pokedex was the first plugin I worked on for Red bot. It has gone through many i
 
 ## Command List
 
+| Commands         | Description                                          |
+|------------------|------------------------------------------------------|
+| pokedex          | Search for information on a Pokémon                  |
+| pokemon item     | Get a description of an item in the Pokémon universe |
+| pokemon location | Get a Pokémon's catch location                       |
+| pokemon moveset  | Search for a Pokémon's move set                      |
+| pokemon tmset    | Search for a Pokémon's learn set                     |
+| pokemon version  | Display the Pokedex cog's version                    |
+
 ## Commands
 
 ### Pokedex
@@ -39,7 +51,8 @@ This command uses a custom csv file included in your data/pokedex/ folder to out
 The file, pokemon.csv, MUST be in the folder for this command to work properly.
 A dash should be used when denoting a mega, alola, form, color, or variant.
 This commmand is not case sensitive. All hyperlinks will take you to Bulbapedia for the 
-appropriate information. A Pokémon's primary type will determine the embed's color.
+appropriate information. A Pokémon's primary type will determine the embed's color. This command also has
+a built in alias set to dex.
 
 Finally, the stats displayed are based on the generation it was introduced. The stats of many older Pokémon,
 such as Alakazam, have received multiple stat adjustments over the course of several generations. Please
@@ -129,4 +142,8 @@ _A: Report bugs, submit prs, help others, and work to help improve the experienc
 
 
 ## Credits
-Special thanks to Claire for helping me go through 800+ Pokémon + forms/colors/megas/variants. Without their help, tons and tons of bugs would have taken forever to fix and pokedex would have stayed in the mess of regex hell. 
+Claire - Tester
+Aikaterna - Tester
+Bulbapedia - Resource
+Pokemondb - Resource
+All information provided by this cog, within the Pokémon universe, is the intellectual property of Nintendo Co., Ltd., Creatures Inc., and Game Freak Inc.
