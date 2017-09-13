@@ -99,6 +99,10 @@ Some Pokémon, such as starters, will only display the town they are received in
 
 ## FAQ
 
+**Q: Why did you change the group command from pokedex to pokemon?**
+
+_A: Typing something like `[p]pokedex pokemon charizard-mega y' is so wordy. Sure you can make an alias, but not everyone who uses my cogs understand how to make an alias. Additionally, a command is probably too wordy if you feel like it needs an alias in the first place._
+
 **Q: Hey. Why do Pokémon like Geodude have gen I stats? Aren't we on Gen VII now?**
 
 _A: Pokedex will display the stats based on the generation it was introduced. See [pokedex](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#pokedex)_
