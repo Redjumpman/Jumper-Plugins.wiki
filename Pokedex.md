@@ -1,116 +1,128 @@
-### Commands
+# Pokedex Plugin Wiki
 
-| Commands  	| Description                                 	|
-|-----------	|---------------------------------------------	|
-| moveset   	| Get a pokemon's moveset by generation(1-6). 	|
-| location  	| Get a pokemon's catch location.             	|
-| stats     	| Get a pokemon's base stats.                 	|
-| pokemon   	| Get a pokemon's pokedex info.               	|
-| item      	| Get a description of an item.               	|
-| evolution 	| Show a pokemon's evolution chain            	|
-_Commands should start with the prefix **pokedex** or **dex**_
-
----
-###*Exceptions*
-When searching for nidorans use ```nidoran-m``` for Male and ```nidoran-f``` for females
-Also if an item has two words, I.E. (super potion, poke ball, super rod) write a hyphen for space like this:  
-```super-potion, poke-ball, super-rod.```
-
-####Pokemon
-
-```<p>pokedex pokemon pikachu``` 
+## Table of Contents
+ - [Overview](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#overview)
+ - [Features](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#features)
+ - [Command List](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#command-list)
+ - [Commands](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#commands)
+     - [Pokedex](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#pokedex)
+     - [Move Set](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#move-set)
+     - [TM Set](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#tm-set)
+     - [Item](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#item)
+     - [Location](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#location)
+ - [FAQ](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#faq)
+ - [Credits](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#credits)
  
-**Sample Output:**  
 
-    Pokedex     Data
-    National №  025
-    Type        Electric
-    Species     Mouse Pokémon
-    Height      1′4″ (0.41m)
-    Weight      13.2 lbs (6.0 kg)
-    Abilities   StaticLightning Rod (hidden ability)
-    Local №     025 (Red,Blue,Yellow,FireRed,LeafGreen)022 (Gold,Silver,Crystal)156 (Ruby,Sapphire,Emerald)104  
-    (Diamond,Pearl)104 (Platinum)022 (HeartGold,SoulSilver)036 (X,Y)163 (Omega Ruby,Alpha Sapphire)
+## Overview
+Pokedex provides important and crucial information about Pokémon to your discord server. A pokedex search will give you base stats, resistances/weaknesses, abilities, and more. Important information, such as abilities, are hyperlinked to take you to Bulbapedia for more information. This cog also provides information on move sets, TM learn sets, item information, and where to catch specific Pokémon.
 
-![](http://img.pokemondb.net/artwork/pikachu.jpg)
+Pokedex was the first plugin I worked on for Red bot. It has gone through many iterations since it was first written and holds a special place in my heart. Without this cog, I may not have learned Python or made anything else for Red.
 
-####Moveset
-  
-```<p>pokedex moveset IV charmander``` or ```<p>pokedex moveset 4 charmander```  
+## Features
+* Pokedex information
+* Pokedex supports Aolola, Forms, Megas, Colors, and Variants  
+* TM Learn Set Searches
+* Search For Items
+* Catch Locations
+* Move Set Information
+
+## Command List
+
+## Commands
+
+### Pokedex
+`[p]pokedex <pokemon>`
+
+**NOTE: The bot must have permission to send embedded text for this command to function.**
+This command uses a custom csv file included in your data/pokedex/ folder to output this data.
+The file, pokemon.csv, MUST be in the folder for this command to work properly.
+A dash should be used when denoting a mega, alola, form, color, or variant.
+This commmand is not case sensitive. All hyperlinks will take you to Bulbapedia for the 
+appropriate information. A Pokémon's primary type will determine the embed's color.
+
+Finally, the stats displayed are based on the generation it was introduced. The stats of many older Pokémon,
+such as Alakazam, have received multiple stat adjustments over the course of several generations. Please
+refer to their respective Bulbapedia page for more information.
  
-**Sample Output:**  
+**Examples:**    
+Regular:    [p]pokedex pikachu  
+Megas:      [p]pokedex charizard-mega y  
+Alola:      [p]pokedex geodude-alola  
+Forms:      [p]pokedex hoopa-unbound  
+Variants:   [p]pokedex floette-orange  
 
-     Level  Moves       Type    Category    Power      Accuracy
-    ----  -----------  -------  ----------  -------  ----------
-      1  Growl         Normal  Status      -               100
-      1  Scratch       Normal  Physical    40              100
-      7  Ember         Fire    Special     40              100
-     10  Smokescreen   Normal  Status      -               100
-     16  Dragon Rage   Dragon  Special     -               100
-     19  Scary Face    Normal  Status      -               100
-     25  Fire Fang     Fire    Physical    65               95
-     28  Slash         Normal  Physical    70              100
-     34  Flamethrower  Fire    Special     90              100
-     37  Fire Spin     Fire    Special     35               85
+Displays the following information in an embed:  
+* Name, ID  
+* Japanese Name  
+* Species  
+* Stats  
+* Types  
+* Resistances/Weaknesses  
+* Abilities  
+* Flavor Text  
+* Pokémon Image  
 
-### Evolution
+![](https://i.gyazo.com/9ae575866b0e4ed4eabdfc8ee621a95f.png)
 
-```<p>pokedex evolution pidgey``` 
- 
-**Sample Output:**  
+### Move Set
+`[p]pokemon moveset <generation> <pokemon>`
 
-    #016PidgeyNormal · Flying
+Returns the set of moves a Pokémon learns as it levels up. The generation must be specified as a digit
+1-7 or expressed as a roman numeral I-VII. If an incorrect generation is provided it will default to
+generation VII. The data outputs into a markdown table.
 
-    →
-            (Level 18)
-    
-    #017PidgeottoNormal · Flying
+![](https://i.gyazo.com/93d1e31eb82e550dc19a2f001e42d01f.png)
 
-    →
-            (Level 36)
-    
-    #018PidgeotNormal · Flying
+### TM Set
+`[p]pokemon tmset <generation> <pokemon>`
 
-### Stats
+This is a list of TMs a Pokémon can learn, based on generation. The generation must be specified as a digit
+1-7 or expressed as a roman numeral I-VII. If an incorrect generation is provided it will default to
+generation VII. The data outputs into a markdown table.
 
-```<p>pokedex stats mankey```
-  
-**Sample Output:**
-
-    Stat      Base    Min    Max
-    ------  ------  -----  -----
-    HP          40    190    284
-    Def         80    148    284
-    ATK         35     67    185
-    Sp.Atk      35     67    185
-    Sp.Def      45     85    207
-    Speed       70    130    262
-
-### Location
-
-```<p>pokedex location oddish``` 
- 
-**Sample Output:**  
-
-    Game Version              Location
-    ------------------------  ----------------------------------------------------------------------------------------
-    RedBlue                   Route 5, 6, 7, 12, 13, 14, 15, 24, 25
-    Yellow                    Route 12, 13, 14, 15, 24, 25
-    GoldSilver                Route 5, 6, 24, 25, Ilex Forest
-    Crystal                   Route 24, 25, Ilex Forest
-    RubySapphire              Route 110, 117, 119, 120, 121, 123, Safari Zone
-    FireRedLeafGreen          Route 5, 6, 7, 12, 13, 14, 15, 24, 25, Berry Forest, Bond Bridge, Cape Brink, Water Path
-    Emerald                   Route 110, 117, 119, 120, 121, 123, Safari Zone
-    DiamondPearl              Route 229, 230
-    Platinum                  Route 224, 230
-    HeartGoldSoulSilver       Route 5, 6, 24, 25, Ilex Forest
-    BlackWhite                White Forest
-    XY                        Route 6 (Palais Lane)
-    Omega RubyAlpha Sapphire  Route 110, 117, 119, 120, Safari Zone
+![](https://i.gyazo.com/7843cf731fc988ee2023973d697a30c4.png)
 
 ### Item
+`[p]pokemon item <pokemon>`
 
-```<p>pokedex item master-ball```  
+This retrieves a small bit of information on an item in the Pokémon universe
 
-**Sample Output:**
-    The best Ball with the ultimate level of performance. It will catch any wild Pokémon without fail.   
+![](https://i.gyazo.com/95b3352d674a8773b5c4afc4fa1aeafc.png)
+
+### Location
+`[p]pokemon location <pokemon>`
+
+Displays the catch location/receipt of a Pokémon based on game version.
+Some Pokémon, such as starters, will only display the town they are received in.
+![](https://i.gyazo.com/3450fea6d461acbe46baf79fc1942977.png)
+
+## FAQ
+
+**Q: Hey. Why do Pokémon like Geodude have gen I stats? Aren't we on Gen VII now?**
+
+_A: Pokedex will display the stats based on the generation it was introduced. See [pokedex](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#pokedex)_
+
+**Q: What do I do if I find a bug-type Pokémon in your code?**
+
+_A: Let me know in my support channel. If you are tech savvy enough to fix it on your own, then shoot me a PR on github._
+
+**Q: Some of the other searches kinda suck.**
+
+_A: That's not a question! The truth hurts though. I'm working on upgrading the other features of pokedex to become more aligned with how I refactored the pokedex search. Hang in there!_
+
+**Q: Why did it take you so long to switch to csv?**
+
+_A: Good question. This was my first cog, and when I first started writing it the poke api was trash. Once the api became stable, it didn't quite have the information I wanted within one query. The other side of the coin is that if you had asked me 2 years ago to use csv I would not have known how to do it._
+
+**Q: Will you be moving other searches to csv?**
+
+_A: Yes! There is really not a good reason to be webscraping static information. If information never changes (Only need bits added every gen) csv or some other reliable storage will be preferred. Expect an upgrade in the future._
+
+**Q: How can I help?**
+
+_A: Report bugs, submit prs, help others, and work to help improve the experience in my support channel [here](https://discord.gg/c6HQUb7)._
+
+
+## Credits
+Special thanks to Claire for helping me go through 800+ Pokémon + forms/colors/megas/variants. Without their help, tons and tons of bugs would have taken forever to fix and pokedex would have stayed in the mess of regex hell. 
