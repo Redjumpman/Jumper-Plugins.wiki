@@ -1,7 +1,7 @@
 # Pokedex Plugin Wiki
 
 # Special Thanks
-Special thanks to Claire on discord for their hard work and dedication. Claire searched through over 800 Pokémon + forms/colors/megas/variants. Without their help, tons and tons of bugs would have taken forever to fix and the pokedex cog would have stayed in the mess of regex hell. 
+Special thanks to Claire on discord for their hard work and dedication. Claire searched through over 800 Pokémon + forms/colors/megas/variants. Without their help and passion, tons and tons of bugs would have taken forever to fix and the pokedex cog would have stayed in the mess of regex hell. Thank you!
 
 ## Table of Contents
  - [Overview](https://github.com/Redjumpman/Jumper-Cogs/wiki/Pokedex/#overview)
