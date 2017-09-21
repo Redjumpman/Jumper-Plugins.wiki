@@ -37,7 +37,7 @@ Pokedex was the first plugin I worked on for Red bot. It has gone through many i
 | pokedex          | Search for information on a Pokémon                  |
 | pokemon item     | Get a description of an item in the Pokémon universe |
 | pokemon location | Get a Pokémon's catch location                       |
-| pokemon moveset  | Search for a Pokémon's move set                      |
+| pokemon moves    | Search for a Pokémon's move set                      |
 | pokemon tmset    | Search for a Pokémon's learn set                     |
 | pokemon version  | Display the Pokedex cog's version                    |
 
@@ -79,13 +79,11 @@ Displays the following information in an embed:
 ![](https://i.gyazo.com/9ae575866b0e4ed4eabdfc8ee621a95f.png)
 
 ### Move Set
-`[p]pokemon moveset <generation> <pokemon>`
+`[p]pokemon moves <pokemon>`
 
-Returns the set of moves a Pokémon learns as it levels up. The generation must be specified as a digit
-1-7 or expressed as a roman numeral I-VII. If an incorrect generation is provided it will default to
-generation VII. The data outputs into a markdown table.
+Returns the set of moves a Pokémon learns as it levels up. Also displays the versions corresponding to that generation. generation should be expressed in dash number notation. For example, `[p]pokemon moves entei-4`. When a generation is not specified, the output will display the first generation that Pokémon appeared.
 
-![](https://i.gyazo.com/93d1e31eb82e550dc19a2f001e42d01f.png)
+![](https://gyazo.com/b828b3e1135f3505a29c53c9f0f5421a)
 
 ### TM Set
 `[p]pokemon tmset <generation> <pokemon>`
@@ -99,9 +97,10 @@ generation VII. The data outputs into a markdown table.
 ### Item
 `[p]pokemon item <pokemon>`
 
-This retrieves a small bit of information on an item in the Pokémon universe
+Retrieves the cost, item-type, effect, and image of an item. The display will result
+in an embed.
 
-![](https://i.gyazo.com/95b3352d674a8773b5c4afc4fa1aeafc.png)
+![](https://i.gyazo.com/8a69320b76d44063fc9e91b5a02e8bdc.png)
 
 ### Location
 `[p]pokemon location <pokemon>`
