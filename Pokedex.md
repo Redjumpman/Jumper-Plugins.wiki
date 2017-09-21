@@ -83,7 +83,7 @@ Displays the following information in an embed:
 
 Returns the set of moves a Pokémon learns as it levels up. Also displays the versions corresponding to that generation. generation should be expressed in dash number notation. For example, `[p]pokemon moves entei-4`. When a generation is not specified, the output will display the first generation that Pokémon appeared.
 
-![](https://gyazo.com/b828b3e1135f3505a29c53c9f0f5421a)
+![](https://i.gyazo.com/b828b3e1135f3505a29c53c9f0f5421a.png)
 
 ### TM Set
 `[p]pokemon tmset <generation> <pokemon>`
