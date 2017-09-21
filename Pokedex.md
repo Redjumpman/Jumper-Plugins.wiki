@@ -141,8 +141,8 @@ _A: Report bugs, submit prs, help others, and work to help improve the experienc
 
 
 ## Credits
-Claire - Tester
-Aikaterna - Tester
-Bulbapedia - Resource
-Pokemondb - Resource
+Claire - Tester  
+Aikaterna - Tester  
+Bulbapedia - Resource  
+Pokemondb - Resource  
 All information provided by this cog, within the Pokémon universe, is the intellectual property of Nintendo Co., Ltd., Creatures Inc., and Game Freak Inc.
