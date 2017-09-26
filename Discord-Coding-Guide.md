@@ -1,12 +1,15 @@
 # Coding FAQ Guide
 
-The purpose of this guide is not to teach you python, but to help you better understand how red interacts with the python discord API wrapper, and to answer common questions. If you have something you think I should add to this guide, let me know. Remember, there is always more than one way to skin a cat. Not all of the examples below are the best, or the only way to achieve the end result, but they will work.
+The purpose of this guide is **not** to teach you Python, but to help you better understand how red interacts discord API wrapper, and to answer common questions. If you have something you think I should add to this guide, let me know. Remember, there is always more than one way to skin a cat. Not all of the examples below are the best, or the only way to achieve the end result, but they will work.
 
 If you find these examples helpful star my repo above and let me know what I might be able to add to help in the future.
 
 ### How do you make the bot say something in chat?
 
-`await self.bot.say(message)`
+```Python
+@commands.command()
+async def test(self, *, message):
+    await self.bot.say(message)```
 
 ### How do you make the bot whisper / DM / PM ?
 
@@ -18,9 +21,10 @@ async def test(self, *, message):
     await self.bot.whisper(message)
 ```  
 
-**Method 2** (Whispering a specific different user)
+**Method 2** (Whispering a specific user)
 
 ```Python
+import discord   # We need this because we will use it in the command
 @commands.command() # Here we are getting the member object
 async def commandname(self, ctx, user: discord.Member):
     await self.bot.send_message(user, message)
@@ -29,11 +33,11 @@ async def commandname(self, ctx, user: discord.Member):
 ### How do you make the bot send a file / show an image without a link  
 
 ```Python
-image = "data/cogfolder/imagename.png # can use other extensions
 @commands.command()
 async def commandname(self, ctx):
     channel = ctx.message.channel
-    await self.bot.send_file(channel, image)
+    with open('data/cogfolder/imagename.png', 'rb') as f:
+        await self.bot.send_file(channel, f)
 ```
 
 ### How do I make a command usable in a PM/DM/Whisper?
@@ -52,15 +56,15 @@ When using another cog for "integration" you are essentially calling the functio
 @commands.command(pass_context=True)
 async def commandname(self, ctx):
     user = ctx.message.author # Member object of command issuer, required argument in the economy function.
-bank = self.bot.get_cog("Economy").bank # we use .bank at the end to specify we want to use the bank class
-bank.withdraw_credits(user, credits) # This function requires two arguments: Member object, and an integer/float
+    bank = self.bot.get_cog("Economy").bank # we use .bank at the end to specify we want to use the bank class
+    bank.withdraw_credits(user, credits) # This function requires two arguments: Member object, and an integer/float
 ```
 
 
 ### How do I make a command usable by Owner/Admin/Mod
 
-Redbot is packaged with some nice modified utilities that help us perform a variety of checks to authorize
-execution of a command.
+Redbot is packaged with some nice helper functions that allow us to perform a variety of checks to authorize
+the execution of a command.
 
 ```Python
 from .utils import checks
@@ -126,6 +130,8 @@ async def commandname(self, *, text) # text can be poop. I use text cause it mak
 ```
 ### How do I make sure someone has my library requirement installed?
 
+The best way to ensure that your third-party requirements are installed by the user is to put the information in your info.json file. The libraries needed will be listed in the requirements parameter. If you want to add an additional check in your code, you can do the following:  
+
 _Example using BeautifulSoup4_
 ```Python 
 try:   # check if BeautifulSoup4 is installed
@@ -174,8 +180,20 @@ await self.bot.say(message)
 
 ### How do I save information / How do I use dataIO / How do I use JSON
 
-_JSON is a file type which allows you to store key, value pairs and can be deeply nested._
-_Using DataIO you can read and write to these files. This is extremely useful when you have dynamic data. You should always inform the user that your cog will create one of these files. Here is an example of a dictionary created from my cog Russian Roulette:_
+_JSON is a file type which allows you to store key, value pairs and can be deeply nested._ The data must be serialiazable in order for the data to be saved to JSON. Please use this table for reference when loading and unloading data:
+
+| JSON          	| Python 	|
+|---------------	|--------	|
+| object        	| dict   	|
+| array         	| list   	|
+| string        	| str    	|
+| number (int)  	| int    	|
+| number (real) 	| float  	|
+| true          	| True   	|
+| false         	| False  	|
+| null          	| None   	|
+
+_Using DataIO you can read and write to these files. This is extremely useful when you have data that needs to persist through crashes or restarts. You should always inform the user that your cog will create one of these files. Here is an example of a JSON file created from my cog Russian Roulette:_
 
 ```JSON
 {
@@ -198,7 +216,7 @@ There are a lot of steps to this process, but here are the minimum you would nee
 
 ```Python
 import os # This is required because you will be creating folders/files
-from .utils.dataIO import dataIO  # This is pulled from Twentysix26's utils
+from .utils.dataIO import dataIO  # This is pulled from Red's utils
 
 def __init__(self, bot):
         self.bot = bot
