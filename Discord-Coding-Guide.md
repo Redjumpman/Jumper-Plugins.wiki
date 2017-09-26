@@ -9,7 +9,8 @@ If you find these examples helpful star my repo above and let me know what I mig
 ```Python
 @commands.command()
 async def test(self, *, message):
-    await self.bot.say(message)```
+    await self.bot.say(message)
+```
 
 ### How do you make the bot whisper / DM / PM ?
 
