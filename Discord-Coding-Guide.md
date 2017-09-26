@@ -4,6 +4,27 @@ The purpose of this guide is **not** to teach you Python, but to help you better
 
 If you find these examples helpful star my repo above and let me know what I might be able to add to help in the future.
 
+# Table of Contents
+- [Say](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-you-make-the-bot-say-something-in-chat)    
+- [Whisper](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-you-make-the-bot-whisper--dm--pm-)
+- [Upload Image](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-you-make-the-bot-send-a-file--show-an-image-without-a-link)  
+- [Make commands usable in DMs](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-a-command-usable-in-a-pmdmwhisper)       
+- [Integration](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-integrate-my-cog-with-another-cog)
+- [Permissions](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-a-command-usable-by-owneradminmod) 
+- [Group Commands](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-a-group-command--make-commands-start-with-the-same-pre-command) 
+- [Multi Word Arguments](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-capture-more-than-one-word-as-an-argument)
+- [Handling 3rd Party Requirements](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-sure-someone-has-my-library-requirement-installed)
+- [Command Aliases](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-a-command-have-different-names--how-do-i-make-a-command-have-an-aliases)
+- [Code Blocks](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-my-output-in-a-code-block)
+- [Colored Text](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-my-output-have-colors)
+- [Saving Data](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-save-information--how-do-i-use-dataio--how-do-i-use-json)
+- [Get User Info](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-return-a-member-object-from-a-user-id)
+- [Non-Blocking Code](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-my-code-non-blocking-)
+- [Formatted Strings](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-use-variables-in-my-strings---how-do-i-use-formatted-string-literals)
+- [Convert User ID to User Object](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-return-a-member-object-from-a-user-id)
+- [Targeted Messaging](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-pmdmwhisper-everyone-with-a-certain-role)
+- [Embeds](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-an-output-a-cool-embed)
+
 ### How do you make the bot say something in chat?
 
 ```Python
