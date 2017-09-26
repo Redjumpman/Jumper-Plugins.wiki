@@ -178,6 +178,10 @@ message += "Ruby will Highlight words that are Capitalized"
 message += "```"
 await self.bot.say(message)
 ```
+**Sample Output**
+```Ruby
+Ruby will Highlight words that are Capitalized
+```
 
 ### How do I save information / How do I use dataIO / How do I use JSON
 
