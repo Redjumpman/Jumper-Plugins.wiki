@@ -24,6 +24,11 @@ If you find these examples helpful star my repo above and let me know what I mig
 - [Convert User ID to User Object](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-return-a-member-object-from-a-user-id)
 - [Targeted Messaging](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-pmdmwhisper-everyone-with-a-certain-role)
 - [Embeds](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-an-output-a-cool-embed)
+- [Logging](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-add-logging-to-my-cog)
+- [Custom Exceptions](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-can-i-add-custom-exceptions)
+- [Editing Messages](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-I-get-the-bot-to-edit-a-message)
+
+***
 
 ### How do you make the bot say something in chat?
 
@@ -370,5 +375,87 @@ async def mycommand(self, ctx, role: discord.Member):
 
         await self.bot.say(embed=embed)
 ```
+
+### How do I add logging to my cog?
+
+There are many ways in which to implement logging. For the full details and options at your disposal please check out the docs [here](https://docs.python.org/3.5/library/logging.html).
+
+**Your setup should look something like this:**
+```Python
+def setup(bot):
+    global logger  # Set logger as a global var
+    logger = logging.getLogger("red.cog_name")
+    if logger.level == 0:  # Prevents the logger from being loaded again
+        logger.setLevel(logging.INFO)
+        handler = logging.handlers.FileHandler(filename='data/cog_name/cog_name.log', encoding='utf-8', mode='a')
+        handler.setFormatter(logging.Formatter('%(asctime)s %(name)-12s %(message)s',
+                                               datefmt="[%d/%m/%Y %H:%M]"))
+        logger.addHandler(handler)
+    # Make sure this is outside the if statement!
+    bot.add_cog(CogName(bot))
+```
+
+**Example of adding logging to a command:**
+```Python
+@commands.command(pass_context=True)
+async def mycommand(self, ctx):
+	author = ctx.message.author
+    await self.bot.say("Hello World")
+    # Will the users name and the message in a text file for later review
+    logger.info("{} used the hello world command.".format(author.name))
+    
+```
+### How can I add custom exceptions?
+
+Custom exceptions are great for cogs that have integration or are very complex and need to provide additional context to the user for why something did not return what they expected. Here is one way you can implement this feature in your cogs. For more information please refer to [User-defined Exceptions](https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions) section in the Python docs
+
+**Here is an extremely basic example:**
+```Python
+# This will be passed into all of your specific exceptions
+class MyCogError(Exception):
+    pass
+
+
+class InvalidPassword(MyCogError):
+    pass
+
+
+class MyCog:
+
+    def __init__(self, bot):
+        self.bot = bot
+    
+    @commands.command()
+    async def mycommand(self, password):
+        try:
+            self.pass_checker(password)
+        except InvalidPassword:  # When our custom exception is raised, we can catch it here
+            return await self.bot.say("Password was invalid, must be integers.")
+        # Rest of your password code here
+    
+    def pass_checker(self, password):
+    # some cool pasword checking code here
+    try:
+        int(password)
+    except ValueError:
+         # Instead of raising a value error, we can raise our custom error
+        raise InvalidPassword()
+```       
+
+### How do I get the bot to edit a message?
+
+Here is one example to do it all within the same command
+```Python
+
+@commands.command()
+async def mycommand(self, password):
+    # Assign the message to a variable
+    hello = await self.bot.say("Hello World")
+    # Optional wait 5 seconds
+    asyncio.sleep(5)
+    # The first argument must be the message object you wish to edit
+    edit_message(hello, new_content="Goodbye World")
+```
+    
 
 For more information on embeded messages, please check out this [page](http://discordpy.readthedocs.io/en/latest/api.html#embed) on the discord py docs.
