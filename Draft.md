@@ -6,6 +6,7 @@ To revise the current third party repository system and establish a clear, conci
 
 ## Goals  
 * Stream-line the repository approval process      
+* Remove the need to maintain a two list system on the docs  
 * Prevent broken and malicious cogs from circulating  
 * Promote diverse, high quality cog development  
 * Remove arbitrary barriers of entry
