@@ -119,7 +119,9 @@ A user will submit another issue to Cog Creators/Applications. This time the use
 We need to go through a lot of the cogs on there, and just remove repositories that have broken stuff. It's a poor user experience to download stuff that breaks all the time, especially for repositories that offer very little support. In the future the only repositories that are added are those who are junior cog creators and above. The bar isn't high to become a junior creator, but the standard minimums are enough to prevent broken repositories from existing. We have a couple of different options for this.
 
 **Option 1**
+
 When an application is approved as a junior cog creator we can generate a key that can be given to user to give to Orels or some type of automated system to add their repository. If we give the user the key, it removes the burden of having to go through and add them.
 
 **Option 2** 
+
 When an application is approved we tell Orels to add that user's repository to the Red Portal.
