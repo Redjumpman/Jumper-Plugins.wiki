@@ -24,7 +24,22 @@ To revise the current third party repository system and establish a clear, conci
 
 **Cog QA (Working Title)**
   * Manages applications
-  * Should have a color    
+  * Should have a color
+
+### Repository Template
+
+There should be an easily obtainable template for how a repository should be setup. It should include, but is not limited to:
+* A readme
+  * Should have the repository name
+  * Installation instructions
+  * Provide credits
+  * Contact details for bugs/issues/suggestions etc
+* Correct info.json files
+* At least three cogs
+* Cogs must be in it's own folder with it's own info.json file
+* Requirements should be listed if any
+
+For more information, use this [example template](https://github.com/Cog-Creators/Applications)
 
 ### QA
 
