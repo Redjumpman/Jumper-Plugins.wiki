@@ -13,9 +13,9 @@ To revise the current third party repository system and establish a clear, conci
 * Provide guides, rules, and documentation on cog development  
 
 ## Proposed Additions
-Junior Cog Creator Role (Working Title) Entry level cog creator role. Does not need to have a color  
-Senior Cog Creator (Working Title) Senior level cog creator role. Should have a color  
-Cog QA (Working Title) Should have a color  
+Junior Cog Creator Role (Working Title) Entry level cog creator role. (Does not need to have a color)      
+Senior Cog Creator (Working Title) Senior level cog creator role. (Should have a color)    
+Cog QA (Working Title) (Should have a color)    
 
 ### QA
 
