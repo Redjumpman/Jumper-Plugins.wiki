@@ -112,7 +112,18 @@ A user will submit another issue to Cog Creators/Applications. This time the use
     * Applicant responds appropriately to criticism
 * Application given a pass or fail
     * Time frame for re-submission based on QA's judgement
-* Passed Applications require one core developer to approve
+* Passed Applications require one core developer to approve.
+
+## Issues to watch
+I've highlighted some issues that we need to be wary of moving forward with this process.
+
+### Over-saturation
+
+We have to be wary of denying applications simply because another repository has something similar. Users need to have options. If the applicant can demonstrate how their cog is similar, but it provides additional utility it should be allowed. One or two people should not be allowed to have a monopoly on an idea and we should not reinforce that behavior.
+
+### Complacency 
+
+Repositories should not be left waiting for a response for weeks at at a time. If a no one on the QA team or just one person is responding to all the messages then they need to be demoted back down to a cog creator. This role's purpose is to serve the community, and if you aren't serving it then we need to allow other users to step up. 
 
 ## Red Portal
 
@@ -125,3 +136,8 @@ When an application is approved as a junior cog creator we can generate a key th
 **Option 2** 
 
 When an application is approved we tell Orels to add that user's repository to the Red Portal.
+
+### Versioning
+With Red V3 on the horizon, we still have most of our third party cogs in Red v2. A lot of the developers will take time to convert their cogs over. There are also those who are no longer active or with the community. Purging these cogs will become a lot of unnecessary work, and erases those who may come back to the community in the future.
+
+One solution is to add versioning to the info.json file for cogs. This, along with an added a bot version, will allow the bot to only pull cogs that are Red v3 ready. This prevents broken cogs from being installed. Furthermore, the bot needs to have the capability to check for when someone manually adds a Red v2 cog to tell the user it is incompatible.
