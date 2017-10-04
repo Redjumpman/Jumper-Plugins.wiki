@@ -1,0 +1,101 @@
+# Third Party Cogs Program Revamp
+
+## Purpose
+
+To revise the current third party repository system and establish a clear, concise, and well documented approval process through the use of subject matter experts under the oversight of the core developer team.
+
+## Goals  
+* Stream-line the repository approval process      
+* Prevent broken and malicious cogs from circulating  
+* Promote diverse, high quality cog development  
+* Remove arbitrary barriers of entry
+* Establish a dedicated team of experts to manage the program  
+* Provide guides, rules, and documentation on cog development  
+
+## Proposed Additions
+Junior Cog Creator Role (Working Title) Entry level cog creator role. Does not need to have a color
+Senior Cog Creator (Working Title) Senior level cog creator role. Should have a color
+Cog QA (Working Title) Should have a color
+
+### QA
+
+QA's sole purpose is to monitor, report, evaluate, and curate the cog creator process.
+This role is not meant to divide or subjugate cog creators and should be viewed as a 
+separate entity from cog creators. QA members will be focused on providing continual 
+support to applicants and alleviates the need for core developers to split their time
+between writing code and monitoring/evaluating applications. QA can also be assigned to
+tasks on the core project to provide core devs with high quality feedback. 
+
+Most QA members should be cog creators that can demonstrate a great deal of 
+knowledge and understanding of the development process. Members of this team
+will be chosen at the discretion of the core developers. 
+
+**Qualities of a QA member should have most if not all of the following:**
+* Great understanding of Python
+* Non-confrontational attitude
+* Willingness to help others
+* Great Testing Skills
+* Ability to provide constructive feedback
+
+## Approval Process
+
+Two part system, junior and senior cog creators
+
+### Part One
+
+**Junior Level Cog Creators**
+
+Junior cog creators have made it through the initial application process. They have shown that they can meet the minimum standards required to create content for the community. Junior level creators will also be able to add their repository on to the Red Portal. They will be required to send a commit feed (Implementation WIP) from their repo to discord so that QA may do random checks to ensure malicious code is not being uploaded. This feed is not meant to nitpick on coding styles!
+
+**Junior Level Approval Process**
+ 
+[See flow chart](https://cdn.discordapp.com/attachments/361910438507577359/364913616052289557/My_First_Document_-_Page_1.png) for a visual representation
+
+A user will submit an issue to a proposed Repository Cog Creators/Applications. The user will then need to pass a number of basic requirements. These standards are lenient enough to not stifle developers but set a standard to ensure a good user experience when downloading third-party cogs. The process will involve the following steps:
+
+* Application started as an issue on the Cog Creators/Application page
+* Application assigned a QA team member
+* Application reviewed on the following criteria:
+    * Does NOT contain malicious code
+    * Does NOT contain copied or stolen code
+    * All commands are tested and return as expected
+    * The code is NOT blocking
+    * Repository is formmated correctly as [outlined here]()
+    * No over saturation by similar cogs (See exceptions here)
+* Application approved or denied
+* Issue is closed
+
+Applicants who fail the process my reapply no earlier than one week's time. Typically this is to give the user the ability to further test/fix issues detailed by the QA member. Applicants who submit malicious code will be banned.  
+
+### Part Two
+
+**Senior Level Cog Creators**  
+Senior level cog creators are previous junior level creators who have shown exponential growth and demonstrated a willingness to learn and communicate effectively. Senior level cog creators have passed the second application process which is much more strict on code quality and emphasizes on their character and integrity. Senior level creators will no longer be subject to random screens for their commits. Cog creators will also be given a channel in the cogs support server to provide dedicated support to their communities. They should also be granted access to the adv coding channel. In the future it is possible to allow this group to help manage the cog board. Senior cog creators should be more or less mentors to the junior level creators.
+
+**Senior Level Approval Process**
+
+A user will submit another issue to Cog Creators/Applications. This time the user will need to pass a much more strict set of standards. The application process steps are as follows:
+
+* Submit application to Cog Creators/Applications
+* Application assigned a QA Member
+* Application reviewed based on the following criteria:
+    * Code is PEP8 compliant
+    * Code is not bloated or causing unnecessary stress
+    * Code gracefully handles errors
+    * Applicant is in good moral standing with the community
+    * Applicant has 0 warnings within the last 6 months
+    * Repository adds something new to the community
+    * Applicant responds appropriately to criticism
+* Application given a pass or fail
+    * Time frame for re-submission based on QA's judgement
+* Passed Applications require one core developer to approve
+
+### Red Portal
+
+We need to go through a lot of the cogs on there, and just remove repositories that have broken stuff. It's a poor user experience to download stuff that breaks all the time, especially for repositories that offer very little support. In the future the only repositories that are added are those who are junior cog creators and above. The bar isn't high to become a junior creator, but the standard minimums are enough to prevent broken repositories from existing. We have a couple of different options for this.
+
+**Option 1**
+When an application is approved as a junior cog creator we can generate a key that can be given to user to give to Orels or some type of automated system to add their repository. If we give the user the key, it removes the burden of having to go through and add them.
+
+**Option 2** 
+When an application is approved we tell Orels to add that user's repository to the Red Portal.
