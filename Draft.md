@@ -142,3 +142,11 @@ When an application is approved we tell Orels to add that user's repository to t
 With Red V3 on the horizon, we still have most of our third party cogs in Red v2. A lot of the developers will take time to convert their cogs over. There are also those who are no longer active or with the community. Purging these cogs will become a lot of unnecessary work, and erases those who may come back to the community in the future.
 
 One solution is to add versioning to the info.json file for cogs. This, along with an added a bot version, will allow the bot to only pull cogs that are Red v3 ready. This prevents broken cogs from being installed. Furthermore, the bot needs to have the capability to check for when someone manually adds a Red v2 cog to tell the user it is incompatible.
+
+## Documentation and Guides
+
+A revamped docs and guides section should be added to the red docs. It should walk the user through the application process. These docs and guidelines should be separate from cog making tutorials, which can be placed in a different category. This will serve as a great place to send people who are asking questions about how they can get involved in the community.
+
+## FAQ
+
+A Frequently asked question section should be added to cover common questions that is not covered in the documentation or guidelines. While the documentation is meant to instruct and inform, it is not all inclusive. The FAQ will cover the gaps missing and can stop us from repeating the same answer in support discussions.
