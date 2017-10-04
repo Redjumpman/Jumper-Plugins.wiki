@@ -114,7 +114,7 @@ A user will submit another issue to Cog Creators/Applications. This time the use
     * Time frame for re-submission based on QA's judgement
 * Passed Applications require one core developer to approve
 
-### Red Portal
+## Red Portal
 
 We need to go through a lot of the cogs on there, and just remove repositories that have broken stuff. It's a poor user experience to download stuff that breaks all the time, especially for repositories that offer very little support. In the future the only repositories that are added are those who are junior cog creators and above. The bar isn't high to become a junior creator, but the standard minimums are enough to prevent broken repositories from existing. We have a couple of different options for this.
 
