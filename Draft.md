@@ -1,5 +1,25 @@
 # Third Party Cogs Program Revamp
 
+## Table of Contents
+- [Purpose](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#purpose)
+- [Goals](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#goals)
+- [Proposed Additions](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#proposed-additions)
+- [Projection](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#projection)
+- [Implementations](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#implementations)
+    - [Repository Template](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#repository-template)
+    - [Quality Assurance](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#qa)
+    - [Documentation and Guides](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#documentation-and-guides)
+    - [FAQ](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#faq)
+- [Approval Process](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#approval-process)
+    - [Part One](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#part-one)
+    - [Part Two](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#part-two)
+- [Issues to Watch](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#issues-to-watch)
+    - [Over-saturation](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#over-saturation)
+    - [Complacency](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#complacency)
+- [Red Portal](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#red-portal)
+    - [Versioning](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#versioning)
+
+
 ## Purpose
 
 To revise the current third party repository system and establish a clear, concise, and well documented approval process through the use of subject matter experts under the oversight of the core developer team.
