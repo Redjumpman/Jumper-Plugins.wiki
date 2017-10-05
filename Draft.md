@@ -51,7 +51,7 @@ To revise the current third party repository system and establish a clear, conci
 
 To accomplish all of the tasks within this document, it is estimated to take 1-2 weeks. This time can fluctuate up or down depending on the available free time everyone has available to work on these tasks, and any delays due to changes. Once everything is completed further changes will take less time to implement.
 
-## Implemnetations
+## Implementations
 
 ### Repository Template
 
