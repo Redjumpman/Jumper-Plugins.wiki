@@ -1,4 +1,4 @@
-# Third Party Cogs Program Revamp
+# Third Party Developer Program Proposal
 
 ## Table of Contents
 - [Purpose](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#purpose)
