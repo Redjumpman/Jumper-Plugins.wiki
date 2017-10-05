@@ -20,6 +20,8 @@
     - [Versioning](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#versioning)
 
 
+***
+
 ## Purpose
 
 To revise the current third party repository system and establish a clear, concise, and well documented approval process through the use of subject matter experts under the oversight of the core developer team.
