@@ -64,7 +64,7 @@ There should be an easily obtainable template for how a repository should be set
   * Provide credits
   * Contact details for bugs/issues/suggestions etc
 * Correct info.json files
-* At least three cogs
+* At least three cogs ([See Exceptions](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#quality-over-quantity))
 * Cogs must be in it's own folder with it's own info.json file
 * Requirements should be listed if any
 
@@ -74,20 +74,19 @@ For more information, use this [example template](https://github.com/Cog-Creator
 
 QA's sole purpose is to monitor, report, evaluate, and curate the cog creator process.
 This role is not meant to divide or subjugate cog creators and should be viewed as a 
-separate entity from cog creators. QA members will be focused on providing continual 
+separate entity. QA members will be focused on providing continual 
 support to applicants and alleviates the need for core developers to split their time
 between writing code and monitoring/evaluating applications. QA can also be assigned to
-tasks on the core project to provide core devs with high quality feedback. 
+tasks on the core project to provide core developers with high quality feedback on new
+features. 
 
-Most QA members should be cog creators that can demonstrate a great deal of 
-knowledge and understanding of the development process. Members of this team
-will be chosen at the discretion of the core developers. 
+Members of this team will be chosen at the discretion of the core developers. 
 
 **Qualities of a QA member should have most if not all of the following:**
 * Great understanding of Python
 * Non-confrontational attitude
 * Willingness to help others
-* Great Testing Skills
+* Great testing skills
 * Ability to provide constructive feedback
 
 ### Documentation and Guides
@@ -153,6 +152,16 @@ A user will submit another issue to Cog Creators/Applications. This time the use
 
 ## Issues to watch
 I've highlighted some issues that we need to be wary of moving forward with this process.
+
+### Quality over Quantity
+
+Applications should not fail based solely on not having at least three cogs. This rule is meant for developers who are very new to programming to allow more time for focusing on honing their craft. Repositories that have less than three cogs should demonstrate some or all of the following qualities: uniqueness, creativity, and complexity. When looking at these qualities QA should ask the following questions:
+
+* How unique is this cog? Are there any others like it on cog.red?
+
+* How creative is the cog? How fun or useful is the cog?
+
+* How complex is it? Does the size, feature-set, or utility dwarf most cogs?
 
 ### Over-saturation
 
