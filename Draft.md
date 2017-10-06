@@ -175,13 +175,7 @@ Repositories should not be left waiting for a response for weeks at at a time. I
 
 We need to go through a lot of the cogs on there, and just remove repositories that have broken stuff. It's a poor user experience to download stuff that breaks all the time, especially for repositories that offer very little support. In the future the only repositories that are added are those who are junior cog creators and above. The bar isn't high to become a junior creator, but the standard minimums are enough to prevent broken repositories from existing. We have a couple of different options for this.
 
-**Option 1**
-
-When an application is approved as a junior cog creator we can generate a key that can be given to user to give to Orels or some type of automated system to add their repository. If we give the user the key, it removes the burden of having to go through and add them.
-
-**Option 2** 
-
-When an application is approved we tell Orels to add that user's repository to the Red Portal.
+After speaking with Orels, there will be a version 3 of the Red Portal. This new backend will allow us to have people labeled as approved repositories while still allowing independent creators to add their repositories. This system will be automated, and supports allowing us to suspend a repository that is malicious or damaging. The new site will also include a safe mode (default) that hides the unapproved cogs from the list. Anytime a repository is added to the website a webhook will notify QA of the addition and allow us to check even the unapproved repositories for vulnerabilities. 
 
 ### Versioning
 With Red V3 on the horizon, we still have most of our third party cogs in Red v2. A lot of the developers will take time to convert their cogs over. There are also those who are no longer active or with the community. Purging these cogs will become a lot of unnecessary work, and erases those who may come back to the community in the future.
