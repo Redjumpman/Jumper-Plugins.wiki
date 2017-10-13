@@ -17,7 +17,6 @@
     - [Over-saturation](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#over-saturation)
     - [Complacency](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#complacency)
 - [Red Portal](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#red-portal)
-    - [Versioning](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#versioning)
 
 
 ***
@@ -118,6 +117,10 @@ A user will submit an issue to a proposed Repository Cog Creators/Applications. 
 * Application reviewed on the following criteria:
     * Does NOT contain malicious code
     * Does NOT contain copied or stolen code
+    * Does NOT conflict with core cogs/commands
+    * People who work on a cog must be properly credited
+    * Must disclose if your cogs have heavy CPU/memory/disk space usage
+    * Must disclose if your cogs contain NSFW material
     * All commands are tested and return as expected
     * The code is NOT blocking
     * Repository is formmated correctly as [outlined](https://github.com/Cog-Creators/Applications)
@@ -130,7 +133,7 @@ Applicants who fail the process my reapply no earlier than one week's time. Typi
 ### Part Two
 
 **Senior Level Cog Creators**  
-Senior level cog creators are previous junior level creators who have shown exponential growth and demonstrated a willingness to learn and communicate effectively. Senior level cog creators have passed the second application process which is much more strict on code quality and emphasizes on their character and integrity. Senior level creators will no longer be subject to random screens for their commits. Cog creators will also be given a channel in the cogs support server to provide dedicated support to their communities. They should also be granted access to the adv coding channel. In the future it is possible to allow this group to help manage the cog board. Senior cog creators should be more or less mentors to the junior level creators.
+Senior level cog creators are previous junior level creators who have shown exponential growth and demonstrated a willingness to learn and communicate effectively. Senior level cog creators have passed the second application process which is much more strict on code quality and includes an emphasis on character and integrity. Senior level creators will no longer be subject to random screens for their commits. Cog creators will also be given a channel in the Cog Support server to provide dedicated support to their communities. They should also be granted access to the adv coding channel. In the future it is possible to allow this group to help manage the cog board. Senior cog creators should be more or less mentors to the junior level creators.
 
 **Senior Level Approval Process**
 
@@ -146,9 +149,12 @@ A user will submit another issue to Cog Creators/Applications. This time the use
     * Applicant has 0 warnings within the last 6 months
     * Repository adds something new to the community
     * Applicant responds appropriately to criticism
+    * Regularly active in the Red Support Server
+    * Communicates with cog creators/core developer team
+    * Positive attitude
 * Application given a pass or fail
     * Time frame for re-submission based on QA's judgement
-* Passed Applications require one core developer to approve.
+* Passed Applications requires majority vote from core developers.
 
 ## Issues to watch
 I've highlighted some issues that we need to be wary of moving forward with this process.
@@ -173,11 +179,6 @@ Repositories should not be left waiting for a response for weeks at at a time. I
 
 ## Red Portal
 
-We need to go through a lot of the cogs on there, and just remove repositories that have broken stuff. It's a poor user experience to download stuff that breaks all the time, especially for repositories that offer very little support. In the future the only repositories that are added are those who are junior cog creators and above. The bar isn't high to become a junior creator, but the standard minimums are enough to prevent broken repositories from existing. We have a couple of different options for this.
+We need to go through a lot of the cogs on there, and just remove repositories that have broken stuff. It's a poor user experience to download stuff that breaks all the time, especially for repositories that offer very little support. In the future the only repositories that are added are those who are junior cog creators and above. The bar isn't high to become a junior creator, but the standard minimums are enough to prevent broken repositories from existing.
 
 After speaking with Orels, there will be a version 3 of the Red Portal. This new backend will allow us to have people labeled as approved repositories while still allowing independent creators to add their repositories. This system will be automated, and supports allowing us to suspend a repository that is malicious or damaging. The new site will also include a safe mode (default) that hides the unapproved cogs from the list. Anytime a repository is added to the website a webhook will notify QA of the addition and allow us to check even the unapproved repositories for vulnerabilities. 
-
-### Versioning
-With Red V3 on the horizon, we still have most of our third party cogs in Red v2. A lot of the developers will take time to convert their cogs over. There are also those who are no longer active or with the community. Purging these cogs will become a lot of unnecessary work, and erases those who may come back to the community in the future.
-
-One solution is to add versioning to the info.json file for cogs. This, along with an added a bot version, will allow the bot to only pull cogs that are Red v3 ready. This prevents broken cogs from being installed. Furthermore, the bot needs to have the capability to check for when someone manually adds a Red v2 cog to tell the user it is incompatible.
