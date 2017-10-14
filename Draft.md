@@ -178,7 +178,4 @@ We have to be wary of denying applications simply because another repository has
 Repositories should not be left waiting for a response for weeks at at a time. If a no one on the QA team or just one person is responding to all the messages then they need to be demoted back down to a cog creator. This role's purpose is to serve the community, and if you aren't serving it then we need to allow other users to step up. 
 
 ## Red Portal
-
-We need to go through a lot of the cogs on there, and just remove repositories that have broken stuff. It's a poor user experience to download stuff that breaks all the time, especially for repositories that offer very little support. In the future the only repositories that are added are those who are junior cog creators and above. The bar isn't high to become a junior creator, but the standard minimums are enough to prevent broken repositories from existing.
-
 After speaking with Orels, there will be a version 3 of the Red Portal. This new backend will allow us to have people labeled as approved repositories while still allowing independent creators to add their repositories. This system will be automated, and supports allowing us to suspend a repository that is malicious or damaging. The new site will also include a safe mode (default) that hides the unapproved cogs from the list. Anytime a repository is added to the website a webhook will notify QA of the addition and allow us to check even the unapproved repositories for vulnerabilities. 
