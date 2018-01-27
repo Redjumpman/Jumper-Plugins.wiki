@@ -54,14 +54,14 @@ In order for
 
 | Role | Description | Color |
 | ------ | ------ | ------ |
-| [Contributor]() | Has made a number of approved pull requests. |
-| [Translator]() | Approved translator for Red Core.|
-| [Data Ops]() | Analytics and data engineering.|
-| [Linux]() | Access to Linux support channel. |
-| [Mac]() | Access to Mac support channel. |
-| [Junior Cog Creator]() | Entry level cog creator.|
-| [Subscriber]() | Subscribes to news, events, and exclusives.|
-| [Retired]() | Given to users who are unable to fulfill their prior duties.|
+| [Contributor](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#contributer) | Has made a number of approved pull requests. |
+| [Translator](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#translator) | Approved translator for Red Core.|
+| [Data Ops](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#data-ops) | Analytics and data engineering.|
+| [Linux](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#linux) | Access to Linux support channel. |
+| [Mac](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#mac) | Access to Mac support channel. |
+| [Junior Cog Creator](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#junior-cog-creator) | Entry level cog creator.|
+| [Subscriber](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#subscriber) | Subscribes to news, events, and exclusives.|
+| [Retired](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#retired) | Given to users who are unable to fulfill their prior duties.|
 
 # Core Roles
 
