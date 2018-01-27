@@ -42,13 +42,13 @@ In order for
 ### Core
 | Role | Description | Color |
 | ------ | ------ | ------ |
-| [Core Developer]() | Responsible for creating and maintaining the project. | Light Blue
-| [Administrator](https://github.com/Redjumpman/Jumper-Cogs/wiki/_new#administrator) | Bans, kicks, chat moderation, server tasks. |
-| [QA]() | Tests assigned PRs, review cog creator applicants. |
-| [Community Manager]() | Liaison between core developers and user base |
-| [Cog Creator]() | Approved third-party developer group.|
-| [Support Staff]() | Dedicated to helping with support questions.|
-| [Patreon]() | Patreon subscribers|
+| [Core Developer](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#core-developer) | Responsible for creating and maintaining the project. | Light Blue
+| [Administrator](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#administrator) | Bans, kicks, chat moderation, server tasks. |
+| [QA](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#qa) | Tests assigned PRs, review cog creator applicants. |
+| [Community Manager](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#community-manager) | Liaison between core developers and user base |
+| [Cog Creator](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#cog-creator) | Approved third-party developer group.|
+| [Support Staff](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#support-staff) | Dedicated to helping with support questions.|
+| [Patreon](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#patreon) | Patreon subscribers|
 
 ### Bonus
 
@@ -107,6 +107,22 @@ While ever member of the Red Bot community is important, our Patreon subscribers
 </p>
 
 # Bonus Roles
+
+### Contributer
+
+### Translator
+
+### Data Ops
+
+### Linux
+
+### Mac
+
+### Junior Cog Creator
+
+### Subscriber
+
+### Retired
 
 # Implementation
 
