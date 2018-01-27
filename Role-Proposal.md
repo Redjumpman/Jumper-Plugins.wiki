@@ -52,8 +52,8 @@ In order for
 
 ### Bonus
 
-| Role | Description |
-| ------ | ------ |
+| Role | Description | Color |
+| ------ | ------ | ------ |
 | [Contributor]() | Has made a number of approved pull requests. |
 | [Translator]() | Approved translator for Red Core.|
 | [Data Ops]() | Analytics and data engineering.|
@@ -95,8 +95,6 @@ Support staff should be what new users look to for help. There is a lot of good 
 <img align="left" src="https://cdn.dribbble.com/users/1029769/screenshots/3345971/nitro_upgrade.gif">
 
 While ever member of the Red Bot community is important, our Patreon subscribers go above and beyond to support the project. We should be giving more to the folks who keep the machine turning. Patreon's could get early access features, behind the scenes sneak-peaks, and more. The patreon subscriber page should aslo have a list of funding goals for certain parts of the project. Patreons should have some idea where the money they contribute is going. While not within the scope of this proposal, proto-typing merchandise, upgrading services, and paying for a legit Red mascot would be some good money sinks.
-<br>
-<br>
 <br>
 <br>
 <br>
