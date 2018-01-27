@@ -20,12 +20,12 @@
 </p>
 
 <p align="center">
-  <a href="#key-features">Role Tables</a> •
-  <a href="#how-to-use">Hierarchy</a> •
-  <a href="#download">Core Roles</a> •
-  <a href="#credits">Bonus Roles</a> •
-  <a href="#related">Implementation</a> •
-  <a href="#license">Closing Thoughts</a>
+  <a href="#role-tables">Role Tables</a> •
+  <a href="#hierarchy">Hierarchy</a> •
+  <a href="#core-roles">Core Roles</a> •
+  <a href="#bonus-roles">Bonus Roles</a> •
+  <a href="#implementation">Implementation</a> •
+  <a href="#closing-thoughts">Closing Thoughts</a>
 </p>
 
 ---
@@ -95,9 +95,6 @@ Support staff should be what new users look to for help. There is a lot of good 
 <img align="left" src="https://cdn.dribbble.com/users/1029769/screenshots/3345971/nitro_upgrade.gif">
 
 While ever member of the Red Bot community is important, our Patreon subscribers go above and beyond to support the project. We should be giving more to the folks who keep the machine turning. Patreon's could get early access features, behind the scenes sneak-peaks, and more. The patreon subscriber page should aslo have a list of funding goals for certain parts of the project. Patreons should have some idea where the money they contribute is going. While not within the scope of this proposal, proto-typing merchandise, upgrading services, and paying for a legit Red mascot would be some good money sinks.
-<br>
-<br>
-<br>
 <br>
 <br>
 <br>
