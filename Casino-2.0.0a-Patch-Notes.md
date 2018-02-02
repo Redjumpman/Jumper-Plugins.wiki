@@ -79,7 +79,7 @@ In addition the information below, casino has been almost entirely rewritten to 
  - Many, many outputs were changed to make things more clear, or look more aesthetically pleasing. 
 
 ## Known Issues
-Allin's win message incorrectly displays that you have 0 credits in your balance. You still have the prize money though. 
+~~Allin's win message incorrectly displays that you have 0 credits in your balance. You still have the prize money though.~~ **Fixed as of 2.0.01a** 
 
 Memberships with spaces in the name can have some unintended side effects.
 
