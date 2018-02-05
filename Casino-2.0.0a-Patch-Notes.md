@@ -15,7 +15,10 @@ In addition the information below, casino has been almost entirely rewritten to 
    
 -   You can now display information on the memberships saved to casino
    through a dedicated output. Server owners rejoice!
-   
+
+-   Memberships have a new perk, bonus multipliers. This will apply an additional multiplier on the total
+    amount won.
+
 -   Memberships can now be assigned if you wish to totally skip my
    awesome membership updater. If someone is assigned a membership, they        will be skipped in the update process and will not lose their
    membership until you revoke it. If it is revoked, but they now meet
