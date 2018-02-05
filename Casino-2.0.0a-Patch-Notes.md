@@ -84,9 +84,9 @@ In addition the information below, casino has been almost entirely rewritten to 
 ## Known Issues
 ~~Allin's win message incorrectly displays that you have 0 credits in your balance. You still have the prize money though.~~ **Fixed as of 2.0.01a** 
 
-Memberships with spaces in the name can have some unintended side effects.
+~~Memberships with spaces in the name can have some unintended side effects.~~ **Fixed as of 2.0.03a**
 
-The membership output command has some incorrect information in the footer.
+~~The membership output command has some incorrect information in the footer.~~ **Fixed as of 2.0.03a**
 
 Global mode has not been well tested.
 
