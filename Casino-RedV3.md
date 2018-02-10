@@ -1,0 +1,146 @@
+@ WIP
+# Casino Plugin Wiki for Red V3
+This cog was created exclusively for the Red-DiscordBot project. For installation instructions go to my main github repository for more information.
+## Table of Contents
+## Major Changes
+The migration from Red v2 to Red v3 resulted in an opportunity to completely rewrite Casino. As a result, many things have been renamed, changed, and/or deprecated. Below lists some of the major changes, but for a more detailed list look at the 2.0.0 patch notes.
+
+
+
+## Patch Notes
+2.0.0
+
+## Commmand List
+### User
+
+### Admin
+
+### Owner
+
+## Games
+### Allin
+**Command**  
+`[p]allin <multiplier>`
+
+**Aliases**   
+None
+
+**Description**
+All-In is an All-or-Nothing gamble. It wagers your entire bank balance. The higher the multiplier the lower your chance for success. If you use a 2 as your multiplier than your chances for success will be 1 in 4. The logic for this is a random number from 0 to multiplier + 1. If a 0 is picked then you win.
+
+**Default Settings**
+  
+| Access | Cooldown | Minimum | Maximum | Multiplier   |
+|--------|----------|---------|---------|--------------|
+| 0      | 12h      | N/A     | N/A     | User Defined |
+
+### Blackjack
+**Command**  
+`[p]blackjack <bet>`
+
+**Aliases**  
+bj, 21
+
+**Description**  
+
+Blackjack draws 1 card face up for the dealer, and two cards face up for the player. The player may choose hit, stay, or double on their first turn. Doubling down when you do not have enough credits forces you to hit or stay. Double will double your bet, draw one card, and end the game. Choosing to stay will end the game. Choosing to hit will deal you another card face up, until you choose stay or have 21 or greater. If you wait longer than 15 seconds to pick hit, stay, or double, then the game will automatically pick stay for you.
+
+When the game concludes the dealer will draw cards face up until it beats your score or busts. If the outcome results in a tie the bet will be pushed (returned).
+
+Also, Blackjack uses a 'shared' deck. Meaning that one deck is shared per server (local mode) or to every server (global mode). Cards are drawn from the top of the deck, and it is shuffled when all 52 cards have been exhausted. 
+
+**Default Settings**
+  
+| Access | Cooldown | Minimum | Maximum | Multiplier   |
+|--------|----------|---------|---------|--------------|
+| 0      | 5s       | 50      | 500     | 2.0          |
+
+### Craps
+
+### Coin
+**Command**  
+`[p]coin <choice> <bet>`
+
+**Aliases**  
+None
+
+**Description**  
+Coin is a simple coin flip game. You must pick either heads or tails as your choice. This isn't case sensitive. The bot will randomly pick heads or tails as an outcome.
+
+**Default Settings** 
+ 
+| Access | Cooldown | Minimum | Maximum | Multiplier   |
+|--------|----------|---------|---------|--------------|
+| 0      | 5s       | 10      | 10      | 1.5          |
+
+### Cups
+### Dice
+**Command**  
+`[p]dice <bet>`
+
+**Aliases**  
+None
+
+**Description**
+Rolls two six-sided die. If a 2, 7, 11, or 12 is produced the player will win.
+
+**Default Settings** 
+ 
+| Access | Cooldown | Minimum | Maximum | Multiplier   |
+|--------|----------|---------|---------|--------------|
+| 0      | 5s       | 50      | 500     | 2.2          |
+
+### Hilo
+### War
+
+## User Commands
+## Admin Commands
+## Additional Information
+### Using Access Levels
+
+Access levels are a way for admins/owners to limit accessability to certain games via memberships. By default all access levels are set to 1, and therefore every game is accessible to every user. For example, you could create a membership called 'Subscribers' that requires the server role "Patron" and set it's access level to 2. Then, you can set blackjack's access level to 2. Now, only users with the subscriber membership can play blackjack. 
+
+### Membership Auto-Updater
+
+Users will have their membership status automatically updated every five minutes. When a user meets the requirements for multiple memberships, then the one with the highest access level will be chosen. However, if a user has been assigned a membership, this process will skip over them. Please note that if you revoke a membership from a user, they will still need to wait until the next cycle before they are re-evaluated. 
+
+### Managing Cooldowns
+
+Cooldowns are set to 5 seconds for every game. **DO NOT DECREASE THIS TIME IF YOUR BOT IS ON A LARGE OR MUTLIPLE SERVERS.**
+When you decrease the cooldown to less than five, then you are opening yourself up to spam, possible rate limitations, or the bot struggling to keep up with the requests.
+
+### Global and Local Modes
+
+Casino supports both a local and global mode. In local mode, settings and player data is restricted on a per server basis. In global mode, all data is shared with all servers the bot is connected to. Switching between these modes will wipe all of your data. In addition, when casino is in global mode, only the owner/co-owners may use admin level commands. 
+
+**NOTE**
+> If you have casino set to local mode, and your economy set to global you are opening yourself up to a bad time.
+
+### Setting up and managing payout limits
+
+Payout limits are a way to add another layer of security to Casino. While maximum bets can be a good tool for mitigating large payouts, you may want to investigate wins that made with this amount. When a payout limit is set, the user will be sent a DM letting them know that they exceeded a set amount of currency. A log will also be created detailing information about their win. Additionally, users may only have one pending payout at any time.
+
+### Reviewing Logs
+
+Casino creates a log that stores a multitude of information. The bot stores information regarding admin level commands and when users exceed the payout limit. This info will only be saved on the bot owner's system. Depending on the level of activity and mode, owners should consider making a backup of their log and deleting it. If you do decide to delete your log, make sure you unload Casino first.
+
+### Running Casino With Huge User Bases
+
+If your bot is connected to an active user base of over 10k users, then it is highly recommend that you use Red's MongoDB drivers instead of JSON. This will vastly improve your performance. Also, make sure that you have all game cooldowns set to **atleast** five seconds. If you are still having issues, please contact me on discord.
+
+## FAQ
+> Have you thought about adding poker to Casino?
+
+God dammit. Stop fucking asking me about poker. I'm not adding it to Casino. It will be too much of a burden on Casino and I will have people coming to me crying about why it is so slow on their 10k+ user base. 
+
+> Are any of these games rigged? I feel like I can never win.
+ 
+No. You just suck.
+
+>Will casino support languages other than English?
+
+Yes! I already have Casino ready for translations, but I'm still working on sitting up the right platform to allow people to start translations. More on that to come.
+
+> How do I prevent certain people from using Casino?
+
+Take a look at the permissions cog. I had considered using a whitelist/blacklist system at one point, but it is a lot of work for very little payoff. If I get enough people asking about it, I'll consider adding it in a later patch.
