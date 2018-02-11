@@ -80,10 +80,24 @@ Also, Blackjack uses a 'shared' deck. Meaning that one deck is shared per server
 | 0      | 5s       | 50      | 500     | 2.0          |
 
 ### Craps
+**Command**  
+`[p]craps <bet>`
+
+**Aliases**  
+None
+
+**Description**  
+Craps is a modified version of a classic casino dice game. The player will roll a pair of six-sided die. This is known as the come-out roll. If the total of their roll equals 7, they will win 7x their bet. If they roll an 11 they will win and their bet will be multiplied by the game's set multiplier. If the player rolls a 2, 3, or 12 they will automatically lose. Rolling a 4, 5, 6, 7, 8, 9, or 10 will establish a point. The player will continue rolling the dice until they hit their point number (and win) or they hit a 7 or 11 and lose.
+
+**Default Settings** 
+ 
+| Access | Cooldown | Minimum | Maximum | Multiplier   |
+|--------|----------|---------|---------|--------------|
+| 0      | 5s       | 50      | 500      | 2.0         |
 
 ### Coin
 **Command**  
-`[p]coin <choice> <bet>`
+`[p]coin <bet> <choice>`
 
 **Aliases**  
 None
@@ -98,6 +112,19 @@ Coin is a simple coin flip game. You must pick either heads or tails as your cho
 | 0      | 5s       | 10      | 10      | 1.5          |
 
 ### Cups
+`[p]cups <bet> <choice>`
+
+**Aliases**  
+None
+
+**Description**  
+Cups is a simple guessing game. A coin is hidden under one of three cups. The player must correctly guess which cup is hiding the coin.
+
+**Default Settings** 
+ 
+| Access | Cooldown | Minimum | Maximum | Multiplier   |
+|--------|----------|---------|---------|--------------|
+| 0      | 5s       | 25      | 100      | 1.8          |
 ### Dice
 **Command**  
 `[p]dice <bet>`
@@ -106,13 +133,13 @@ Coin is a simple coin flip game. You must pick either heads or tails as your cho
 None
 
 **Description**
-Rolls two six-sided die. If a 2, 7, 11, or 12 is produced the player will win.
+Rolls two six-sided die. If a 2, 7, 11, or 12 is rolled, then the player wins.
 
 **Default Settings** 
  
 | Access | Cooldown | Minimum | Maximum | Multiplier   |
 |--------|----------|---------|---------|--------------|
-| 0      | 5s       | 50      | 500     | 2.2          |
+| 0      | 5s       | 25      | 100     | 1.8          |
 
 ### Hilo
 ### War
