@@ -206,41 +206,64 @@ Displays all relevant data pertaining to **your** stats. Shows current membershi
 Shows the current installed version of casino. Make sure you check to make sure you are always on the latest version.
 
 # Admin Commands
+
 ## Release Credits
+**Command**  
+`[p]casino releasecredits <user>`
+
+**Description**  
+This command is used to release pending credits to the specified user. The use of this command is required when a payout limit has been set, and is exceeded by a player. Releasing these credits will immediately deposit them into the user's bank. Details of this exchange will be recorded in the casino log. See [Set Payout Limit](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-RedV3#set-payout-limit) and [Payout Limit Toggle](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-RedV3#payout-limit-toggle) for more information on this mechanic.
 
 ## Reset User
+**Command**  
 
 ## Reset Instance
+**Command**  
 
 ## Wipe
+**Command**  
 
 ## Assign Membership
+**Command**  
 
 ## Revoke Membership
+**Command**  
 
 ## Admin
+**Command**  
 
 ## Membership Creation Process
+**Command**  
 
 ## Mode
+**Command**  
 
 ## Set Payout Limit
+**Command**  
 
 ## Payout Limit Toggle
+**Command**  
 
 ## Casino Toggle
+**Command**  
 
 ## Casino Name
+**Command**  
 
 ## Multiplier
+**Command**  
 
 ## Cooldown
+**Command**  
 
 ## Min
+**Command**  
 
 ## Max
+**Command**  
 
 ## Access
+**Command**  
 
 # Additional Information
 ## Using Access Levels
