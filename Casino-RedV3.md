@@ -1,14 +1,38 @@
 @ WIP
 # Casino Plugin Wiki for Red V3
 This cog was created exclusively for the Red-DiscordBot project. For installation instructions go to my main github repository for more information.
+
 ## Table of Contents
+
 ## Major Changes
 The migration from Red v2 to Red v3 resulted in an opportunity to completely rewrite Casino. As a result, many things have been renamed, changed, and/or deprecated. Below lists some of the major changes, but for a more detailed list look at the 2.0.0 patch notes.
 
+* Chips have been removed and all operations regarding it (exchange, payday, etc).
+
+* Players no longer need to join the Casino to begin playing.
+
+* Casino no longer requires players to have first registered with economy.
+
+* Casino now has a new game, Craps. Enjoy!
+
+* Memberships can now be assigned by Admins.
+
+* Support for local and global modes.*
+
+* You can now use MongoDB via Redv3 to better service large communities.
+
+* Multi-language support ready.
+
+* Many outputs condensed to be more mobile friendly.**
+
+
+\* **Casino must be either local or global. It cannot be both. Changing the mode will wipe all of your data. See Mode and Global and Local Modes for more information.**
+
+** **While many outputs are better on mobile, results may vary depending on your device. I've made a lot of them about as small as possible without sacrificing readability.** 
 
 
 ## Patch Notes
-2.0.0
+[2.0.0](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-2.0.0a-Patch-Notes)
 
 ## Commmand List
 ### User
