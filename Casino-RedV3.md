@@ -57,7 +57,7 @@ All-In is an All-or-Nothing gamble. It wagers your entire bank balance. The high
 | Access | Cooldown | Minimum | Maximum | Multiplier   |
 |--------|----------|---------|---------|--------------|
 | 0      | 12h      | N/A     | N/A     | User Defined |
-
+---
 ### Blackjack
 **Command**  
 `[p]blackjack <bet>`
@@ -78,7 +78,7 @@ Also, Blackjack uses a 'shared' deck. Meaning that one deck is shared per server
 | Access | Cooldown | Minimum | Maximum | Multiplier   |
 |--------|----------|---------|---------|--------------|
 | 0      | 5s       | 50      | 500     | 2.0          |
-
+---
 ### Craps
 **Command**  
 `[p]craps <bet>`
@@ -94,7 +94,7 @@ Craps is a modified version of a classic casino dice game. The player will roll 
 | Access | Cooldown | Minimum | Maximum | Multiplier   |
 |--------|----------|---------|---------|--------------|
 | 0      | 5s       | 50      | 500      | 2.0         |
-
+---
 ### Coin
 **Command**  
 `[p]coin <bet> <choice>`
@@ -110,7 +110,7 @@ Coin is a simple coin flip game. You must pick either heads or tails as your cho
 | Access | Cooldown | Minimum | Maximum | Multiplier   |
 |--------|----------|---------|---------|--------------|
 | 0      | 5s       | 10      | 10      | 1.5          |
-
+---
 ### Cups
 `[p]cups <bet> <choice>`
 
@@ -124,7 +124,8 @@ Cups is a simple guessing game. A coin is hidden under one of three cups. The pl
  
 | Access | Cooldown | Minimum | Maximum | Multiplier   |
 |--------|----------|---------|---------|--------------|
-| 0      | 5s       | 25      | 100      | 1.8          |
+| 0      | 5s       | 25      | 100      | 1.8         |
+---
 ### Dice
 **Command**  
 `[p]dice <bet>`
@@ -140,12 +141,108 @@ Rolls two six-sided die. If a 2, 7, 11, or 12 is rolled, then the player wins.
 | Access | Cooldown | Minimum | Maximum | Multiplier   |
 |--------|----------|---------|---------|--------------|
 | 0      | 5s       | 25      | 100     | 1.8          |
-
+---
 ### Hilo
-### War
+**Command**  
+`[p]hilo <bet> <choice>`
 
+**Aliases**  
+hl
+
+**Description**
+Player has three choices. Pick High (8, 9, 10, 11, 12), Low (1, 2, 3, 4, 5, 6), or Seven (7). If the player picks 7 and wins, they will receive their bet * multiplier * 12. The 12 is hard coded into hi-lo because I feel this is fair. There is a 1/12 chance that a seven will show up, and a player will most likely not choose 7 because the odds are low. Thus the high payout. The multiplier can still be changed, but will also affects high and Low wins.
+
+**Default Settings** 
+ 
+| Access | Cooldown | Minimum | Maximum | Multiplier   |
+|--------|----------|---------|---------|--------------|
+| 0      | 5s       | 25      | 75      | 1.7          |
+---
+### War
+**Command**  
+`[p]war <bet>`
+
+**Aliases**  
+None
+
+**Description**
+War is based on the real life casino version card game. The dealer shuffles the deck and draws to cards face down. One for the player, and one for the dealer. The cards are then flipped. The higher card wins. In the result of a tie, the player has the option of going to war by typing war.
+
+If the player decides to go to war, their bet is doubled and three cards are burned (discarded) from the deck. Then, two more cards are drawn. If the player's hand is greater than or equal to the dealer's card, then the player wins. This is an important difference, because the player card must be higher on the initial draw, but during war they only need to equal. If the player wins the war, they only receives a multiplier for half the bet. The rest is pushed (returned) to the player.
+
+If the player does not have enough credits to go to war, gives no response, or types surrender / ffs, then the player only loses half of their original bet.
+
+**Default Settings** 
+ 
+| Access | Cooldown | Minimum | Maximum | Multiplier   |
+|--------|----------|---------|---------|--------------|
+| 0      | 5s       | 25      | 75      | 1.5          |
+---
 ## User Commands
+### Memberships
+**Command**
+`[p]casino memberships`
+
+**Description**
+Creates a list of memberships the user can pick from. Choosing one of the displayed memberships, will output an embed with information on that particular membership. It will show what games can be played by that membership, along with it's requirements and perks.
+
+### Info
+**Command**
+`[p]casino info`
+
+**Description**
+Shows settings information about casino. Displays all game parameters (name, access level, maximum/minimum bets, payout multiplier, if it is open, and the cooldown set. Additionally, it will display the set casino name, if it is open, the current mode, If a payout limit is on, and what the set payout limit is.
+### Stats
+**Command**
+`[p]casino stats`
+
+**Description**
+Displays all relevant data pertaining to **your** stats. Shows current membership, perks, and play stats. In addition to player win and losses it will display how long, if needed, you need to wait to play your games again. 
+
+### Version
+**Command**
+`[p]casino version`
+
+**Description**
+Shows the current installed version of casino. Make sure you check to make sure you are always on the latest version.
+
 ## Admin Commands
+### Release Credits
+
+### Reset User
+
+### Reset Instance
+
+### Wipe
+
+### Assign Membership
+
+### Revoke Membership
+
+### Admin
+
+### Membership Creation Process
+
+### Mode
+
+### Set Payout Limit
+
+### Payout Limit Toggle
+
+### Casino Toggle
+
+### Casino Name
+
+### Multiplier
+
+### Cooldown
+
+### Min
+
+### Max
+
+### Access
+
 ## Additional Information
 ### Using Access Levels
 
