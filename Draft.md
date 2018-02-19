@@ -1,3 +1,4 @@
+#
 # Third Party Developer Program Proposal
 
 ## Table of Contents
@@ -28,7 +29,7 @@ To revise the current third party repository system and establish a clear, conci
 ## Goals  
 * Stream-line the repository approval process      
 * Remove the need to maintain a two list system on the docs  
-* Prevent broken and malicious cogs from circulating  
+* Reduce broken and malicious cogs from circulating  
 * Promote diverse, high quality cog development  
 * Remove arbitrary barriers of entry
 * Establish a dedicated team of experts to manage the program  
@@ -36,21 +37,22 @@ To revise the current third party repository system and establish a clear, conci
 
 ## Proposed Additions
 
-**Junior Cog Creator Role (Working Title)**
-  * Entry level cog creator role    
+**Cog Creator Role**
+  * Entry level cog creator role.    
   * (Does not need to have a color)        
 
-**Senior Cog Creator (Working Title)**
+**Senior Cog Creator**
   * Senior level cog creator role.
-  * Should have a color    
+  * Should have a color.    
 
-**Cog QA (Working Title)**
-  * Manages applications
-  * Should have a color
+**QA**
+  * Manages Cog Creator applications.
+  * Can be assigned to test PRs by core developers.
+  * Should have a color.
 
 ## Projection
 
-To accomplish all of the tasks within this document, it is estimated to take 1-2 weeks. This time can fluctuate up or down depending on the available free time everyone has available to work on these tasks, and any delays due to changes. Once everything is completed further changes will take less time to implement.
+To accomplish all of the tasks within this document, it is estimated to take 1-2 weeks. This time can fluctuate up or down depending on the available free time everyone has to work on these tasks. 
 
 ## Implementations
 
@@ -64,20 +66,14 @@ There should be an easily obtainable template for how a repository should be set
   * Contact details for bugs/issues/suggestions etc
 * Correct info.json files
 * At least three cogs ([See Exceptions](https://github.com/Redjumpman/Jumper-Cogs/wiki/Draft#quality-over-quantity))
-* Cogs must be in it's own folder with it's own info.json file
-* Requirements should be listed if any
+* Cogs must be in it's own folder.
+* Requirements should be listed if applicable.
 
 For more information, use this [example template](https://github.com/Cog-Creators/Applications)
 
 ### QA
 
-QA's sole purpose is to monitor, report, evaluate, and curate the cog creator process.
-This role is not meant to divide or subjugate cog creators and should be viewed as a 
-separate entity. QA members will be focused on providing continual 
-support to applicants and alleviates the need for core developers to split their time
-between writing code and monitoring/evaluating applications. QA can also be assigned to
-tasks on the core project to provide core developers with high quality feedback on new
-features. 
+The role of Quality Assurance is to monitor, report, evaluate, and curate the cog creator process and to be assigned PRs to test and report their findings by the core developers. This role is not meant to divide or subjugate cog creators and should be viewed as a separate entity. QA members will be focused on providing continual support to applicants and alleviates the need for core developers to split their time between writing code and monitoring/evaluating applications. QA can also be assigned to tasks on the core project to provide core developers with high quality feedback on new features. 
 
 Members of this team will be chosen at the discretion of the core developers. 
 
