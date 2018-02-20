@@ -32,7 +32,8 @@ The migration from Red v2 to Red v3 resulted in an opportunity to completely rew
 
 
 # Patch Notes
-[2.0.0](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-2.0.0a-Patch-Notes)
+[2.0.0](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-2.0.0-Patch-Notes)
+[2.0.4](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-2.0.4-Patch-Notes)
 
 # Commmand List
 ## User
