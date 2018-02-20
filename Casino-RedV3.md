@@ -36,13 +36,53 @@ The migration from Red v2 to Red v3 resulted in an opportunity to completely rew
 [2.0.4](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-2.0.4-Patch-Notes)
 
 # Commmand List
-## User
+## User Level
+| Name        | Command                  | Description                                    |
+|-------------|--------------------------|------------------------------------------------|
+| Alllin      | `[p]allin <multiplier>`  | Bets all your credits for a chance to win big! |
+| Blackjack   | `[p]blackjack <bet>`     | Play a game of blackjack.                      |
+| Coin        | `[p]coin <bet> <choice>` | Coinflip game with a 50/50 chance to win.      |
+| Craps       | `[p]craps <bet>`         | Plays a modified version of craps              |
+| Cups        | `[p]cups <bet> <cup>`    | Guess which cup of three is hiding the coin.   |
+| Dice        | `[p]dice <bet>`          | Roll a set of dice and win on 2, 7, 11, 12.    |
+| Hilo        | `[p]hilo <bet> <choice>` | Pick high, Low, or 7 in a dice rolling game.   |
+| War         | `[p]war <bet>`           | Play a modified game of war.                   |
+| Memberships | `[p]memberships`         | Displays a list of server/global memberships   |
+| Info        | `[p]info`                | Shows information about Casino.                |
+| Stats       | `[p]stats`               | Shows your play statistics for Casino.         |
+| Version     | `[p]version`             | Shows the current Casino version.              |
 
-## Admin
+## Admin Level
 
-## Owner
+| Name                | Command                                       | Description                                             |
+|---------------------|-----------------------------------------------|---------------------------------------------------------|
+| Access              | `[p]casinoset access <game> <access>`         | Sets the access level required to play a game.          |
+| Admin               | `[p]casino admin`                             | Shows a list of admin commands.                         |
+| Assign Membership   | `[p]casino assignmem <user> <membership>`     | Manually assigns a membership to a user.                |
+| Revoke Membership   | `[p]casino revokemem <user>`                  | Revokes an assigned membership.                         |
+| Set Cooldown        | `[p]casinoset cooldown <game>, <cooldown>`    | Sets the cooldown for a game.                           |
+| Set Max Bet         | `[p]casinoset max <game> <maximum>`           | Sets the maximum bid for a game.                        |
+| Set Min Bet         | `[p]casinoset min <game> <minimum>`           | Sets the minimum bid for a game.                        |
+| Set Multiplier      | `[p]casinoset multiplier <game> <multiplier>` | Sets the payout multiplier for a game.                  |
+| Set Casino Name     | `[p]casinoset name <name>`                    | Sets the name of the Casino.                            |
+| Set Payout Limit    | `[p]casinoset payoutlimit <limit>`            | Sets a payout limit.                                    |
+| Payout Limit Toggle | `[p]casinoset payouttoggle`                   | Turns on/off a payout limit.                            |
+| Release Credits     | `[p]casino releasecredits <user> `            | Approves pending currency for a user.                   |
+| Reset Instance      | `[p]casino resetinstance`                     | Reset global/server cooldowns, settings, or everything. |
+| Reset User          | `[p]casino resetuser <user>`                  | Reset a user's cooldowns, stats, or everything.         |
+| Membership Process  | `[p]casino memprocess`                        | A process to create, edit, and delete memberships.      |
+
+**Note:** In Global mode, all admin commands become owner commands.
+
+## Owner Level
+
+| Name        | Command             | Description                                   |
+|-------------|---------------------|-----------------------------------------------|
+| Wipe Casino | `[p]casino wipe`    | Completely wipes casino data.                 |
+| Mode        | `[p]casinoset mode` | Toggles Casino between global and local modes |
 
 # Games
+
 ## Allin
 **Command**  
 `[p]allin <multiplier>`
@@ -209,20 +249,37 @@ Shows the current installed version of casino. Make sure you check to make sure 
 # Admin Commands
 
 ## Release Credits
-**Command**  
+**Command**    
 `[p]casino releasecredits <user>`
 
-**Description**  
+**Description**    
 This command is used to release pending credits to the specified user. The use of this command is required when a payout limit has been set, and is exceeded by a player. Releasing these credits will immediately deposit them into the user's bank. Details of this exchange will be recorded in the casino log. See [Set Payout Limit](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-RedV3#set-payout-limit) and [Payout Limit Toggle](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-RedV3#payout-limit-toggle) for more information on this mechanic.
 
 ## Reset User
-**Command**  
+**Command**    
+`[p]casino resetuser <user>`
 
+**Description**       
+This command lets you reset a user's cooldowns, their stats, or everything. You are walked through some questions to indicate what you wish to do. The result of this action is submitted to the log.
+
+**Example**  
+![Reset User Cooldowns](https://i.gyazo.com/0a3d5a16c2fe8594aa261d7448b92657.gif)
 ## Reset Instance
-**Command**  
+**Command**    
+`[p]casino resetinstance`
+
+**Description**  
+This command can be used to reset cooldowns for every user in the server or global (depending on which mode you are in), or it can reset all of your settings to the default parameters. Choosing everything, will reset all settings and games to their default settings. The result of this action is submitted to the log.
 
 ## Wipe
 **Command**  
+`[p] casino wipe`
+
+**Description**  
+This command will wipe all casino data from members/users and from the local/global scope. You are given a chance to confirm or deny this action. If you confirm, the result will be documented in the log.
+
+**Example**   
+![Casino Wipe](https://i.gyazo.com/9704dcb8bbe04376cc1817a3e37f7118.gif)
 
 ## Assign Membership
 **Command**  
@@ -302,16 +359,16 @@ If your bot is connected to an active user base of over 10k users, then it is hi
 # FAQ
 > Have you thought about adding poker to Casino?
 
-God dammit. Stop fucking asking me about poker. I'm not adding it to Casino. It will be too much of a burden on Casino and I will have people coming to me crying about why it is so slow on their 10k+ user base. 
+**God dammit. Stop fucking asking me about poker. I'm not adding it to Casino. It will be too much of a burden on Casino and I will have people coming to me crying about why it is so slow on their 10k+ user base.** 
 
 > Are any of these games rigged? I feel like I can never win.
  
-No. You just suck.
+**No. You just suck.**
 
 >Will casino support languages other than English?
 
-Yes! I already have Casino ready for translations, but I'm still working on sitting up the right platform to allow people to start translations. More on that to come.
+**Yes! I already have Casino ready for translations, but I'm still working on sitting up the right platform to allow people to start translations. More on that to come.**
 
 > How do I prevent certain people from using Casino?
 
-Take a look at the permissions cog. I had considered using a whitelist/blacklist system at one point, but it is a lot of work for very little payoff. If I get enough people asking about it, I'll consider adding it in a later patch.
+**Take a look at the permissions cog. I had considered using a whitelist/blacklist system at one point, but it is a lot of work for very little payoff. If I get enough people asking about it, I'll consider adding it in a later patch.**
