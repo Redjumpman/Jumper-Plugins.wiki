@@ -88,7 +88,7 @@ In addition the information below, casino has been almost entirely rewritten to 
 
 ~~The membership output command has some incorrect information in the footer.~~ **Fixed as of 2.0.03a**
 
-Global mode has not been well tested.
+~~Global mode has not been well tested.~~ **Working as of 2.0.04a**
 
 ## Condensed Version
 
