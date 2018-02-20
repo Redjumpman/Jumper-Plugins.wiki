@@ -1,4 +1,4 @@
-# Casino 2.0.0 Patch Notes
+# Patch Notes
 
 This is a build of Casino for Red V3. There is bound to be multiple bugs and issues. For the most part, this build is feature complete and I won't be adding anything major beyond 2.0.0 until my other rewrites have finished.
 
