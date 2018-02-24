@@ -334,12 +334,24 @@ This command will wipe all casino data from members/users and from the local/glo
 
 ## Assign Membership
 **Command**  
+`[p]casino assignmem <user> <membership>`
+
+**Description**  
+Assigns a membership directly to a user. This command **MUST** be used on the server the user resides, even if the mode is global. Players who are assigned a membership, will be skipped over in the auto-membership update process. Their membership will remain the same until a different one is granted or the current one is revoked. This action is recorded in the log.
 
 ## Revoke Membership
 **Command**  
+`[p]casino assignmem <user> <membership>`
+
+**Description**  
+Revokes a membership that was assigned to a player. You **MUST** use this command on the server the user resides, even if the mode is global. Once a membership is revoked, you will have to wait until the user is put through the membership update process before the remove is final. They will be reevaluated at that point for any memberships they qualify for. You **CANNOT** revoke a membership that was assigned via the membership updater.
 
 ## Admin
 **Command**  
+`[p]casino admin`
+
+**Description**  
+This command will show a list of all commands that can be used by Admins and above. Note that if you are in global mode, only the owner can use this command. 
 
 ## Membership Creation Process
 **Command**  
@@ -355,24 +367,59 @@ This command will wipe all casino data from members/users and from the local/glo
 
 ## Casino Toggle
 **Command**  
+`[p]casinoset toggle`
+
+**Description**  
+This will open and close the casino. While closed, no one can play any games, but players can still use stats, info, memeberships, and version commands. This action will be recorded in the log. 
 
 ## Casino Name
 **Command**  
+`[p]casinoset name <name>`
+
+**Description**  
+Sets the name of your casino. Casino names can only be 30 characters in length.
 
 ## Multiplier
 **Command**  
+`[p]casinoset multiplier <game> <multiplier>`
+
+**Description**  
+Sets the payout multiplier for winning to a specific game. You can use a float, but the total amount will be rounded using the [half up rounding style](https://en.wikipedia.org/wiki/Rounding#Round_half_up) to the nearest tens place. This action will be recorded in the log.
 
 ## Cooldown
 **Command**  
+`[p]casinoset cooldown <game> <cooldown>`
+
+**Description**  
+Sets how long a player must wait between plays of a game. The `cooldown` parameter supports DD:HH:MM:SS formats as well as raw seconds. Meaning any of the following are valid inputs:
+
+* 30:30 - 30 minutes and 30 seconds
+* 3600 - 1 hour
+* 01:25:15 - 1 hour, 25 minutes, and 15 seconds
+* 05:00:38:50  - 5 days, 38 minutes, and 50 seconds.
+
+This action will be recorded in the log.
 
 ## Min
-**Command**  
+**Command**    
+`[p]casinoset min <game> <minimum>`
+
+**Description**  
+Sets the minimum bet that can be placed for a specific game. The minimum bet must be higher than the maximum bet. This action will be recorded in the log.
 
 ## Max
-**Command**  
+**Command**   
+`[p]casinoset max <game> <maximum>`
+
+**Description**    
+Sets the maximum bet that can be placed for a specific game. The maximum bet must be higher than the minimum bet. This action will be recorded in the log.
 
 ## Access
 **Command**  
+`[p]casinoset access <game> <access>`  
+
+**Description**  
+This command will set an access level to a game. All games have a default access level of 0 so that they can be played by everyone from the start. Increasing the access level will limit who can play it. The only way to get a higher access level than 0, is through memberships. This action will be recorded in the log.
 
 # Additional Information
 ## Using Access Levels
