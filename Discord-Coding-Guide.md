@@ -1,6 +1,6 @@
 # Coding FAQ Guide
 
-The purpose of this guide is **not** to teach you Python, but to help you better understand how red interacts discord API wrapper, and to answer common questions. If you have something you think I should add to this guide, let me know. Remember, there is always more than one way to skin a cat. Not all of the examples below are the best, or the only way to achieve the end result, but they will work.
+The purpose of this guide is **not** to teach you Python, but to help you better understand how Red interacts with the Discord Python wrapper, and to answer common questions. If you have something you think I should add to this guide, let me know. Remember, there is always more than one way to skin a cat. Not all of the examples below are the best, or the only way to achieve the end result, but they will work.
 
 If you find these examples helpful star my repo above and let me know what I might be able to add to help in the future.
 
@@ -75,16 +75,16 @@ async def commandname(self, ctx):
 
 ### How do I integrate my cog with another cog?
 
-When using another cog for "integration" you are essentially calling the functions that were defined in that cog and executing them. This ensures you do not alter or corrupt anything if the cog changes. I use economy as an example here, because it will be the most common that is integrated with cogs. For a full list of economy bank functions check the code [here](https://github.com/Twentysix26/Red-DiscordBot/blob/develop/cogs/economy.py)
+When using another cog for "integration" you are essentially calling the functions that were defined in that cog and executing them. This ensures you do not alter or corrupt anything if the cog changes. I use economy as an example because it is very integration friendly; However, any cog can be used for integration. For a full list of economy bank functions check the code [here](https://github.com/Twentysix26/Red-DiscordBot/blob/develop/cogs/economy.py)
 
 **Example**
 
 ```Python
 @commands.command(pass_context=True)
 async def commandname(self, ctx):
-    user = ctx.message.author # Member object of command issuer, required argument in the economy function.
-    bank = self.bot.get_cog("Economy").bank # we use .bank at the end to specify we want to use the bank class
-    bank.withdraw_credits(user, credits) # This function requires two arguments: Member object, and an integer/float
+    user = ctx.message.author  # Member object of command issuer. Required argument in the economy function.
+    bank = self.bot.get_cog("Economy").bank  # we use .bank at the end to specify that we want to use the bank class
+    bank.withdraw_credits(user, credits)  # This function requires two arguments: Member object, and an integer/float
 ```
 
 
@@ -150,6 +150,18 @@ async def _poop_example2(self):
 async def commandname(self, *, text) # text can be poop. I use text cause it makes sense. You don't have to make sense.
 ```
 
+**Note:** 
+>Passing the asterisk, `*`, will "consume" and assign everything to the next argument. All other positional arguments should be put before the asterisk. 
+```Python
+# DON'T DO THIS.
+# sentence consumes everything, thus word will never be used.
+async def commandname(self, *, sentence, word)
+
+# DO THIS
+# Positional argument word is before *, thus it will be used.
+async def commandname(self, word, *, sentence)
+```
+
 ### How do I make a command have different names / How do I make a command have an alias(es)?
 
 ```Python
@@ -183,11 +195,18 @@ def setup(bot):
 message = "```Hello World```"
 await self.bot.say(message)
 
-# OR when you are going to cram a bunch of other stuff in there you can use multiple assignment
+# Use parenthesis for large blocks
+message = ("```"
+           "Hello World"
+           "```")
+await self.bot.say(message)
 
-message = "```"
-message += "Hello World"
-message += "```"
+# Use augmented assignment with conditionals
+message = "Hello World"
+if message == "Hello World":
+    message += "\nFirst if statement was a match!"
+else:
+    message += "\nElse clause was met!"
 await self.bot.say(message)
 ```
 
@@ -243,7 +262,6 @@ _Using DataIO you can read and write to these files. This is extremely useful wh
 ```
 
 There are a lot of steps to this process, but here are the minimum you would need:
-(note everything should go under you main class)
 
 ```Python
 import os # This is required because you will be creating folders/files
@@ -317,7 +335,7 @@ await self.bot.say(output)
 
 _Something that is 'blocking' means that the bot will stop functioning until it completes that task._
 _Two good examples are requests and time.sleep(). If you use time.sleep(5) to wait for 5 seconds, the bot_
-_will be unable to perform other tasks while it is waiting. instead use this:_
+_will be unable to perform other tasks while it is waiting. Instead use asyncio like this:_
 
 ```Python
 import asyncio
