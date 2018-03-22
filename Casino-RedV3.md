@@ -354,16 +354,38 @@ Revokes a membership that was assigned to a player. You **MUST** use this comman
 This command will show a list of all commands that can be used by Admins and above. Note that if you are in global mode, only the owner can use this command. 
 
 ## Membership Creation Process
-**Command**  
+**Command**
+`[p]casino memprocess`
+
+**Description**  
 
 ## Mode
 **Command**  
+`[p]casinoset mode`  
+
+**Description**  
+Casino now supports both local(per guild/server) and global(all servers/guilds connected) modes. When changing between modes, all prior data will be completely wiped. 
+
+In local mode, each server the bot is connected to, will have it's own instance of casino. Admins on those servers/guilds will be able to use all admin level commands that casino offers, but will not be able use `[p]casinoset mode` or `[p]casino wipe`. 
+
+When in global mode, all servers/guilds that the bot is connected to will share one casino instance. All admin level commands will be restricted to only the owner (and co-owners if applicable). There are also changes within the membership system during this mode. Roles cannot be used as a requirement in global mode. The days on server requirement is converted to a time since account was created condition. 
+
+**NOTE**
+> It is highly recommended that you make sure Economy matches the mode that casino is in. If you have casino in local mode, and economy in global mode, admins can change the payout multipliers and it can adversely affect your global leader boards.
 
 ## Set Payout Limit
 **Command**  
+`[p]casinoset payoutlimit <limit>`
+
+**Description**  
+Sets the total amount of winnings a player can receive before it is with held by the bot. Winnings will only be with held if the payout toggle is set to ON. You can check to see the status of the payout toggle using the `[p]casino info` command. When credits have been withheld you must use the `[p]casino releasecredits` to give them back to the user.  
 
 ## Payout Limit Toggle
 **Command**  
+`[p]payouttoggle`
+
+**Description**  
+This will turn on the payout limiter. Winnings that exceed that amount you set for the payout limit will be with held from users. The user will be sent a DM from the bot, and only one amount may be pending for a player at one time. See the related commands [Set Payout Limit](#set-payout-limit) and [Release Credits](#release-credits) for additional information.  
 
 ## Casino Toggle
 **Command**  
