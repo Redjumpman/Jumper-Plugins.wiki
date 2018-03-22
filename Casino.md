@@ -1,6 +1,6 @@
 # Casino Plugin Wiki
 
-For the Red-DiscordBot V3 version, please go here: [Casino Red V3](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-RedV3)
+**For the Red-DiscordBot V3 version, please go here: [Casino Red V3](https://github.com/Redjumpman/Jumper-Cogs/wiki/Casino-RedV3)**
 ## Table of Contents
 
  - [Overview](#overview)
