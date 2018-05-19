@@ -35,7 +35,7 @@ This proposal is aimed at improving the over all quality of life on the Discord 
  
 # Role Hierarchy
 
-Roles are tools not jewels and should be treated as such. If someone is no longer able to continue the duties and responsibilities of that role, then they should be put into an inactive status. The project is too large for users to be occupying critical roles they do not use. Users who lose their roles but wish to come back can be reinstated if needed. This gives not only our user base a better understanding of the who and what, but gives those in charge a better understanding of where critical manning shortfalls are.
+Roles are tools not jewels and should be treated as such. If someone is no longer able to continue the duties and responsibilities of that role, then they should be put into an inactive status. The project is too large for users to be occupying critical roles they do not use. Users who lose their roles but wish to come back can be reinstated if needed. This gives not only our user base a better understanding of the who and what, but gives those in charge a better understanding of where critical manning shortfalls exist.
 
 Direction should flow down, and issues should propagate up via the appropriate channels. A detailed section of what each role is responsible for should be posted on the docs. 
 
@@ -70,32 +70,32 @@ Direction should flow down, and issues should propagate up via the appropriate c
 ### Core Developers
 ![t](https://www.synotive.com/Content/images/image2.jpg)
 
-The core developers primary focus should be on the development of Red. While administrative and moderator type duties can be granted to some developers, the burden of these tasks should fall upon administrators. Core developers should not 'sit' in this role without continual contributions to the project. The further someone is away from the source, the more difficult it is to make meaningful decisions. 
+A core developer's primary focus should be the development of Red. While administrative and moderator type duties can be granted to some developers, the burden of these tasks should fall upon the server moderators. Core developers should not 'sit' in this role without continual contributions to the project. The further someone is away from the source, the more difficult it is to make meaningful decisions. 
 
 In addition, core developers should assign QA members to test their PRs. While a PR may be tested by anyone, this provides some dedicated support and feedback between the developer and someone who understands the architecture.
 
 ### Administrators
 
-Administrators set below core developers, but are tasked with maintaining civility in the server. Kicks, bans, punishments, warnings, and other moderation tasks should be dealt with by admins. Users should feel like admins are approachable, friendly, and always watching. A user in this role may also be in charge of some administrative project details, like policing issues/prs from maliciousness.
+Moderators are set below core developers, but are tasked with maintaining civility in the server. Kicks, bans, punishments, warnings, and other moderation tasks should be dealt with by moderators. Users should feel like mods are approachable, friendly, and always watching. A user in this role may also be in charge of some administrative project details, like policing issues/prs from maliciousness.
 
 ### QA
-QA (Quality Assurance) sits below Administrators and are charged with the task of testing PRs for Core Developers and reviewing applicants to the Cog Creators program. QA can be assigned by Core Devs to test specific tasks and report their findings. 
+QA (Quality Assurance) sits below Moderators and Core Developers. They are charged with the task of testing PRs for Core Developers and reviewing applicants to the Cog Creators program. QA can be assigned by Core Devs to test specific tasks and report their findings. 
 
 ### Community Managers
-Community managers are responsible for promoting the project and foster good will with the user base. CMs should act as a liaison between the core developers and the user base. Interviews, news, delays, promotions, and spotlights make up the bulk of their responsibilities.
+Community managers are responsible for promoting the project and foster good will with the user base. CMs should act as a liaison between the core developers and the user base. Interviews, news, delays, promotions, community announcements, and spotlights make up the bulk of their responsibilities.
 
 ### Cog Creators
-Cog creators are approved third party developers for Red bot. They have been selected by the QA team to be exceptional content creators. Cog Creators should have an open line of communication with the core developers so that they are able to continue driving the community. CC's should also be helping to bring up junior developers through collaborations, pair programming, or advisement. This is the life blood of Red 
+Cog creators are verified third party developers for Red bot. They have been selected by the QA team to be exceptional content creators. Cog Creators should have an open line of communication with the core developers so that they are able to continue delivering content to the community. CC's should also be helping to mentor junior developers through collaborations, pair programming, or advisement.
 
 ### Support Staff
-Support staff should be what new users look to for help. There is a lot of good information that gets muffled by too many people trying to answer the same question. With a designated role, users can make a better decision, get better feedback, and overall have a better experience. 
+Support staff should be who new users look to for help. There is a lot of good information that gets muffled by too many people trying to answer the same question. With a designated role, users can make a better decision, get better feedback, and overall have a better experience. 
 
 ### Patreon 
 <p>
 <a>
 <img align="left" src="https://cdn.dribbble.com/users/1029769/screenshots/3345971/nitro_upgrade.gif">
 
-While ever member of the Red Bot community is important, our Patreon subscribers go above and beyond to support the project. We should be giving more to the folks who keep the machine turning. Patreon's could get early access features, behind the scenes sneak-peaks, and more. The patreon subscriber page should aslo have a list of funding goals for certain parts of the project. Patreons should have some idea where the money they contribute is going. While not within the scope of this proposal, proto-typing merchandise, upgrading services, and paying for a legit Red mascot would be some good money sinks.
+While every member of the Red Bot community is important, our Patreon subscribers go above and beyond to support the project. We should be giving more to the folks who keep the machine turning. Patreon's could get early access features, behind the scenes sneak-peaks, and more. The patreon subscriber page should also have a list of funding goals for certain parts of the project. Patreons should have some idea where the money they contribute is going. While not within the scope of this proposal, proto-typing merchandise, upgrading services, and paying for a legit Red mascot would be some good money sinks.
 <br>
 <br>
 <br>
@@ -112,9 +112,9 @@ Some roles can be granted to designated some additional responsibilities, merit,
 Contributors are those who have made meaningful contributions to the Red Bot project.
 
 ### Translator
-Translators are those who have made significant contributions in translating Red.
+Translators are those who have made significant contributions in translating Red. In addition, a flag of their language could be added as a "role" as well.
 
-### Data Ops
+### Systems 
 Additional role given to an administrator or higher as a designation. Responsible for data and analytics.
 
 ### Linux
