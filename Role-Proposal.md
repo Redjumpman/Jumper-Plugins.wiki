@@ -30,24 +30,24 @@
 ---
 # Introduction
 
-This proposal is aimed at improving the over all quality of life on the Discord server by providing clarity, direction, and understanding to the user base. There are major changes in this proposal that may be viewed as aggressive. However, the purpose of this document is not to minimize any specific individual or groups on the server. It is only meant to act as a set of guidelines to better serve the community.
+This proposal is aimed at improving the over all quality of life on the Discord server and the Red organization by providing clarity, direction, and understanding to the user base. There are major changes in this proposal that may be viewed as aggressive. However, the purpose of this document is not to minimize any specific individual or groups on the server. It is only meant to act as a set of guidelines to better serve the community.
 
  
 # Role Hierarchy
 
-Roles are tools not jewels and should be treated as such. If someone is no longer to continue the duties and responsibilities of that role, then they should be put into an inactive status. The project is too large for users to be occupying roles they do not use. Users who lose their roles but wish to come back can be reinstated if needed. This gives not only our user base a better understanding of the who and what, but gives those in charge a better understanding of where critical manning shortfalls are. 
+Roles are tools not jewels and should be treated as such. If someone is no longer able to continue the duties and responsibilities of that role, then they should be put into an inactive status. The project is too large for users to be occupying critical roles they do not use. Users who lose their roles but wish to come back can be reinstated if needed. This gives not only our user base a better understanding of the who and what, but gives those in charge a better understanding of where critical manning shortfalls are.
 
 Direction should flow down, and issues should propagate up via the appropriate channels. A detailed section of what each role is responsible for should be posted on the docs. 
 
 # Role Tables
 
 ### Core
-| Role | Description | Color |
+| Role | Responsibilities | Color |
 | ------ | ------ | ------ |
-| [Core Developer](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#core-developer) | Responsible for creating and maintaining the project. | #30acec
-| [Administrator](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#administrator) | Bans, kicks, chat moderation, server tasks. | #d41d2f
+| [Core Developer](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#core-developer) | Responsible for the creation and maintenance of the project source. | #30acec
+| [Moderator](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#administrator) | Bans, kicks, chat moderation, server tasks. | #d41d2f
 | [QA](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#qa) | Tests assigned PRs, review cog creator applicants. | #1bd49f
-| [Community Manager](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#community-manager) | Liaison between core developers and user base |#14f008
+| [Community Manager](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#community-manager) | Liaison between core developers and user base. |#14f008
 | [Cog Creator](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#cog-creator) | Approved third-party developer group.| #81049e
 | [Support Staff](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#support-staff) | Dedicated to helping with support questions.| #aada0b
 | [Patreon](https://github.com/Redjumpman/Jumper-Cogs/wiki/Role-Proposal#patreon) | Patreon subscribers| #f5e97c
