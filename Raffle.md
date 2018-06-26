@@ -1,3 +1,5 @@
+For the Red V3 raffle, please go [here](https://github.com/Redjumpman/Jumper-Plugins/wiki/Raffle-RedV3).
+
 ### Command List
 
 | Commands 	| Description                                       	|
