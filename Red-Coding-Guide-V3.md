@@ -4,6 +4,10 @@
 
 This guide is not here to **teach you Python**. If you are serious about wanting to learn python I recommend looking at one of the following resources:
 
+- [Learning Python](#learning-python)
+- [Migration Guides](#migration-guides)
+- [API References](#api-references)
+
 This guide should serve to help give quick **simple** answers to common questions and problems when writing cogs for Red Bot V3. These examples do not always provide the most efficient or fastest method for executing a particular task. Only use these examples as a baseline to build on and improve.
 
 If there is something in this guide that you feel I could improve on or add please let me know.
@@ -52,6 +56,7 @@ If there is something in this guide that you feel I could improve on or add plea
 - [How can I run a continuous process when my cog is loaded?](#how-can-i-run-a-continuous-process-when-my-cog-is-loaded-)
 - [How can I bundle data with my cog?](#how-can-i-bundle-data-with-my-cog-)
 - [How do I make it so my cog can support multiple languages?](#how-do-i-make-it-so-my-cog-can-support-multiple-languages-)
+- [Resources](#resources)
 
 # Vocabulary
 
@@ -131,7 +136,7 @@ async def cmd(self, ctx):
     discord.File('file_path.png', 'filename.png'),
     discord.File('other_file_path.png, 'other_filename.png')
 ]
-    await ctx.send('Images: 'files=my_files)
+    await ctx.send('Images:', files=my_files)
 ```
 
 # How do I capture more than one word as an argument?
@@ -366,3 +371,20 @@ async def cmd(self, ctx):
 
 # How do I make it so my cog can support multiple languages?
 **API Reference:**
+
+# Resources
+
+### Learning Python
+[Automate the Boring Stuff](https://automatetheboringstuff.com/)
+[Learn Python the Hard Way](https://learnpythonthehardway.org/book/)
+[Python Tutorial](https://docs.python.org/3.6/tutorial/index.html)
+[Python Documentation](https://docs.python.org/3.6/)
+### API References
+[Discord API](https://discordapp.com/developers/docs/intro)
+[Discordpy](http://discordpy.readthedocs.io/en/rewrite/api.html)
+[Red V3](http://red-discordbot.readthedocs.io/en/v3-develop/index.html)
+[Aiohttp](https://aiohttp.readthedocs.io/en/stable/)
+
+### Migration Guides
+[Discordpy Rewrite Migration Guide](http://discordpy.readthedocs.io/en/rewrite/api.html)
+[Red V3 Cog Migration Guide](https://red-discordbot.readthedocs.io/en/v3-develop/guide_migration.html)
