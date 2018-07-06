@@ -1,229 +1,480 @@
+**NOTE: THIS GUIDE IS FOR RED V2 AND DISCORD.PY V0.16.6**
+# Coding FAQ Guide
 
-@ WIP
-# Overview
+The purpose of this guide is **not** to teach you Python, but to help you better understand how Red interacts with the Discord Python wrapper, and to answer common questions. If you have something you think I should add to this guide, let me know. Remember, there is always more than one way to skin a cat. Not all of the examples below are the best, or the only way to achieve the end result, but they will work.
 
-This guide is not here to **teach you Python**. If you are serious about wanting to learn python I recommend looking at one of the following resources:
-
-This guide should serve to help give quick **simple** answers to common questions and problems when writing cogs for Red Bot V3. These examples do not always provide the most efficient or fastest method for executing a particular task. Only use these examples as a baseline to build on and improve.
-
-If there is something in this guide that you feel I could improve on or add please let me know.
+If you find these examples helpful star my repo above and let me know what I might be able to add to help in the future.
 
 # Table of Contents
+- [Say](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-you-make-the-bot-say-something-in-chat)    
+- [Whisper](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-you-make-the-bot-whisper--dm--pm-)
+- [Upload Image](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-you-make-the-bot-send-a-file--show-an-image-without-a-link)  
+- [Make commands usable in DMs](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-a-command-usable-in-a-pmdmwhisper)       
+- [Integration](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-integrate-my-cog-with-another-cog)
+- [Permissions](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-a-command-usable-by-owneradminmod) 
+- [Group Commands](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-a-group-command--make-commands-start-with-the-same-pre-command) 
+- [Multi Word Arguments](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-capture-more-than-one-word-as-an-argument)
+- [Handling 3rd Party Requirements](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-sure-someone-has-my-library-requirement-installed)
+- [Command Aliases](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-a-command-have-different-names--how-do-i-make-a-command-have-an-aliases)
+- [Code Blocks](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-my-output-in-a-code-block)
+- [Colored Text](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-my-output-have-colors)
+- [Saving Data](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-save-information--how-do-i-use-dataio--how-do-i-use-json)
+- [Get User Info](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-return-a-member-object-from-a-user-id)
+- [Non-Blocking Code](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-my-code-non-blocking-)
+- [Formatted Strings](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-use-variables-in-my-strings---how-do-i-use-formatted-string-literals)
+- [Convert User ID to User Object](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-return-a-member-object-from-a-user-id)
+- [Targeted Messaging](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-pmdmwhisper-everyone-with-a-certain-role)
+- [Embeds](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-make-an-output-a-cool-embed)
+- [Logging](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-i-add-logging-to-my-cog)
+- [Custom Exceptions](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-can-i-add-custom-exceptions)
+- [Editing Messages](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide#how-do-I-get-the-bot-to-edit-a-message)
 
-# Vocabulary
+***
 
- - **Guild** - Reference to a server
- - **Member** - A user who belongs to a specific guild
- - **User** - A user who belongs to a any guild the bot is connected to.
- - **Bot** - The client
- - **DM** - Direct Message
- - **PM** - Private Message, just an alias for DM
- - **CTX** - Short for context, it is obtained when a command is used.
-   Contains a ton of information like where the command was issued, how
-   it was issued, who issued it, etc.
- - **Author** - Typically the person who used a command.
- - 
+### How do you make the bot say something in chat?
 
-# How do you make the bot say something in a text channel?
-**API Reference:** [Sending Messages](https://discordpy.readthedocs.io/en/rewrite/migrating.html#sending-messages)
-
-This replaces the v2 methods of `bot.say` and `bot.send_message`    
-
-
-## Method 1
-```py
+```Python
 @commands.command()
-async def test(self, ctx, *, message):
-    await ctx.send(message)
-```
-## Method 2
-
-Using the channel object will send the message to a specific channel. In this example, we just use the channel obtained from the context. This will result in the channel object, being the same channel we issued the command. However, any valid channel object may be used to send a message.
-
-```py
-@commands.command()
-async def test(self, ctx, *, message):
-    channel = ctx.channel
-    await channel.send(message)
+async def test(self, *, message):
+    await self.bot.say(message)
 ```
 
-# How do you make the bot whisper / DM / PM?
-**API Reference:** [Sending Messages](https://discordpy.readthedocs.io/en/rewrite/migrating.html#sending-messages)
+### How do you make the bot whisper / DM / PM ?
 
-This replaces the V2 method of `bot.whisper`  
+**Method 1** (Whispering the person who used the command)  
+  
+```Python
+@commands.command()
+async def test(self, *, message):
+    await self.bot.whisper(message)
+```  
 
-## Method 1
-```py
-@commands.command()
-async def test(self, ctx, *, message):
-    author = ctx.author
-    await author.send(message)
-```
-## Method 2
-The example below demonstrates that, you only need to have a verified author object in order to
-send a DM / PM. 
-```py
-import discord
-@commands.command()
-async def test(self, ctx, user: discord.Member, *, message):
-    await user.send(message)
+**Method 2** (Whispering a specific user)
+
+```Python
+import discord   # We need this because we will use it in the command
+@commands.command() # Here we are getting the member object
+async def commandname(self, ctx, user: discord.Member):
+    await self.bot.send_message(user, message)
 ```
 
-# How do you make the bot send a file / show an image without a link?
-**API Reference:** [Sending Messages](https://discordpy.readthedocs.io/en/rewrite/migrating.html#sending-messages)
+### How do you make the bot send a file / show an image without a link  
 
-In the below example, you may also substitute `ctx` with a `channel` or `author` object.
-```py
-import discord
+```Python
 @commands.command()
-async def cmd(self, ctx):
-    await ctx.send(file=discord.File('file_path.png', 'filename.png'))
-```    
-You may also send multiple images by creating a list of of `discord.File`
-
-```py
-import discord
-@commands.command()
-async def cmd(self, ctx):
-    my_files = [
-    discord.File('file_path.png', 'filename.png'),
-    discord.File('other_file_path.png, 'other_filename.png')
-]
-    await ctx.send('Images: 'files=my_files)
+async def commandname(self, ctx):
+    channel = ctx.message.channel
+    with open('data/cogfolder/imagename.png', 'rb') as f:
+        await self.bot.send_file(channel, f)
 ```
 
-# How do I capture more than one word as an argument?
+### How do I make a command usable in a PM/DM/Whisper?
 
-The `*` is a consume-all argument for a command. Without a leading `*`, the argument will fail to capture anything after a space.   
+```Python
+@commands.command(no_pm=True)  # Default is True, and you can just omit it from the arguments as well.
+```
 
-**NOTE:** When using `*` in junction with an argument such as `*, text` it needs to be your **last** set of arguments.     
-```py
+### How do I integrate my cog with another cog?
+
+When using another cog for "integration" you are essentially calling the functions that were defined in that cog and executing them. This ensures you do not alter or corrupt anything if the cog changes. I use economy as an example because it is very integration friendly; However, any cog can be used for integration. For a full list of economy bank functions check the code [here](https://github.com/Twentysix26/Red-DiscordBot/blob/develop/cogs/economy.py)
+
+**Example**
+
+```Python
+@commands.command(pass_context=True)
+async def commandname(self, ctx):
+    user = ctx.message.author  # Member object of command issuer. Required argument in the economy function.
+    bank = self.bot.get_cog("Economy").bank  # we use .bank at the end to specify that we want to use the bank class
+    bank.withdraw_credits(user, credits)  # This function requires two arguments: Member object, and an integer/float
+```
+
+
+### How do I make a command usable by Owner/Admin/Mod
+
+Redbot is packaged with some nice helper functions that allow us to perform a variety of checks to authorize
+the execution of a command.
+
+```Python
+from .utils import checks
+
+@commands.command()
+# This under a command will check if the user is an admin or it has the manage server permission
+@checks.admin_or_permissions(manage_server=True)
+```
+Other examples:  
+`@checks.mod_or_permissions()`  
+`@checks.is_owner()  
+`serverowner_or_permissions()`
+
+In server settings on your discord server, look in Roles.  
+You will see on the right: "GENERAL PERMISSIONS"  
+These can be used to pass as keyword arguments.
+For more information look at checks.py in your utils folder located in cogs/utils
+
+### How do I make a group command / make commands start with the same 'pre-command'
+
+**Method 1**
+
+```Python
+@commands.group(name="example", pass_context=True)
+    async def _example(self, ctx):
+        """Tell users what your group command is all about here"""
+        
+        if ctx.invoked_subcommand is None:
+            await send_cmd_help(ctx)
+
+@_example.command()
+async def poop(self, ctx):
+    # Put what your command does here
+    # This command executes as !example poop
+```
+
+**Method 2**
+
+```Python
+@commands.group(pass_context=True)
+    async def example2(self, ctx):
+        """Example2 group command is all about stuff"""
+
+        if ctx.invoked_subcommand is None:
+            await send_cmd_help(ctx)
+
+@example2.command(name="poop", pass_context=False)
+async def _poop_example2(self):
+ # Put what your command does here
+ # This command executes as !example2 poop
+```
+
+### How do I capture more than one word as an argument?
+
+```Python
 async def commandname(self, *, text) # text can be poop. I use text cause it makes sense. You don't have to make sense.
 ```
 
-# How do I put my output in a code block?
-**API Reference:** [Box Formatter](http://red-discordbot.readthedocs.io/en/v3-develop/framework_utils.html#redbot.core.utils.chat_formatting.box)  
+**Note:** 
+>Passing the asterisk, `*`, will "consume" and assign everything to the next argument. All other positional arguments should be put before the asterisk. 
+```Python
+# DON'T DO THIS.
+# sentence consumes everything, thus word will never be used.
+async def commandname(self, *, sentence, word)
 
-Code blocks are created by enclosing your message with tripe back ticks,` ``` `. You can manually do it by placing back ticks in your messages, or you can import the `box` function from Red's chat formatting module.
-
-## Method 1
-```py
-@commands.command()
-async def test(self, ctx, *, message):
-    msg = f'```{message}```'
-    await ctx.send(msg)
-```
-## Method 2
-```py
-from redbot.core.utils.chat_formatting import box
-
-@commands.command()
-async def test(self, ctx, *, message):
-    await ctx.send(box(message))
+# DO THIS
+# Positional argument word is before *, thus it will be used.
+async def commandname(self, word, *, sentence)
 ```
 
-# How do I make my output have colors?
-**API Reference:** [Box Formatter](http://red-discordbot.readthedocs.io/en/v3-develop/framework_utils.html#redbot.core.utils.chat_formatting.box)  
+### How do I make a command have different names / How do I make a command have an alias(es)?
 
-Coloring text from a code block is somewhat misleading, because it's actually [syntax highlighting](https://support.discordapp.com/hc/en-us/articles/210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline-). Syntax highlighting is used to help programmers read code easier, so it highlights functions, classes, sometimes numbers. Different languages highlight different things. You can experiment to find which language works for you. The example below uses the programming language Ruby
-
-## Method 1
-```py
-message = "```ruby\nRuby will Highlight words that are Capitalized.```"
-await ctx.send(message)
+```Python
+@command.commands(name="poop", aliases=["poo", "number2", "duty"]) # these aliases cant be used as other command names
 ```
-## Method 2
-```py
-from redbot.core.utils.chat_formatting import box
+### How do I make sure someone has my library requirement installed?
 
-message = "Ruby will Highlight words that are Capitalized."
-await ctx.send(box(message, lang='ruby'))
-```
-# How do I get a user's id or name?
-**API References:** [Member](https://discordpy.readthedocs.io/en/rewrite/api.html#member), [Context](https://discordpy.readthedocs.io/en/rewrite/ext/commands/api.html#discord.ext.commands.Context)
+The best way to ensure that your third-party requirements are installed by the user is to put the information in your info.json file. The libraries needed will be listed in the requirements parameter. If you want to add an additional check in your code, you can do the following:  
 
-The `ctx` argument (or context) will allow you to access a bunch of meta data based on the activation (invocation) of the command. You can use `ctx` to very easily obtain an `id` or `name` of the person who used the command. If you wish to get the `id` or `name` from a different user, then consider using `discord.Member`. If the user name or mention provided is on your server/guild it will resolve as a member object.
-```py
-import discord
-@commands.command()
-async def test(self, ctx, member: discord.Member):
-    author_name = ctx.author.name
-    author_id = ctx.author.id
-    member_name = member.name
-    member_id = member.id
-    await ctx.send(f'Author Name: {author_name}\nAuthor ID: {author_id}\nMember Name: '
-                   f'{member_name}\nMember ID: {member_id}')
-```
-# How do I return a user/member object from an ID?
+_Example using BeautifulSoup4_
+```Python 
+try:   # check if BeautifulSoup4 is installed
+    from bs4 import BeautifulSoup
+    soupAvailable = True # This is like using a flag or a switch that we use later
+except ImportError:
+    soupAvailable = False
 
-**API References:** [Discord Get Utility](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.utils.get), [Discord Find Utility](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.utils.find), [Bot](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.Client.get_user)
+# at the very bottom in your setup...
 
-Returning a `user` or `member` object from and `id` can be accomplished quite easily with the built-in discord utility functions. I recommend using those functions first, but I included an additional method using `bot`.
-
-## Method 1
-
-If `discord.utils.get` does not find anything, it will return `None`. So you should always handle cases where this might occur. Note that, you may be providing a valid id, but that user is no longer a member of that server (guild). 
-
-```py
-import discord
-@commands.command()
-async def test(self, ctx, member_id: int):
-    member = discord.utils.get(ctx.guild.members, id=member_id)
-    if member:
-        await ctx.send(f'{member.name} was found.')
+def setup(bot):
+    if soupAvailable: # This is our "switch" when it is on (meaning they have bs4 installed) it will try to load.
+        n = Pokedex(bot)
+        bot.add_cog(n)
     else:
-        await ctx.send(f'No member on the server match the id: {member_id}.')
+        raise RuntimeError("You need to run 'pip3 install beautifulsoup4'") # This should be the instructions they need.
 ```
-## Method 2
 
-Using `discord.utils.find` allows you to provide a custom predicate to filter the results. It will return the first item matched, or `None` if nothing is found. This is really useful if you have a lot of custom conditions. However, in the example below I only demonstrate looking for an `id`
+### How do I make my output in a code block?
 
-```py
-import discord
-@commands.command()
-async def test(self, ctx, member_id: int):
-    member = discord.utils.find(lambda m: m.id == member_id, ctx.guild.members)
-    if member:
-        await ctx.send(f'{member.name} was found.')
-    else:
-        await ctx.send(f'No member on the server match the id: {member_id}.')
+```Python
+message = "```Hello World```"
+await self.bot.say(message)
+
+# Use parenthesis for large blocks
+message = ("```"
+           "Hello World"
+           "```")
+await self.bot.say(message)
+
+# Use augmented assignment with conditionals
+message = "Hello World"
+if message == "Hello World":
+    message += "\nFirst if statement was a match!"
+else:
+    message += "\nElse clause was met!"
+await self.bot.say(message)
 ```
-## Method 3
 
-If for some reason you find yourself unable to use one of the above discord utility functions, you can also use an instance of the `bot`, either via `ctx` or through passing `bot` directly to your cog.  In the example below I simply use the context version.
+### How do I make my output have colors?
 
-```py
-@commands.command()
-async def cmd(self, ctx, member_id: int):
-    member = ctx.bot.get_user(member_id)  # Use self.bot.get_user if you have access
-    if member:
-        await ctx.send(f'{member.name} was found.')
-    else:
-        await ctx.send(f'No member on the server match the id: {member_id}.')
+_This is kind of misleading, because the colors are from syntax highlighting._
+_Syntax highlighting is used to help programmers read code easier, so it highlights functions, classes, sometimes numbers_
+_Different languages highlight different things. You can experiment to find which works for you._
+_The example below uses the programming language Ruby_
+
+```Python
+message = "```Ruby" + "\n"   # \n is a line break, and forces the following text to go to the next line
+message += "Ruby will Highlight words that are Capitalized"
+message += "```"
+await self.bot.say(message)
 ```
-# How do I edit a message or embed?
-**API Reference:** [Edit](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.Message.edit)
+**Sample Output**
+```Ruby
+Ruby will Highlight words that are Capitalized
+```
 
-This will **attempt** to edit a message or an embed. If the message was deleted before it could be edited it will raise an `HTTPException`. Use a `try-except` block in instances where the message could be deleted before an edit can be made. The following example uses an `asynchronous sleep` only to demonstrate that the message was edited five seconds later. This part of the code is not required. 
+### How do I save information / How do I use dataIO / How do I use JSON
 
-```py
+_JSON is a file type which allows you to store key, value pairs and can be deeply nested._ The data must be serialiazable in order for the data to be saved to JSON. Please use this table for reference when loading and unloading data:
+
+| JSON          	| Python 	|
+|---------------	|--------	|
+| object        	| dict   	|
+| array         	| list   	|
+| string        	| str    	|
+| number (int)  	| int    	|
+| number (real) 	| float  	|
+| true          	| True   	|
+| false         	| False  	|
+| null          	| None   	|
+
+_Using DataIO you can read and write to these files. This is extremely useful when you have data that needs to persist through crashes or restarts. You should always inform the user that your cog will create one of these files. Here is an example of a JSON file created from my cog Russian Roulette:_
+
+```JSON
+{
+    "Config" : {
+        "Min Bet" : 50
+    },
+    "Players" : {},
+    "System" : {
+        "Active" : false,
+        "Player Count" : 0,
+        "Pot" : 0,
+        "Roulette Initial" : false,
+        "Start Bet" : 0
+    }
+}
+```
+
+There are a lot of steps to this process, but here are the minimum you would need:
+
+```Python
+import os # This is required because you will be creating folders/files
+from .utils.dataIO import dataIO  # This is pulled from Red's utils
+
+def __init__(self, bot):
+        self.bot = bot
+        self.file_path = "data/cogfolder/filename.json"
+        self.json_data = dataIO.load_json(self.file_path) 
+
+# all your commands and code
+# would be the meat in this sandwich
+# Right here. MMmmm. Tasty
+
+# Substitute cogfolder with the name of the folder you want created  
+def check_folders(): # This is how you make your folder that will hold your data for your cog
+    if not os.path.exists("data/cogfolder"): # Checks if it exists first, if it does, then nothing executes
+        print("Creating data/cogfolder folder...")  # You can put what you want here. Prints in console for the owner
+        os.makedirs("data/cogfolder") # This makes the directory
+
+
+def check_files(): # This is how you check if your file exists and let's you create it
+    system = {"System": {"Pot": 0,            # system is only used when you want your JSON to have a default structure
+                         "Active": False,
+                         "Start Bet": 0,
+                         "Roulette Initial": False,
+                         "Player Count": 0},
+              "Players": {},
+              "Config": {"Min Bet": 50}}
+
+    f = "data/cogfolder/filename.json" # f is the path to the file
+    if not dataIO.is_valid_json(f): # Checks if file in the specified path exists
+        print("Creating default filename.json...") # Prints in console to let the user know we are making this file
+        dataIO.save_json(f, system) # If you didn't use a default structure you could type: dataIO.save_json(f, {})
+
+
+def setup(bot):
+    check_folders() # runs the folder check on setup that way it exists before running the cog
+    check_files() # runs the check files function to make sure the files you have exists
+    n = Russianroulette(bot)
+    bot.add_cog(n)
+```
+
+### How do I get a user's id / name
+
+_see more on this_ [here](https://twentysix26.github.io/Red-Docs/red_guide_command_args/)
+
+In this example we set a variable "author" as the author object. We obtain this through passing
+ctx and accessing that information. ctx must always be the first argument when passed (after self).
+We set user to be the user object for the discord member. 
+```Python
+@commands.command(pass_context=True)
+async def mycommand(self, ctx, user: discord.Member):
+    author = ctx.message.author
+    author.id # This is your author id number
+    user.id # This is the user's id
+    author.name # This is the author's id
+    user.name # This is the user's name
+```
+
+### How do I use variables in my strings  / How do I use formatted string literals
+
+```Python
+color = "Red"
+animal = "Tiger"
+output = "I have a {} shirt, with a huge {} on the back".format(color, animal)
+await self.bot.say(output)
+```
+
+### How do I make my code 'non-blocking' ?
+
+_Something that is 'blocking' means that the bot will stop functioning until it completes that task._
+_Two good examples are requests and time.sleep(). If you use time.sleep(5) to wait for 5 seconds, the bot_
+_will be unable to perform other tasks while it is waiting. Instead use asyncio like this:_
+
+```Python
 import asyncio
-@commands.command() 
-async  def  cmd(self, ctx):
-    message = await ctx.send("Hello World")
-    await asyncio.sleep(5)
-    await message.edit("Goodbye World")
-```
-# How can I create an alias for my command?
-**API Reference:** [Command Aliases](https://discordpy.readthedocs.io/en/rewrite/ext/commands/api.html?highlight=aliases#discord.ext.commands.Command.aliases)
 
-Names and aliases are a great way to add clarity to a command, create a shortcut, or circumvent a built-in programming construct. For example `list` is a reserved keyword in Python. However, it may be convenient to have a command named list. The following example demonstrates this and adds some aliases as well.
+await asyncio.sleep(5) # forces only the code for the command to yield until it is finished executing
+``` 
 
-**NOTE:** Aliases share the same namespace as other commands. Do not create an aliases name that may conflict with the name of another command.
+_In place of requests use aiohttp_
 
-```py
-@commands.command(name="list", aliases=['ls', 'data', 'total'])
-async def _list(self, ctx):
-    await ctx.send("I can be called with `list`, `ls`, `data` and `total`.")
+### How do I return a member object from a user id?
+
+```Python
+
+@commands.command(pass_context=True)
+async def mycommand(self, ctx):
+    server = ctx.message.server
+    user = ctx.message.author
+    member_object = server.get_member(user.id)
 ```
 
+### How do I PM/DM/Whisper everyone with a certain role?
+
+```Python
+import discord
+from discord.ext import commands
+
+
+@commands.command(pass_context=True)
+async def mycommand(self, ctx, role: discord.Member):
+    destinations = [m for m in ctx.message.server.members if role in m.roles] # list comprehension to filter members
+    for destination in destinations: # Loop through our list of objects, to send a message one by one
+        await self.bot.send_message(destination, message)
+```
+
+### How do I make an output a cool embed?
+
+**Example:**
+
+```Python
+@commands.command(pass_context=True)
+    async def excom(self, ctx):
+        """CTX example command"""
+        author = ctx.message.author
+        description = ("Short little description with a link to "
+                       "the [guide](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide)")
+        field_name = "Generic Name"
+        field_contents = "Example contents for this field"
+        footer_text = "Hi. I am a footer text. I look small when displayed."
+
+        embed = discord.Embed(colour=0xFF0000, description=description)  # Can use discord.Colour()
+        embed.title = "Cool title for my embed"
+        embed.set_author(name=str(author.name), icon_url=author.avatar_url)
+        embed.add_field(name=field_name, value=field_contents)  # Can add multiple fields.
+        embed.set_footer(text=footer_text)
+
+        await self.bot.say(embed=embed)
+```
+
+### How do I add logging to my cog?
+
+There are many ways in which to implement logging. For the full details and options at your disposal please check out the docs [here](https://docs.python.org/3.5/library/logging.html).
+
+**Your setup should look something like this:**
+```Python
+def setup(bot):
+    global logger  # Set logger as a global var
+    logger = logging.getLogger("red.cog_name")
+    if logger.level == 0:  # Prevents the logger from being loaded again
+        logger.setLevel(logging.INFO)
+        handler = logging.handlers.FileHandler(filename='data/cog_name/cog_name.log', encoding='utf-8', mode='a')
+        handler.setFormatter(logging.Formatter('%(asctime)s %(name)-12s %(message)s',
+                                               datefmt="[%d/%m/%Y %H:%M]"))
+        logger.addHandler(handler)
+    # Make sure this is outside the if statement!
+    bot.add_cog(CogName(bot))
+```
+
+**Example of adding logging to a command:**
+```Python
+@commands.command(pass_context=True)
+async def mycommand(self, ctx):
+	author = ctx.message.author
+    await self.bot.say("Hello World")
+    # Will the users name and the message in a text file for later review
+    logger.info("{} used the hello world command.".format(author.name))
+    
+```
+### How can I add custom exceptions?
+
+Custom exceptions are great for cogs that have integration or are very complex and need to provide additional context to the user for why something did not return what they expected. Here is one way you can implement this feature in your cogs. For more information please refer to [User-defined Exceptions](https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions) section in the Python docs
+
+**Here is an extremely basic example:**
+```Python
+# This will be passed into all of your specific exceptions
+class MyCogError(Exception):
+    pass
+
+
+class InvalidPassword(MyCogError):
+    pass
+
+
+class MyCog:
+
+    def __init__(self, bot):
+        self.bot = bot
+    
+    @commands.command()
+    async def mycommand(self, password):
+        try:
+            self.pass_checker(password)
+        except InvalidPassword:  # When our custom exception is raised, we can catch it here
+            return await self.bot.say("Password was invalid, must be integers.")
+        # Rest of your password code here
+    
+    def pass_checker(self, password):
+    # some cool pasword checking code here
+    try:
+        int(password)
+    except ValueError:
+         # Instead of raising a value error, we can raise our custom error
+        raise InvalidPassword()
+```       
+
+### How do I get the bot to edit a message?
+
+Here is one example to do it all within the same command
+```Python
+
+@commands.command()
+async def mycommand(self, password):
+    # Assign the message to a variable
+    hello = await self.bot.say("Hello World")
+    # Optional wait 5 seconds
+    asyncio.sleep(5)
+    # The first argument must be the message object you wish to edit
+    edit_message(hello, new_content="Goodbye World")
+```
+    
+
+For more information on embeded messages, please check out this [page](http://discordpy.readthedocs.io/en/latest/api.html#embed) on the discord py docs.
