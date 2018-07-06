@@ -9,6 +9,49 @@ This guide should serve to help give quick **simple** answers to common question
 If there is something in this guide that you feel I could improve on or add please let me know.
 
 # Table of Contents
+- [Overview](#overview)
+- [Table of Contents](#table-of-contents)
+- [Vocabulary](#vocabulary)
+- [How do you make the bot say something in a text channel?](#how-do-you-make-the-bot-say-something-in-a-text-channel-)
+  * [Method 1](#method-1)
+  * [Method 2](#method-2)
+- [How do you make the bot whisper / DM / PM?](#how-do-you-make-the-bot-whisper---dm---pm-)
+  * [Method 1](#method-1-1)
+  * [Method 2](#method-2-1)
+- [How do you make the bot send a file / show an image without a link?](#how-do-you-make-the-bot-send-a-file---show-an-image-without-a-link-)
+- [How do I capture more than one word as an argument?](#how-do-i-capture-more-than-one-word-as-an-argument-)
+- [How do I put my output in a code block?](#how-do-i-put-my-output-in-a-code-block-)
+  * [Method 1](#method-1-2)
+  * [Method 2](#method-2-2)
+- [How do I make my output have colors?](#how-do-i-make-my-output-have-colors-)
+  * [Method 1](#method-1-3)
+  * [Method 2](#method-2-3)
+- [How do I get a user's id or name?](#how-do-i-get-a-user-s-id-or-name-)
+- [How do I return a user/member object from an ID?](#how-do-i-return-a-user-member-object-from-an-id-)
+  * [Method 1](#method-1-4)
+  * [Method 2](#method-2-4)
+  * [Method 3](#method-3)
+- [How do I edit a message or embed?](#how-do-i-edit-a-message-or-embed-)
+- [How can I create an alias for my command?](#how-can-i-create-an-alias-for-my-command-)
+- [How can I send a message over 2000 characters?](#how-can-i-send-a-message-over-2000-characters-)
+- [How can I send multiple messages interactively?](#how-can-i-send-multiple-messages-interactively-)
+- [How can I send a message as an embed?](#how-can-i-send-a-message-as-an-embed-)
+  * [Method 1](#method-1-5)
+  * [Method 2](#method-2-5)
+- [How can I make a reaction menu?](#how-can-i-make-a-reaction-menu-)
+- [How do I get the date a user joined my server / created their account?](#how-do-i-get-the-date-a-user-joined-my-server---created-their-account-)
+- [How do I limit a command to only Owner/Admins/Mods?](#how-do-i-limit-a-command-to-only-owner-admins-mods-)
+- [How do you limit a command to be usable only in the server?](#how-do-you-limit-a-command-to-be-usable-only-in-the-server-)
+- [How can I make my cog integrate with Economy?](#how-can-i-make-my-cog-integrate-with-economy-)
+- [How can I integrate with other cogs?](#how-can-i-integrate-with-other-cogs-)
+- [How can I load/save data from my cog?](#how-can-i-load-save-data-from-my-cog-)
+- [How do I add logging to my cog?](#how-do-i-add-logging-to-my-cog-)
+- [How do I add cooldowns to my commands?](#how-do-i-add-cooldowns-to-my-commands-)
+- [How can I trigger a command when a certain message happens?](#how-can-i-trigger-a-command-when-a-certain-message-happens-)
+- [How can I see who has reacted to a message?](#how-can-i-see-who-has-reacted-to-a-message-)
+- [How can I run a continuous process when my cog is loaded?](#how-can-i-run-a-continuous-process-when-my-cog-is-loaded-)
+- [How can I bundle data with my cog?](#how-can-i-bundle-data-with-my-cog-)
+- [How do I make it so my cog can support multiple languages?](#how-do-i-make-it-so-my-cog-can-support-multiple-languages-)
 
 # Vocabulary
 
@@ -22,7 +65,6 @@ If there is something in this guide that you feel I could improve on or add plea
    Contains a ton of information like where the command was issued, how
    it was issued, who issued it, etc.
  - **Author** - Typically the person who used a command.
- - 
 
 # How do you make the bot say something in a text channel?
 **API Reference:** [Sending Messages](https://discordpy.readthedocs.io/en/rewrite/migrating.html#sending-messages)
@@ -253,3 +295,74 @@ async def cmd(self, ctx):
     msg = 'I am over 2000 characters' * 100
     await ctx.send_interactive(pagify(msg))
 ```
+# How can I send a message as an embed?
+
+**API References:** [Embed](https://discordpy.readthedocs.io/en/rewrite/api.html?#embed), [Red Embed Utility](https://red-discordbot.readthedocs.io/en/v3-develop/framework_commands.html?highlight=interactive#redbot.core.commands.Context.maybe_send_embed)
+
+Sending an `embedded` message requires you to either directly build it from scratching using `discord.Embed` class, or using the red utility bundled with `ctx`. Choosing which one you want to use, will depend on how complex you want the output to be. Use the red utility, `ctx.maybe_send_embed` for text without any fields, otherwise use `discord.Embed` for adding additional fields.
+
+**NOTE:** The bot will raise a `Forbidden` error if it does not have the proper permissions to send and embedded message. You only need to worry about this if you build the embed with `discord.Embed`. Also remember that sending an embed is still subject similar conditions as normal messages and will raise an `HTTPException` if it is too long.
+
+## Method 1
+This command will attempt to output the text as an embed, but will fallback to a simple text output if the bot does not have the required permissions.
+```py
+@commands.command()
+async def cmd(self, ctx):
+    text = "Hello World"
+    await ctx.maybe_send_embed(simple_text)
+```
+
+## Method 2
+This builds an embed with custom fields. Remember to check that the bot has sufficient permissions to send this type of output or it will raise a `Forbidden`error message. Check out the API reference for a full list of attributes.
+```py
+import discord
+@commands.command()
+async def cmd(self, ctx):
+    embed = discord.Embed(color=0xEE2222, title='New Embed')
+    embed.add_field(name='title 1', value='value 1')
+    embed.add_field(name='title 2', value='value 2')
+    embed.set_footer(text='I am the footer!')   
+    await ctx.send(embed=embed)
+```
+
+# How can I make a reaction menu?
+**API Reference:**
+
+# How do I get the date a user joined my server / created their account?
+**API Reference:**
+
+# How do I limit a command to only Owner/Admins/Mods?
+**API Reference:**
+
+# How do you limit a command to be usable only in the server?
+**API Reference:**
+
+# How can I make my cog integrate with Economy?
+**API Reference:**
+
+# How can I integrate with other cogs?
+**API Reference:**
+
+# How can I load/save data from my cog?
+**API Reference:**
+
+# How do I add logging to my cog?
+**API Reference:**
+
+# How do I add cooldowns to my commands?
+**API Reference:**
+
+# How can I trigger a command when a certain message happens?
+**API Reference:**
+
+# How can I see who has reacted to a message?
+**API Reference:**
+
+# How can I run a continuous process when my cog is loaded?
+**API Reference:**
+
+# How can I bundle data with my cog?
+**API Reference:**
+
+# How do I make it so my cog can support multiple languages?
+**API Reference:**
