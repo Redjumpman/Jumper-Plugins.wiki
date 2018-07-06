@@ -9,6 +9,31 @@ If there is something in this guide that you feel I could improve on or add plea
 
 # Table of Contents
 
+- [Overview](#overview)
+- [Table of Contents](#table-of-contents)
+- [Vocabulary](#vocabulary)
+- [How do you make the bot say something in a text channel?](#how-do-you-make-the-bot-say-something-in-a-text-channel-)
+  * [Method 1](#method-1)
+  * [Method 2](#method-2)
+- [How do you make the bot whisper / DM / PM?](#how-do-you-make-the-bot-whisper---dm---pm-)
+  * [Method 1](#method-1-1)
+  * [Method 2](#method-2-1)
+- [How do you make the bot send a file / show an image without a link?](#how-do-you-make-the-bot-send-a-file---show-an-image-without-a-link-)
+- [How do I capture more than one word as an argument?](#how-do-i-capture-more-than-one-word-as-an-argument-)
+- [How do I put my output in a code block?](#how-do-i-put-my-output-in-a-code-block-)
+  * [Method 1](#method-1-2)
+  * [Method 2](#method-2-2)
+- [How do I make my output have colors?](#how-do-i-make-my-output-have-colors-)
+  * [Method 1](#method-1-3)
+  * [Method 2](#method-2-3)
+- [How do I get a user's id or name?](#how-do-i-get-a-user-s-id-or-name-)
+- [How do I return a user/member object from an ID?](#how-do-i-return-a-user-member-object-from-an-id-)
+  * [Method 1](#method-1-4)
+  * [Method 2](#method-2-4)
+  * [Method 3](#method-3)
+- [How do I edit a message or embed?](#how-do-i-edit-a-message-or-embed-)
+- [How can I create an alias for my command?](#how-can-i-create-an-alias-for-my-command-)
+
 # How do you make the bot say something in a text channel?
 **API REFERENCE:** [Sending Messages](https://discordpy.readthedocs.io/en/rewrite/migrating.html#sending-messages)
 
