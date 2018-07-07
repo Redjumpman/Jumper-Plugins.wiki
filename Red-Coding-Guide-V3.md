@@ -13,6 +13,7 @@ This guide should serve to help give quick, **simple** answers to common questio
 If there is something in this guide that you feel I could improve on or add please let me know.
 
 # Table of Contents
+
 - [Overview](#overview)
 - [Table of Contents](#table-of-contents)
 - [Vocabulary](#vocabulary)
@@ -43,23 +44,30 @@ If there is something in this guide that you feel I could improve on or add plea
   * [Method 1](#method-1-5)
   * [Method 2](#method-2-5)
 - [How can I make a reaction menu?](#how-can-i-make-a-reaction-menu)
-	* [Example 1](#example-1)
-	* [Example 2](#example-2)
+  * [Example One](#example-one)
+  * [Example Two](#example-two)
 - [How do I get the date a user joined my server / created their account?](#how-do-i-get-the-date-a-user-joined-my-server---created-their-account)
-	* [Example](#example)
+  * [Example](#example)
 - [How do I limit a command to only Owner/Admins/Mods?](#how-do-i-limit-a-command-to-only-owner-admins-mods)
 - [How do you limit a command to be usable only in the server?](#how-do-you-limit-a-command-to-be-usable-only-in-the-server)
 - [How can I make my cog integrate with Economy?](#how-can-i-make-my-cog-integrate-with-economy)
-- [How can I integrate with other cogs?](#how-can-i-integrate-with-other-cogs)
-- [How can I load/save data from my cog?](#how-can-i-load-save-data-from-my-cog)
-- [How do I add logging to my cog?](#how-do-i-add-logging-to-my-cog)
+    + [Example](#example-1)
 - [How do I add cooldowns to my commands?](#how-do-i-add-cooldowns-to-my-commands)
-- [How can I trigger a command when a certain message happens?](#how-can-i-trigger-a-command-when-a-certain-message-happens)
+    + [Example:](#example-2)
 - [How can I see who has reacted to a message?](#how-can-i-see-who-has-reacted-to-a-message)
+    + [Example](#example-3)
+- [How do I add logging to my cog?](#how-do-i-add-logging-to-my-cog)
+- [How can I trigger an action when a certain message happens?](#how-can-i-trigger-an-action-when-a-certain-message-happens)
+- [How can I trigger an action when a user joins a server?](#how-can-i-trigger-an-action-when-a-user-joins-a-server)
+- [How can I load/save data from my cog?](#how-can-i-load-save-data-from-my-cog)
 - [How can I run a continuous process when my cog is loaded?](#how-can-i-run-a-continuous-process-when-my-cog-is-loaded)
 - [How can I bundle data with my cog?](#how-can-i-bundle-data-with-my-cog)
 - [How do I make it so my cog can support multiple languages?](#how-do-i-make-it-so-my-cog-can-support-multiple-languages)
-
+- [Resources](#resources)
+    + [Learning Python](#learning-python)
+    + [API References](#api-references)
+    + [Migration Guides](#migration-guides)
+	
 # Vocabulary
 
  - **Guild** - Reference to a server
@@ -68,11 +76,11 @@ If there is something in this guide that you feel I could improve on or add plea
  - **Bot** - The client
  - **DM** - Direct Message
  - **PM** - Private Message, just an alias for DM
- - **CTX** - Short for context, it is obtained when a command is used.
+ - **Ctx** - Short for context, it is obtained when a command is used.
    Contains a ton of information like where the command was issued, how
    it was issued, who issued it, etc.
  - **Author** - Typically the person who used a command.
- - **ID** - A unique identifier for a user, guild, channel, etc
+ - **Id** - A unique identifier for a user, guild, channel, etc
  - **Cog** - Synonym for a plugin
 
 # How do you make the bot say something in a text channel?
@@ -335,13 +343,13 @@ async def cmd(self, ctx):
 ```
 
 # How can I make a reaction menu?
-**API Reference:** [Red Menu Utility](https://red-discordbot.readthedocs.io/en/v3-develop/framework_utils.html#module-redbot.core.utils.menus), [Pagify](https://red-discordbot.readthedocs.io/en/v3-develop/framework_utils.html#redbot.core.utils.chat_formatting.pagify)
+**API References:** [Red Menu Utility](https://red-discordbot.readthedocs.io/en/v3-develop/framework_utils.html#module-redbot.core.utils.menus), [Pagify](https://red-discordbot.readthedocs.io/en/v3-develop/framework_utils.html#redbot.core.utils.chat_formatting.pagify)
 
 This utility allows you to make a "menu" system using reactions. You can use the pre-built default controls for simple bidirectional paging and exiting, or you can map your own behavior to each reaction. You can either use a list of strings or embeds, but they most all be the same type. Consider using the `Pagify` utility for splitting up strings.
 
 **NOTE:** The menu system is subject to the same restrictions as normal and embedded messages. Exceeding the maximum character limit will result in an `HTTPException` being raised, and having insufficient permissions could result in either a `Permission` or `Forbidden` error. 
 
-## Example 1
+## Example One
 This example shows how you can use the menu system with a list of strings.
 ```py
 from redbot.core.utils.menus import menu, DEFAULT_CONTROLS
@@ -351,7 +359,7 @@ async def cmd(self, ctx):
     await menu(ctx, pages, DEFAULT_CONTROLS)
 ```
 
-## Example 2
+## Example Two
 In this example a list of embeds is supplied to the menu. For brevity, the below example just creates 3 embeds using a simple for loop. Remember, that the bot will require sufficient permissions to output an embed.
 ```py
 import discord
@@ -366,7 +374,7 @@ async def cmd(self, ctx):
 ```
 
 # How do I get the date a user joined my server / created their account?
-**API Reference:** [Joined Date](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.Member.joined_at), [Creation Date](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.Member.created_at), [Datetime](https://docs.python.org/3.6/library/datetime.html), [String Format Time](https://docs.python.org/3.6/library/datetime.html#strftime-and-strptime-behavior)
+**API References:** [Joined Date](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.Member.joined_at), [Creation Date](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.Member.created_at), [Datetime](https://docs.python.org/3.6/library/datetime.html), [String Format Time](https://docs.python.org/3.6/library/datetime.html#strftime-and-strptime-behavior)
 
 To obtain the date a `member` joined a server, use the `joined_at` method. This will return a Python `Datetime` object. You can also obtain the date a `user` or `member` created this discord account with the `created_at` method. In order to format the datetime object into something human readable, you will need to use the `strftime` method. Use the API reference above to view additional inputs for expressing the datetime object.
 
@@ -387,31 +395,107 @@ async def cmd(self, ctx, member: discord.Member):
 ```
 
 # How do I limit a command to only Owner/Admins/Mods?
-**API Reference:**
+**API Reference:** [Permissions Cog](https://red-discordbot.readthedocs.io/en/v3-develop/cog_permissions.html), [Red Checks Utility](https://github.com/Cog-Creators/Red-DiscordBot/blob/V3/develop/redbot/core/checks.py)
+
 
 # How do you limit a command to be usable only in the server?
-**API Reference:**
+**API Reference:** [Guild Only](https://discordpy.readthedocs.io/en/rewrite/ext/commands/api.html#discord.ext.commands.guild_only)
+
+Discord py has a really easy check for this that comes built-in with `commands`. 
+
+```py
+@commands.command()
+@commands.guild_only()
+async def cmd(self, ctx):
+    await ctx.send("I can only be used in a guild!")
+```
 
 # How can I make my cog integrate with Economy?
-**API Reference:**
+**API Reference:** [Bank](https://red-discordbot.readthedocs.io/en/v3-develop/framework_bank.html)
 
-# How can I integrate with other cogs?
-**API Reference:**
+The Economy functionality has been conveniently moved to a `bank` module that will allows for easy importing. Previous version of Red Bot required you to use `bot.get_cog('Economy')` and that has been deprecated.
 
-# How can I load/save data from my cog?
-**API Reference:**
+## Example
+In this example, we simple check the balance of the `author` and send a message based on the amount.
+```py
+from redbot.core import bank
+@commands.command()
+async def cmd(self, ctx):
+    balance = await bank.get_balance(ctx.author)
+    if balance > 1000:
+        await ctx.send("You are rich!")
+    else:
+        await ctx.send("Looks like you are running low on funds.")
+```
+
+# How do I add cooldowns to my commands?
+**API Reference:** [Command Cooldowns](https://discordpy.readthedocs.io/en/rewrite/ext/commands/api.html?#discord.ext.commands.cooldown)
+
+Discord py comes with a built-in decorator to allow for easy to use cooldowns for a command. You can set it to a global, user, channel, or per guild basis. It takes three arguments:
+
+- Rate - The amount of times the command can be used before the cooldown is triggered.
+- Per - How long the cooldown will last once it is triggered
+- Type - Who the cool down will affect.
+
+You may setup your own custom cool downs by recording when a command was used and checking the difference each time it is used again, but this guide does not cover such cases.
+
+**NOTE:** Reloading your cog, shutting/restarting the bot, or a unexpected exit of the bot, will **reset** all cooldowns. 
+
+## Example:
+The following example shows two commands each with a different type of cooldown.  The first command can only be used once by a user, before triggering a thirty second cooldown. Only the user who used the command will have this cooldown.
+
+The second command can only be used five times before triggering a two minute cooldown. During the cooldown period **no one** on the server can use the command.
+```py
+@commands.command()
+@commands.cooldown(rate=1, per=30, type=BucketType.user)
+async def cmd1(self, ctx):
+    await ctx.send("I can only be used once every 30 seconds, per user")
+
+@commands.command()
+@commands.cooldown(rate=5, per=120, type=BucketType.guild)
+async def cmd2(self, ctx):
+    await ctx.send("I can only  be used five times, per guild, every 2 minutes.")
+```
+
+# How can I see who has reacted to a message?
+**API References:** [Reactions](https://discordpy.readthedocs.io/en/rewrite/api.html#reaction), [Message](https://discordpy.readthedocs.io/en/rewrite/api.html#message), [Filter](https://docs.python.org/3.6/library/functions.html#filter), [Next](https://docs.python.org/3.6/library/functions.html#next), [Lambda](https://docs.python.org/3.6/tutorial/controlflow.html?#lambda-expressions), [AsyncIterator](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.AsyncIterator), [Channel](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.TextChannel.get_message), [Discord Developer Mode](https://support.discordapp.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-)
+
+In order to get the reactions for a particular message, you will need the `message object`. You will most likely need to convert a `message id` into the message object. **The following example assumes you do not have the id stored somewhere**, and thus allows you to input the message id . To convert a message id into a message object you **must** have the `channel object` that the message belongs to.
+
+ To see the id of a message, you will need to turn on `developer mode` inside of discord. Now find the message with reactions you wanted. Next, click on the three vertical dots. Then, select `copy id`. Now you have the message id needed for the command!
+
+The `message.reactions` method will return an `AsyncIterator`. You will need to iterate over this using `async for` or `flatten` it to a list. In the example below, I simply flatten it into a list of users.
+
+## Example
+In this example, we are going to filter out all reactions to the message, except for the 👍 emoji.  This code assumes your message has been reacted to by at least one 👍.  You will also need to specify the channel the message was sent in.
+```py
+import discord
+@commands.command()
+async def cmd(self, ctx, channel: discord.TextChannel, msgid: int):
+    message = channel.get_message(msgid)
+    try:
+	    reaction = next(filter(lambda x: x.emoji == '\U0001F44D', msg.reactions), None)
+	except AttributeError:
+	    return await ctx.send("The message id provided is either invalid, "
+	                          "or is not from that  channel.")
+	users = await reaction.users().flatten()
+    fmt = ', '.join(users)
+    # This will break if it's over 2k characters!
+    await ctx.send(f'The following users reacted with 👍\n{fmt}.')
+```
 
 # How do I add logging to my cog?
 **API Reference:**
 
-# How do I add cooldowns to my commands?
+# How can I trigger an action when a certain message happens?
 **API Reference:**
 
-# How can I trigger a command when a certain message happens?
+# How can I trigger an action when a user joins a server?
 **API Reference:**
 
-# How can I see who has reacted to a message?
-**API Reference:**
+# How can I load/save data from my cog?
+**API Reference:** [Config](), [JSON](), [MongoDB]()
+
 
 # How can I run a continuous process when my cog is loaded?
 **API Reference:**
@@ -420,7 +504,7 @@ async def cmd(self, ctx, member: discord.Member):
 **API Reference:**
 
 # How do I make it so my cog can support multiple languages?
-**API Reference:**
+**API Reference:** [Red Internationalization Framework](https://red-discordbot.readthedocs.io/en/v3-develop/framework_i18n.html), [Pygettext](https://docs.python.org/3.6/library/gettext.html?highlight=pygettext#internationalizing-your-programs-and-modules)
 
 # Resources
 
