@@ -509,16 +509,16 @@ async def cmd(self, ctx, channel: discord.TextChannel, msgid: int):
 # Resources
 
 ### Learning Python
-[Automate the Boring Stuff](https://automatetheboringstuff.com/)
-[Learn Python the Hard Way](https://learnpythonthehardway.org/book/)
-[Python Tutorial](https://docs.python.org/3.6/tutorial/index.html)
-[Python Documentation](https://docs.python.org/3.6/)
+[Automate the Boring Stuff](https://automatetheboringstuff.com/)  
+[Learn Python the Hard Way](https://learnpythonthehardway.org/book/)  
+[Python Tutorial](https://docs.python.org/3.6/tutorial/index.html)  
+[Python Documentation](https://docs.python.org/3.6/)  
 ### API References
-[Discord API](https://discordapp.com/developers/docs/intro)
-[Discordpy](http://discordpy.readthedocs.io/en/rewrite/api.html)
-[Red V3](http://red-discordbot.readthedocs.io/en/v3-develop/index.html)
-[Aiohttp](https://aiohttp.readthedocs.io/en/stable/)
+[Discord API](https://discordapp.com/developers/docs/intro)  
+[Discordpy](http://discordpy.readthedocs.io/en/rewrite/api.html)  
+[Red V3](http://red-discordbot.readthedocs.io/en/v3-develop/index.html)  
+[Aiohttp](https://aiohttp.readthedocs.io/en/stable/)  
 
 ### Migration Guides
-[Discordpy Rewrite Migration Guide](http://discordpy.readthedocs.io/en/rewrite/api.html)
-[Red V3 Cog Migration Guide](https://red-discordbot.readthedocs.io/en/v3-develop/guide_migration.html)
+[Discordpy Rewrite Migration Guide](http://discordpy.readthedocs.io/en/rewrite/api.html)  
+[Red V3 Cog Migration Guide](https://red-discordbot.readthedocs.io/en/v3-develop/guide_migration.html)  
