@@ -26,6 +26,40 @@ This cog was created exclusively for the Red-DiscordBot project. For installatio
 
 # Command List
 
+**Special**  
+The inventory command does not require a `shop` or `setshop` prefix.
+
+| Name      | Command        | Description                    |
+|-----------|----------------|--------------------------------|
+| Inventory | `[p]inventory` | Displays your purchased items. |
+
+**Shop Commands**
+
+| Name            | Command                                        | Description                                         |
+|-----------------|------------------------------------------------|-----------------------------------------------------|
+| Bulk Add        | `[p]shop bulkadd <style> <entry>`              | Adds multiple items and shops.                      |
+| Buy             | `[p]shop buy [purchase...]`                    | Shop menu appears with no purchase order.           |
+| Clear Inventory | `[p]shop clearinv <user>`                      | Completely clears a user's inventory.               |
+| Give            | `[p]shop give <user> <quantity> [shopitem...]` | Gives a user an item.                               |
+| Item            | `[p]shop item <action>`                        | Creates, Deletes, and Edits items.                  |
+| Manager         | `[p]shop manager <action>`                     | Creates edits, or deletes a shop.                   |
+| Pending         | `[p]shop pending`                              | Displays the pending menu.                          |
+| Redeem          | `[p]shop redeem <item>`                        | Redeems an item in your inventory.                  |
+| Restock         | `[p]shop restock <amount> <shop_name>`         | Restocks all items in a shop by a specified amount. |
+| Trade           | `[p]shop trade <user> <quantity> <item>`       | Attempts to trade an item with another user.        |
+| Trade Toggle    | `[p]shop tradetoggle`                          | Disables or enables trading with you.               |
+| Version         | `[p]shop version`                              | Shows the current Shop version.                     |
+| Wipe            | `[p]shop wipe`                                 | Wipes all shop cog data.                            |
+
+**Set Shop Commands**
+
+| Name       | Command                       | Description                                  |
+|------------|-------------------------------|----------------------------------------------|
+| Alert Role | `[p]setshop alertrole <role>` |  Sets the role that will receive alerts.     |
+| Alerts     | `[p]setshop alerts`           | Toggles alerts when users redeem items.      |
+| Mode       | `[p]setshop mode`             | Toggles Shop between global and local modes. |
+| Toggle     | `[p]setshop toggle`           | Closes/opens all shops.                      |
+
 # User Commands
 
 ## Buy
