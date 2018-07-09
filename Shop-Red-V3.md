@@ -130,10 +130,17 @@ Toggles alerts on/off. When alerts are on, and a role is set, that role will be 
 
 ## Mode 
 **Command**  
-`[p]setshop Mode`
+`[p]setshop mode`
 
 **Description** 
 Changes the shop between local and global modes. Changing modes will result in a complete wipe of all of shop's data. While in global mode all admin level commands can only be used by the bot owner or co owners. In local mode, admin level commands are delegated on a per server basis.  
+
+## Toggle 
+**Command**  
+`[p]setshop toggle`
+
+**Description** 
+This will close all shops and prevent users from being able to purchase any items, or it will open all shops to allow purchasing again.
 
 
 # Additional Information
