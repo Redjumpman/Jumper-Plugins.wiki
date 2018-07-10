@@ -1,5 +1,3 @@
-
-@ WIP
 # Overview
 
 This guide is not here to **teach you Python**. If you are serious about wanting to learn Python for writing your own cogs, I highly recommend the following resources:
@@ -46,23 +44,31 @@ If there is something in this guide that you feel I could improve on or add plea
 - [How can I make a reaction menu?](#how-can-i-make-a-reaction-menu)
   * [Example One](#example-one)
   * [Example Two](#example-two)
-- [How do I get the date a user joined my server / created their account?](#how-do-i-get-the-date-a-user-joined-my-server---created-their-account)
+- [How do I get the date a user joined my server / created their account?](#how-do-i-get-the-date-a-user-joined-my-server-or-created-their-account)
   * [Example](#example)
 - [How do I limit a command to only Owner/Admins/Mods?](#how-do-i-limit-a-command-to-only-owner-admins-mods)
+	+ [Example](#example-1)
 - [How do you limit a command to be usable only in the server?](#how-do-you-limit-a-command-to-be-usable-only-in-the-server)
 - [How can I make my cog integrate with Economy?](#how-can-i-make-my-cog-integrate-with-economy)
-    + [Example](#example-1)
+    + [Example](#example-2)
 - [How do I add cooldowns to my commands?](#how-do-i-add-cooldowns-to-my-commands)
-    + [Example:](#example-2)
+    + [Example:](#example-3)
 - [How can I see who has reacted to a message?](#how-can-i-see-who-has-reacted-to-a-message)
-    + [Example](#example-3)
-- [How do I add logging to my cog?](#how-do-i-add-logging-to-my-cog)
-- [How can I trigger an action when a certain message happens?](#how-can-i-trigger-an-action-when-a-certain-message-happens)
+    + [Example](#example-4)
 - [How can I trigger an action when a user joins a server?](#how-can-i-trigger-an-action-when-a-user-joins-a-server)
+	+ [Example](#example-5)
 - [How can I load/save data from my cog?](#how-can-i-load-save-data-from-my-cog)
-- [How can I run a continuous process when my cog is loaded?](#how-can-i-run-a-continuous-process-when-my-cog-is-loaded)
-- [How can I bundle data with my cog?](#how-can-i-bundle-data-with-my-cog)
-- [How do I make it so my cog can support multiple languages?](#how-do-i-make-it-so-my-cog-can-support-multiple-languages)
+	+ [Example](#example-6)
+		- [Part 1](#part-1)
+		- [Part 2](#part-1)
+		- [Part 3](#part-1)
+		- [Part 4](#part-1)
+		- [Part 5](#part-1)
+		- [Part 6](#part-1)
+		- [Part 7](#part-1)
+		- [Part 8](#part-1)
+- [How can I make a command cost credits to use?](#how-can-i-make-a-command-cost-credits-to-use)
+	+ [Example](#example-7)
 - [Resources](#resources)
     + [Learning Python](#learning-python)
     + [API References](#api-references)
@@ -71,8 +77,8 @@ If there is something in this guide that you feel I could improve on or add plea
 # Vocabulary
 
  - **Guild** - Reference to a server
- - **Member** - A user who belongs to a specific guild
- - **User** - A user who belongs to a any guild the bot is connected to.
+ - **Member** - A user object that belongs to the guild where a command was used.
+ - **User** - A user object without a direct relationship with a guild.
  - **Bot** - The client
  - **DM** - Direct Message
  - **PM** - Private Message, just an alias for DM
@@ -97,7 +103,7 @@ async def test(self, ctx, *, message):
 ```
 ## Method 2
 
-Using the channel object will send the message to a specific channel. In this example, we just use the channel obtained from the context. This will result in the channel object, being the same channel we issued the command. However, any valid channel object may be used to send a message.
+Using the channel object will send the message to a specific channel. In this example, we just use the channel obtained from the context. This will result in the message being sent to the same channel it was issued in; However, any valid channel object may be used to send a message.
 
 ```py
 @commands.command()
@@ -119,13 +125,12 @@ async def test(self, ctx, *, message):
     await author.send(message)
 ```
 ## Method 2
-The example below demonstrates that, you only need to have a verified author object in order to
-send a DM / PM. 
+The example below demonstrates that, you can also use a `member object` from someone who did not issue the command.
 ```py
 import discord
 @commands.command()
-async def test(self, ctx, user: discord.Member, *, message):
-    await user.send(message)
+async def test(self, ctx, member: discord.Member, *, message):
+    await member.send(message)
 ```
 
 # How do you make the bot send a file / show an image without a link?
@@ -155,9 +160,11 @@ async def cmd(self, ctx):
 
 The `*` is a consume-all argument for a command. Without a leading `*`, the argument will fail to capture anything after a space.   
 
-**NOTE:** When using `*` in junction with an argument such as `*, text` it needs to be your **last** set of arguments.     
+**NOTE:** When using `*` in conjunction with an argument such as `*, text` it needs to be your **last** set of arguments. Otherwise the command will not be able to know when one set of arguments ends and another begins.    
 ```py
-async def commandname(self, *, text) # text can be poop. I use text cause it makes sense. You don't have to make sense.
+@commands.command()
+async def commandname(self, ctx, *, text) # text can be poop. I use text cause it makes sense. You don't have to make sense.
+    await ctx.send(text)
 ```
 
 # How do I put my output in a code block?
@@ -188,20 +195,23 @@ Coloring text from a code block is somewhat misleading, because it's actually [s
 
 ## Method 1
 ```py
-message = "```ruby\nRuby will Highlight words that are Capitalized.```"
-await ctx.send(message)
+@commands.command()
+async def cmd(self, ctx):
+    message = "```ruby\nRuby will Highlight words that are Capitalized.```"
+    await ctx.send(message)
 ```
 ## Method 2
 ```py
 from redbot.core.utils.chat_formatting import box
-
-message = "Ruby will Highlight words that are Capitalized."
-await ctx.send(box(message, lang='ruby'))
+@commands.command()
+async def cmd(self, ctx):
+    message = "Ruby will Highlight words that are Capitalized."
+    await ctx.send(box(message, lang='ruby'))
 ```
 # How do I get a user's id or name?
 **API References:** [Member](https://discordpy.readthedocs.io/en/rewrite/api.html#member), [Context](https://discordpy.readthedocs.io/en/rewrite/ext/commands/api.html#discord.ext.commands.Context)
 
-The `ctx` argument (or context) will allow you to access a bunch of meta data based on the activation (invocation) of the command. You can use `ctx` to very easily obtain an `id` or `name` of the person who used the command. If you wish to get the `id` or `name` from a different user, then consider using `discord.Member`. If the user name or mention provided is on your server/guild it will resolve as a member object.
+The `ctx` argument (or context) will allow you to access a bunch of meta data based on the activation (invocation) of the command. You can use `ctx` to very easily obtain an `id` or the `name` of the person who used the command. If you wish to get the `id` or `name` from a different user, then consider using `discord.Member`. If the user name or `mention` provided is on your server/guild, it will resolve as a member object.
 ```py
 import discord
 @commands.command()
@@ -210,14 +220,14 @@ async def test(self, ctx, member: discord.Member):
     author_id = ctx.author.id
     member_name = member.name
     member_id = member.id
-    await ctx.send(f'Author Name: {author_name}\nAuthor ID: {author_id}\nMember Name: '
-                   f'{member_name}\nMember ID: {member_id}')
+    await ctx.send(f'Author Name: {author_name}\nAuthor ID: {author_id}\n'
+                   f'Member Name: {member_name}\nMember ID: {member_id}')
 ```
 # How do I return a user/member object from an ID?
 
 **API References:** [Discord Get Utility](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.utils.get), [Discord Find Utility](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.utils.find), [Bot](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.Client.get_user)
 
-Returning a `user` or `member` object from and `id` can be accomplished quite easily with the built-in discord utility functions. I recommend using those functions first, but I included an additional method using `bot`.
+Returning a `user` or `member` object from an `id` can be accomplished quite easily with the built-in discord utility functions. I recommend using those functions first, but I included an additional method using `bot`.
 
 ## Method 1
 
@@ -229,9 +239,8 @@ import discord
 async def test(self, ctx, member_id: int):
     member = discord.utils.get(ctx.guild.members, id=member_id)
     if member:
-        await ctx.send(f'{member.name} was found.')
-    else:
-        await ctx.send(f'No member on the server match the id: {member_id}.')
+        return await ctx.send(f'{member.name} was found.')
+    await ctx.send(f'No member on the server match the id: {member_id}.')
 ```
 ## Method 2
 
@@ -243,9 +252,8 @@ import discord
 async def test(self, ctx, member_id: int):
     member = discord.utils.find(lambda m: m.id == member_id, ctx.guild.members)
     if member:
-        await ctx.send(f'{member.name} was found.')
-    else:
-        await ctx.send(f'No member on the server match the id: {member_id}.')
+        return await ctx.send(f'{member.name} was found.')
+    await ctx.send(f'No member on the server match the id: {member_id}.')
 ```
 ## Method 3
 
@@ -254,11 +262,10 @@ If for some reason you find yourself unable to use one of the above discord util
 ```py
 @commands.command()
 async def cmd(self, ctx, member_id: int):
-    member = ctx.bot.get_user(member_id)  # Use self.bot.get_user if you have access
+    member = ctx.bot.get_user(member_id)  # Use self.bot.get_user if you have it
     if member:
-        await ctx.send(f'{member.name} was found.')
-    else:
-        await ctx.send(f'No member on the server match the id: {member_id}.')
+        return await ctx.send(f'{member.name} was found.')
+    await ctx.send(f'No member on the server match the id: {member_id}.')
 ```
 # How do I edit a message or embed?
 **API Reference:** [Edit](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.Message.edit)
@@ -268,7 +275,7 @@ This will **attempt** to edit a message or an embed. If the message was deleted 
 ```py
 import asyncio
 @commands.command() 
-async  def  cmd(self, ctx):
+async def cmd(self, ctx):
     message = await ctx.send("Hello World")
     await asyncio.sleep(5)
     await message.edit("Goodbye World")
@@ -288,7 +295,7 @@ async def _list(self, ctx):
 # How can I send a message over 2000 characters?
 **API REFERENCE:** [Pagify](https://red-discordbot.readthedocs.io/en/v3-develop/framework_utils.html?highlight=checks#redbot.core.utils.chat_formatting.pagify)
 
-Trying to send a message that is over 2000 characters in length will result in a `HTTPException` error to be raised. In order to circumvent this restriction, you must split the message into chunks that do not exceed the limit. Red provides a utility called `pagify` to make this easy for you.
+Trying to send a message that is over 2000 characters in length will result in a `HTTPException` error being raised. In order to circumvent this restriction, you must split the message into chunks that do not exceed the limit. Red provides a utility called `pagify` to make this easy for you.
 
 ```py
 from redbot.core.utils.chat_formatting import pagify
@@ -373,7 +380,7 @@ async def cmd(self, ctx):
     await menu(ctx, embeds, DEFAULT_CONTROLS)
 ```
 
-# How do I get the date a user joined my server / created their account?
+# How do I get the date a user joined my server or created their account?
 **API References:** [Joined Date](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.Member.joined_at), [Creation Date](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.Member.created_at), [Datetime](https://docs.python.org/3.6/library/datetime.html), [String Format Time](https://docs.python.org/3.6/library/datetime.html#strftime-and-strptime-behavior)
 
 To obtain the date a `member` joined a server, use the `joined_at` method. This will return a Python `Datetime` object. You can also obtain the date a `user` or `member` created this discord account with the `created_at` method. In order to format the datetime object into something human readable, you will need to use the `strftime` method. Use the API reference above to view additional inputs for expressing the datetime object.
@@ -396,6 +403,32 @@ async def cmd(self, ctx, member: discord.Member):
 
 # How do I limit a command to only Owner/Admins/Mods?
 **API Reference:** [Permissions Cog](https://red-discordbot.readthedocs.io/en/v3-develop/cog_permissions.html), [Red Checks Utility](https://github.com/Cog-Creators/Red-DiscordBot/blob/V3/develop/redbot/core/checks.py)
+
+Discord py comes with some built-in functionality for this, but Red also provides similar utilities built-in. The advantage of using the Red versions, is that it will make your cog compatible with the Permissions cog. Essentially, if someone wants to alter the permissions for a particular command, they can do it via the `Permissions Cog` instead of having to change your code.
+
+## Example
+The following example shows three separate commands, each with a different limitation. For Admin and Mod you can add a permission to bypass the role requirement. If you haven't set an admin role or a mod role for your server, you can do so with the `set adminrole` and `set modrole` respectively. 
+
+```py
+from redbot.core import checks, commands
+
+@commands.command()
+@checks.is_owner()
+async def cmd1(self, ctx):
+    await ctx.send("I can only be used by the bot owner.")
+
+@commands.command()
+@checks.admin_or_permissions(ban_members=True)
+async def cmd2(self, ctx):
+    await ctx.send("I require an admin or someone with the ban members"
+                   "permission to be used")
+
+@commands.command()
+@checks.mod_or_permissions(administrator=True)
+async def cmd2(self, ctx):
+    await ctx.send("I require a mod or someone with the administrator"
+                   "permission to be used")
+``` 
 
 
 # How do you limit a command to be usable only in the server?
@@ -484,28 +517,197 @@ async def cmd(self, ctx, channel: discord.TextChannel, msgid: int):
     await ctx.send(f'The following users reacted with 👍\n{fmt}.')
 ```
 
-# How do I add logging to my cog?
-**API Reference:**
-
-# How can I trigger an action when a certain message happens?
-**API Reference:**
-
 # How can I trigger an action when a user joins a server?
-**API Reference:**
 
+**API Reference:** [Events](https://discordpy.readthedocs.io/en/rewrite/api.html#event-reference) [Member Join](https://discordpy.readthedocs.io/en/rewrite/api.html#discord.on_member_join)
+
+This requires an `Event` listener. The bot (client) will listen for specific events, and then allow you to execute some code. There are several different events you can use, but this example uses the `member_join` event.
+
+### Example
+This assumes the event function is defined within your cog's class. It sends a DM to the user that welcome's them to the server.
+```py
+async  def  on_member_join(self, member):
+    server = member.guild.name
+    member.send(f"Welcome to {server}.")
+```
 # How can I load/save data from my cog?
-**API Reference:** [Config](), [JSON](), [MongoDB]()
+**API Reference:** [Config](https://red-discordbot.readthedocs.io/en/v3-develop/framework_config.html), [JSON](https://docs.python.org/3.6/library/json.html), [MongoDB](https://docs.mongodb.com/)
+
+Saving data in Red Version 3 is a lot different than the Version 2 method. While this implementation may seem a bit cumbersome at first, it provides a lot of fantastic advantages over the legacy style. First, config supports both JSON and MongoDB, so you **do not** have to write separate code for each type of database. Also it is threadsafe and works asynchronously so you are less likely to have your bot tied up with several I/O operations. Finally, the data doesn't sit in memory the entire time. 
+
+In the legacy version (dataIO), all of your data would sit in memory the entire time the cog was loaded. When your bot loaded your cog, it would load all of your json data into memory. Changes were made in memory, and then saved to disk. When you needed to look at your data, you just needed to check your copy. This was really expensive, and caused a lot of problems on bots that were on really large servers.
+
+One other advantage that I have found working with config, is if I decided to add new default data, all I have to do is add it to my defaults. In legacy, I would have to make the user run an consistency check **every** time they loaded the cog. This is a huge deal for me! 
+
+The tutorial for config in the official documentation does a good job of explaining how to set it up, but I'll try to add some additional context.
+
+## Example
+
+In this example, we create a simple cog that let's users submit a word of the day. I broke up the cog into several parts, but you can find the entire code [here](https://hastebin.com/jexoluluvo.py).
 
 
-# How can I run a continuous process when my cog is loaded?
-**API Reference:**
+### Part 1
 
-# How can I bundle data with my cog?
-**API Reference:**
+I start by adding `random` from the standard library, which I will get to later in the tutorial. But the important thing is that we add config to our cog. Then, we have to setup our defaults using a `dictionary`.  I create a few basic default values that will be created when the cog is loaded for the first time. 
+```py
+import random
+from redbot.core import Config
+from redbot.core import commands
 
-# How do I make it so my cog can support multiple languages?
-**API Reference:** [Red Internationalization Framework](https://red-discordbot.readthedocs.io/en/v3-develop/framework_i18n.html), [Pygettext](https://docs.python.org/3.6/library/gettext.html?highlight=pygettext#internationalizing-your-programs-and-modules)
+defaults = {"Words": [],  
+            "Mode": "Unique",  
+            "WOTD": None,  
+            "Holidays": {"Ramadan": "Bismallah",  
+                         "Halloween": "Spooky"}  
+            } 
+```
 
+### Part 2
+Then, I create the init. Under `__init__` You must use `Config.get_conf`. This will grab your configuration when the cog is loaded. The first argument will always be `self`, and references the cog's main class. The next argument, `identifier` is a unique number for your cog. This is used to safeguard your cog's data when it conflicts with another cog that has the **same** class name. 
+
+Finally, we register our defaults to the guild. You can use multiple or different categories for your cogs. This simply means, that the data will unique for every guild the bot is connected to. You can find out more about the different categories in the [Config](https://red-discordbot.readthedocs.io/en/v3-develop/framework_config.html) documentation.
+```py
+class Words: 
+
+    def __init__(self):
+        self.database = Config.get_conf(self, identifier=1234567890)
+        self.database.register_guild(**defaults)
+```
+
+### Part 3
+
+Ok. Now that we have the class and the database set up, let's add a commands to see how this works.
+
+In this command, we create a 24 hour cooldown, per user to limit the submissions to once per day. Because the `Words` key in our defaults has a `list` as it's value, we use the `context manager` to manipulate it. Any time you have a `mutable` type you should use `async with`. 
+
+Also note, as you will see through-out this tutorial, the `Guild` object is passed with `ctx.guild` every time we need to get access to the `guild` category of the database. 
+```py
+    @commands.command()
+    @commands.cooldown(rate=1, per=86400, type=BucketType.user)
+    async def addword(self, ctx, word: str):
+        async with self.database.guild(ctx.guild).Words() as words:
+            words.append(word.lower())
+        await ctx.send(f"{word.lower()} was added to the word list.")     
+```
+
+### Part 4
+Next, we will add a command that will let us change our `mode`. There will be two modes, `Unique` and `Duplicates`. Later we will make it so Unique filters out any duplicate words submitted, and Duplicates picks from the original list including dupes. 
+
+If you need to simply change the value of a default key, use the `set` method. 
+```py
+@commands.command()
+    async def wordmode(self, ctx, mode: str):
+        if mode.title() in ['Unique', 'Duplicates']:
+            await self.database.guild(ctx.guild).Mode.set(mode.title())
+            await ctx.send(f"WOTD mode changed to {mode.title()}.")
+        else:
+            await ctx.send(f"Mode can only be set to `Unique` or `Duplicates`.")
+```
+
+### Part 5
+
+Then, we will add two more commands that will allow us to set and get the holiday words.
+Sometimes you need to dynamically access a default value, either via user input or some other way. This is where the `set_raw` and `get_raw` methods come into play. 
+
+**NOTE:** You can use these at any depth, but I used them at the top level to make the example better. For example, you could write `Holidays.set_raw(holiday.title(), value=word)` in the first command.
+```py
+@commands.command()
+    async def setholiday(self, ctx, holiday: str, word: str):
+        if not holiday.title() in ["Ramadan", "Halloween"]:
+            return await ctx.send("Holiday must be either Ramadan or Halloween.")
+        
+        await self.database.guild(ctx.guild).set_raw("Holidays", holiday.title(), value=word)
+        await ctx.send("{holiday}'s word was changed to {word}.")
+    
+    @commands.command()
+    async def wordholiday(self, ctx, holiday: str):
+        if not holiday.title() in ["Ramadan", "Halloween"]:
+            return await ctx.send("Holiday must be either Ramadan or Halloween.")
+        
+        word = await self.database.guild(ctx.guild).get_raw("Holidays", holiday.title())
+        await ctx.send(f"{holiday}'s word is {word}.")
+```
+
+### Part 6
+Sometimes, you may need to see a dictionary representation of either a partial part of your data, or the entire database structure. In these cases, you can use the `all` method. You can access the data like a normal dictionary. For example, you can do `data['Holidays']['Halloween']` and it will return the value for Halloween. Please note that changing a value this way, will not change the data in your database. 
+
+```py
+    @commands.command()
+    async def worddata(self, ctx):
+        data = await self.database.guild(ctx.guild).all()
+        await ctx.send(data) 
+```
+
+### Part 7
+If you need to reset a particular part of your database to it's default value, you can use the `clear` method. 
+
+**NOTE:** You can also use the `clearall` method at the top of your structure. This will reset everything in that category to it's default value.
+```py
+@commands.command()  
+async def clearwotd(self, ctx):  
+    await self.database.guild(ctx.guild).WOTD.clear()  
+    await self.database.guild(ctx.guild).Words.clear()     
+    await ctx.send("WOTD cleared. A new word will be randomly "  
+                   "selected the next time you run `wotd`.")
+```
+
+### Part 8
+
+Finally, we create a command to display the word of the day. This command will pick a random word from the list of words in our database. We also incorporate some of our other settings in the database as well, like `mode`. 
+```py
+    @commands.command()
+    async def wotd(self, ctx):
+        guild = ctx.guild
+        if not await self.database.guild(guild).WOTD:
+            mode = await self.database.guild(guild).Mode()
+            async with self.database.guild(guild).Words() as words:
+                if words:
+                    if mode == 'Unique':
+                        wotd = random.choice(set(words))
+                    else:
+                        wotd = random.choice(words)
+                else:
+                    return await ctx.send("There are no words in the list to set.")
+            await ctx.send(f"The **new** Word of the Day is now {wotd}.")
+        else:
+            wotd = await self.database.guild(guild).WOTD()
+            if wotd:
+                await ctx.send("The word of the day is {wotd}.")
+            else:
+                await ctx.send("No word of the day has been set yet.")
+```
+[Full Code](https://hastebin.com/jexoluluvo.py)
+
+# How can I make a command cost credits to use?
+**API References:** [Custom Checks](https://discordpy.readthedocs.io/en/rewrite/ext/commands/commands.html?highlight=commands.check#checks), [Bank](https://red-discordbot.readthedocs.io/en/v3-develop/framework_bank.html)
+
+You can create custom check decorators via `commands.check`. In the example below, the function `charge` will try to withdraw the set amount from the person who used the command. `bank.withdraw` will raise a `ValueError` if the person does not have sufficient funds, therefore we catch that with a `try-except` block. Finally, we return the Boolean result. The command will not run, if it returns False.
+
+**NOTE:** In this example, credits will still be deducted, regardless of any errors that may occurs in the actual command. 
+
+## Example
+```py
+from redbot.core import bank
+from redbot.core import commands
+
+# This will go outside the class scope
+def charge(amount: int):  
+    async def pred(ctx):
+        try:  
+            await bank.withdraw_credits(ctx.author, amount)
+        except ValueError:
+            return False
+        else:
+            return True  
+    return commands.check(pred)
+
+class CogName:
+
+    @commands.command()
+    @charge(amount=50)
+    async def cmd(self, ctx):
+        await ctx.send("I removed 50 credits from you account to say this.")
+```
 # Resources
 
 ### Learning Python
