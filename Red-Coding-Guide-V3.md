@@ -1,5 +1,29 @@
-# Overview
+<h1 align="center">
+  <img src="https://i.imgur.com/Gyg26C9.jpg" alt="Coding Guide" />
+</h1>
+<h2 align="center">
+Python Guide for Red Bot Developers
+</h2>
 
+
+<div align="center">
+
+[V2 Guide](https://github.com/Redjumpman/Jumper-Plugins/wiki/Discord-Coding-Guide)&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;[Red Bot](https://github.com/Cog-Creators/Red-DiscordBot)&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;[Python](https://docs.python.org/3.6/index.html)&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;[Red Documentation](https://red-discordbot.readthedocs.io/en/v3-develop/)&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;[Discord Py](https://discordpy.readthedocs.io/en/rewrite/)&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;[Resources](#resources)
+
+</div>
+<p align="center">
+  <a href="https://www.python.org/downloads/release/python-366/"><img src="https://img.shields.io/badge/Made%20with-Python%203.6-green.svg?style=for-the-badge">
+</a>
+  <a href="https://discord.gg/red"><img src="https://img.shields.io/badge/Join%20our-Discord-blue.svg?style=for-the-badge">
+</a>
+  <a href="https://www.paypal.me/redjumpman"><img src="https://img.shields.io/badge/Support%20Me-Paypal-yellow.svg?style=for-the-badge">
+</a>
+<a href="https://github.com/Redjumpman/Jumper-Plugins/tree/V3"><img src="https://img.shields.io/badge/Red%20Bot-Jumper%20Plugins-red.svg?style=for-the-badge">
+</a>
+
+</p>
+
+# Overview
 This guide is not here to **teach you Python**. If you are serious about wanting to learn Python for writing your own cogs, I highly recommend the following resources:
 
 - [Learning Python](#learning-python)
