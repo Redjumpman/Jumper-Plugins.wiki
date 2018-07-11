@@ -687,8 +687,7 @@ You can create custom check decorators via `commands.check`. In the example belo
 
 ## Example
 ```py
-from redbot.core import bank
-from redbot.core import commands
+from redbot.core import bank, commands
 
 # This will go outside the class scope
 def charge(amount: int):  
