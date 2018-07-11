@@ -17,9 +17,6 @@ Python Guide for Red Bot Developers
   <a href="https://discord.gg/red"><img src="https://img.shields.io/badge/Join%20our-Discord-blue.svg?style=for-the-badge">
 </a>
   <a href="https://www.paypal.me/redjumpman"><img src="https://img.shields.io/badge/Support%20Me-Paypal-yellow.svg?style=for-the-badge">
-</a>
-<a href="https://github.com/Redjumpman/Jumper-Plugins/tree/V3"><img src="https://img.shields.io/badge/Red%20Bot-Jumper%20Plugins-red.svg?style=for-the-badge">
-</a>
 
 </p>
 
