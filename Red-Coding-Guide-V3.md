@@ -18,8 +18,6 @@ Python Guide for Red Bot Developers
 </a>
   <a href="https://www.python.org/downloads/release/python-355/"><img src="https://img.shields.io/badge/Support%20Me-Paypal-yellow.svg?style=for-the-badge">
 </a>
-<a href="https://www.python.org/downloads/release/python-355/"><img src="https://img.shields.io/badge/Red%20Bot-Jumper%20Plugins-red.svg?style=for-the-badge">
-</a>
 
 </p>
 
