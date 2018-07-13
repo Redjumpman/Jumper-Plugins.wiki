@@ -12,11 +12,14 @@ Python Guide for Red Bot Developers
 
 </div>
 <p align="center">
-  <a href="https://www.python.org/downloads/release/python-366/"><img src="https://img.shields.io/badge/Made%20with-Python%203.6-green.svg?style=for-the-badge">
+  <a href="https://www.python.org/downloads/release/python-355/"><img src="https://img.shields.io/badge/Made%20with-Python%203.6-green.svg?style=for-the-badge">
 </a>
-  <a href="https://discord.gg/red"><img src="https://img.shields.io/badge/Join%20our-Discord-blue.svg?style=for-the-badge">
+  <a href="https://www.python.org/downloads/release/python-355/"><img src="https://img.shields.io/badge/Join%20my-Discord-blue.svg?style=for-the-badge">
 </a>
-  <a href="https://www.paypal.me/redjumpman"><img src="https://img.shields.io/badge/Support%20Me-Paypal-yellow.svg?style=for-the-badge">
+  <a href="https://www.python.org/downloads/release/python-355/"><img src="https://img.shields.io/badge/Support%20Me-Paypal-yellow.svg?style=for-the-badge">
+</a>
+<a href="https://www.python.org/downloads/release/python-355/"><img src="https://img.shields.io/badge/Red%20Bot-Jumper%20Plugins-red.svg?style=for-the-badge">
+</a>
 
 </p>
 
@@ -569,7 +572,9 @@ In this example, we create a simple cog that let's users submit a word of the da
 
 ### Part 1
 
-I start by adding `random` from the standard library, which I will get to later in the tutorial. But the important thing is that we add config to our cog. Then, we have to setup our defaults using a `dictionary`.  I create a few basic default values that will be created when the cog is loaded for the first time. 
+I start by adding `random` from the standard library, which I will get to later in the tutorial. But the important thing is that we add `Config` to our cog. Then, we have to setup our defaults using a `dictionary`.  I create a few basic default values that will be created when the cog is loaded for the first time. 
+
+**NOTE:** When creating `default` keys for your database, you must use an underscore for instead of a space. This is because dot notation does not permit spaces. For example, a key called `Hello_World` can be accessed via `db.Hello_World`, but you can **not** do `db.Hello World`. This only applies to defaults.
 ```py
 import random
 from redbot.core import Config
@@ -584,14 +589,20 @@ defaults = {"Words": [],
 ```
 
 ### Part 2
-Then, I create the init. Under `__init__` You must use `Config.get_conf`. This will grab your configuration when the cog is loaded. The first argument will always be `self`, and references the cog's main class. The next argument, `identifier` is a unique number for your cog. This is used to safeguard your cog's data when it conflicts with another cog that has the **same** class name. 
+Then, I create the init. Under `__init__` You must use `Config.get_conf`. This will grab your configuration when the cog is loaded. 
+
+The first argument will always be `self`, and references the cog's main class. 
+
+The next argument, `identifier` is a unique number for your cog. You can input any number you want. This is used to safeguard your cog's data when it conflicts with another cog that has the **same** class name. 
+
+The third argument, `force_registration` is set to True (False is the default). What this does is make config throw an error if you try to set or retrieve a value for a key that does not exist. 
 
 Finally, we register our defaults to the guild. You can use multiple or different categories for your cogs. This simply means, that the data will unique for every guild the bot is connected to. You can find out more about the different categories in the [Config](https://red-discordbot.readthedocs.io/en/v3-develop/framework_config.html) documentation.
 ```py
 class Words: 
 
     def __init__(self):
-        self.database = Config.get_conf(self, identifier=1234567890)
+        self.database = Config.get_conf(self, identifier=1234567890, force_registration=True)
         self.database.register_guild(**defaults)
 ```
 
@@ -679,7 +690,7 @@ Finally, we create a command to display the word of the day. This command will p
     @commands.command()
     async def wotd(self, ctx):
         guild = ctx.guild
-        if not await self.database.guild(guild).WOTD:
+        if not await self.database.guild(guild).WOTD():
             mode = await self.database.guild(guild).Mode()
             async with self.database.guild(guild).Words() as words:
                 if words:
@@ -698,6 +709,15 @@ Finally, we create a command to display the word of the day. This command will p
                 await ctx.send("No word of the day has been set yet.")
 ```
 [Full Code](https://hastebin.com/jexoluluvo.py)
+
+**Some final notes on Config:**
+- Use `force_registration=True` because it prevents mistakes.
+- if a key doesn't exist when using `set, set_raw, get, get_raw` Config will raise an `AttributeError`.
+- If a key doesn't exist when using `async with`Config will raise a `KeyError`.
+- Adding new defaults later does not require a consistency check.
+- Always use `async with` when working with mutable types (lists and dicts).
+- Use `set_raw` and `get_raw` for dynamic attribute access.
+- If you use Config, then it will work for bot owners using JSON or MongoDB
 
 # How can I make a command cost credits to use?
 **API References:** [Custom Checks](https://discordpy.readthedocs.io/en/rewrite/ext/commands/commands.html?highlight=commands.check#checks), [Bank](https://red-discordbot.readthedocs.io/en/v3-develop/framework_bank.html)
