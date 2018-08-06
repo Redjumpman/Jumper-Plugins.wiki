@@ -1,3 +1,4 @@
+
 <h1 align="center">
   <img src="https://i.imgur.com/Gyg26C9.jpg" alt="Coding Guide" />
 </h1>
@@ -91,6 +92,8 @@ If there is something in this guide that you feel I could improve on or add plea
 		- [Part 8](#part-1)
 - [How can I make a command cost credits to use?](#how-can-i-make-a-command-cost-credits-to-use)
 	+ [Example](#example-7)
+- [How can I bundle data with my cog?](#how-can-i-bundle-data-with-my-cog)
+	+ [Example](#example-8)
 - [Resources](#resources)
     + [Learning Python](#learning-python)
     + [API References](#api-references)
@@ -746,6 +749,65 @@ class CogName:
     async def cmd(self, ctx):
         await ctx.send("I removed 50 credits from you account to say this.")
 ```
+
+# How can I bundle data with my cog?
+**API References:** [Data Manager](https://red-discordbot.readthedocs.io/en/v3-develop/framework_datamanager.html), [Bundled Data Path](https://red-discordbot.readthedocs.io/en/v3-develop/framework_datamanager.html#redbot.core.data_manager.bundled_data_path), [Load Bundled Data](https://red-discordbot.readthedocs.io/en/v3-develop/framework_datamanager.html#redbot.core.data_manager.load_bundled_data), [CSV](https://docs.python.org/3/library/csv.html)
+
+Sometimes you may want to have your cog bundled with some external data. Maybe some images, text files, or some other kind of data that doesn't make sense to have in your source code. But having all that work cross platform and account for users having Red saved to a non-default directory can be a mess! Thankfully, packaging and loading this external data is fairly simple.
+
+Your cog folder should look something like this:
+```
+- cog_folder_name
+	- data
+		- data_file.txt
+	- __init__.py
+	- cog.py
+	- info.json
+``` 
+`Downloader` will take care of getting everything inside your cog package. Once you have your structure complete, you will need to modify your `__init__.py` module. From the docs, it should look like this:
+```py
+from redbot.core import data_manager
+
+def setup(bot):
+    cog = MyCog()
+    data_manager.load_bundled_data(cog, __file__)
+    bot.add_cog(cog)
+```
+**Note:** You must load the bundled data *before* adding the cog to the bot.
+
+Suppose the following scenario. You have a cog called Restaurant health ratings. You scraped the ratings from a bunch of different public records websites, cleaned the data, and stuck it into a csv file. Your header row looks like this:
+`Establishment', 'City', 'Address', 'Score', 'Grade', 'Risk Type', 'Reasons'`
+
+Let's say the row we want to pull looks like this:
+`'Lou's Bucket o' Grease', 'St. Louis', '1234 Heart Attack Lane', '66', 'U', '3', 'No gloves\nEmployees did not wash their hands\nEmployees working while ill\nNo display of Consumer Advisory regarding raw or uncooked foods.`
+
+We could pull this by name using Red's `bundled_data_path` and `csv` from the standard library.
+
+## Example
+```py
+import csv
+from redbot.core import commands
+from redbot.core.data_manager import bundled_data_path
+
+class HealthReports:
+    @commands.command()
+    async def inspection(self, ctx, name):
+        file_path = bundled_data_path(self) / 'HealthInspections.csv'
+        try:
+            with file_path.open('rt') as f:
+                reader = csv.DictReader(f, delimiter=',')
+                for row in reader:
+                    if row['Establishment'] == name:
+                        return await ctx.send(**row)
+        except FileNotFoundError:
+            return await ctx.send('Could not find the requested file')
+        await ctx.send("Could not find {name} listed in HealthInspections.") 
+```
+Let's break down some components of the above code. `bundled_data_path` requires that we pass an instance of the cog (which is our class). The easiest reference to that is through `self`. It's like bundled data is asking who you are, and you saying "I'm myself of course"! But this only navigates up to the data folder, so we add the ` / 'HealthInspections.csv'` to show it the rest of the way.
+
+Next we use a `with` statement to open the file. I use `csv.DictReader` so I can navigate the file like a dictionary, with the keys being the headers. It then iterates over each row until it finds a match. Finally, it returns an unpacked dictionary using `**`. If it does not find anything, the command will simply return that it didn't find the listed name.
+
+Even though I used a csv file in my example, you can use other similar file types as well. 
 # Resources
 
 ### Learning Python
