@@ -6,7 +6,8 @@
  - [Installation](https://github.com/Redjumpman/Jumper-Cogs/wiki/Installation)    
  - [Library Requirements](https://github.com/Redjumpman/Jumper-Cogs/wiki/Library-Requirements)
  - [Command List](https://github.com/Redjumpman/Jumper-Cogs/wiki/Command-List)  
- - [Coding Guide](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide)       
+ - [Coding Guide V2](https://github.com/Redjumpman/Jumper-Cogs/wiki/Discord-Coding-Guide)    
+ - [Coding Guide V3](https://github.com/Redjumpman/Jumper-Plugins/wiki/Red-Coding-Guide-V3)   
  - [FAQ](https://github.com/Redjumpman/Jumper-Cogs/wiki/FAQ)
  - [Commissions](https://github.com/Redjumpman/Jumper-Cogs/wiki/Commissions)     
 
