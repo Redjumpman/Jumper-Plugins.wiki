@@ -553,7 +553,7 @@ This assumes the event function is defined within your cog's class. It sends a D
 ```py
 async def on_member_join(self, member):
     server = member.guild.name
-    member.send(f"Welcome to {server}.")
+    await member.send(f"Welcome to {server}.")
 ```
 # How can I load/save data from my cog?
 **API Reference:** [Config](https://red-discordbot.readthedocs.io/en/v3-develop/framework_config.html), [JSON](https://docs.python.org/3.6/library/json.html), [MongoDB](https://docs.mongodb.com/)
