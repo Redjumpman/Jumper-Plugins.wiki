@@ -530,7 +530,7 @@ In this example, we are going to filter out all reactions to the message, except
 import discord
 @commands.command()
 async def cmd(self, ctx, channel: discord.TextChannel, msgid: int):
-    message = channel.get_message(msgid)
+    message = await channel.get_message(msgid)
     try:
 	    reaction = next(filter(lambda x: x.emoji == '\U0001F44D', msg.reactions), None)
 	except AttributeError:
