@@ -758,11 +758,11 @@ Sometimes you may want to have your cog bundled with some external data. Maybe s
 Your cog folder should look something like this:
 ```
 - cog_folder_name
-	- data
-		- data_file.txt
-	- __init__.py
-	- cog.py
-	- info.json
+  - data
+    - data_file.txt
+  - __init__.py
+  - cog.py
+  - info.json
 ``` 
 `Downloader` will take care of getting everything inside your cog package. Once you have your structure complete, you will need to modify your `__init__.py` module. From the docs, it should look like this:
 ```py
