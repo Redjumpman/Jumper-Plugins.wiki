@@ -747,7 +747,7 @@ class CogName:
     @commands.command()
     @charge(amount=50)
     async def cmd(self, ctx):
-        await ctx.send("I removed 50 credits from you account to say this.")
+        await ctx.send("I removed 50 credits from your account to say this.")
 ```
 
 # How can I bundle data with my cog?
