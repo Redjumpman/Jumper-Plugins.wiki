@@ -551,7 +551,7 @@ This requires an `Event` listener. The bot (client) will listen for specific eve
 ### Example
 This assumes the event function is defined within your cog's class. It sends a DM to the user that welcome's them to the server.
 ```py
-async  def  on_member_join(self, member):
+async def on_member_join(self, member):
     server = member.guild.name
     member.send(f"Welcome to {server}.")
 ```
