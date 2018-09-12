@@ -505,12 +505,12 @@ The following example shows two commands each with a different type of cooldown.
 The second command can only be used five times before triggering a two minute cooldown. During the cooldown period **no one** on the server can use the command.
 ```py
 @commands.command()
-@commands.cooldown(rate=1, per=30, type=BucketType.user)
+@commands.cooldown(rate=1, per=30, type=commands.BucketType.user)
 async def cmd1(self, ctx):
     await ctx.send("I can only be used once every 30 seconds, per user")
 
 @commands.command()
-@commands.cooldown(rate=5, per=120, type=BucketType.guild)
+@commands.cooldown(rate=5, per=120, type=commands.BucketType.guild)
 async def cmd2(self, ctx):
     await ctx.send("I can only  be used five times, per guild, every 2 minutes.")
 ```
