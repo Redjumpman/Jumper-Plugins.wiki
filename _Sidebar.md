@@ -25,7 +25,7 @@
  - [Raffle](https://github.com/Redjumpman/Jumper-Cogs/wiki/Raffle)
  - [Roulette](https://github.com/Redjumpman/Jumper-Cogs/wiki/Roulette)
  - [Russian Roulette](https://github.com/Redjumpman/Jumper-Cogs/wiki/Russianroulette)
- - [Shop](https://github.com/Redjumpman/Jumper-Cogs/wiki/Shop-System)
+ - [Shop](https://github.com/Redjumpman/Jumper-Plugins/wiki/Shop-Red-V3)
  - [Tibia](https://github.com/Redjumpman/Jumper-Cogs/wiki/Tibia)
 
 **Links**
