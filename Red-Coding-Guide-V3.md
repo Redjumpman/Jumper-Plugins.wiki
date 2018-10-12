@@ -549,7 +549,7 @@ async def cmd(self, ctx, channel: discord.TextChannel, msgid: int):
 This requires an `Event` listener. The bot (client) will listen for specific events, and then allow you to execute some code. There are several different events you can use, but this example uses the `member_join` event.
 
 ### Example
-This assumes the event function is defined within your cog's class. It sends a DM to the user that welcome's them to the server.
+This assumes the event function is defined within your cog's class. It sends a DM to the user and welcome's them to the server.
 ```py
 async def on_member_join(self, member):
     server = member.guild.name
