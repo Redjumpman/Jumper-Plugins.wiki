@@ -1,4 +1,5 @@
-**NOTE: THIS GUIDE IS FOR RED V2 AND DISCORD.PY V0.16.6**
+**NOTE: THIS GUIDE IS FOR RED V2 AND DISCORD.PY V0.16.6**  
+If you are looking for my [Red V3 Coding Guide](https://github.com/Redjumpman/Jumper-Plugins/wiki/Red-Coding-Guide-V3) go there.
 # Coding FAQ Guide
 
 The purpose of this guide is **not** to teach you Python, but to help you better understand how Red interacts with the Discord Python wrapper, and to answer common questions. If you have something you think I should add to this guide, let me know. Remember, there is always more than one way to skin a cat. Not all of the examples below are the best, or the only way to achieve the end result, but they will work.
